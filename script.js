@@ -1,3 +1,19 @@
+// Hero: "I am" as tall as the name + role block next to it
+const heroIam = document.querySelector('.hero-iam');
+const heroNameBlock = heroIam.nextElementSibling;
+
+function fitHeroIam() {
+  heroIam.style.fontSize = '';
+  for (let i = 0; i < 2; i++) {
+    const size = parseFloat(getComputedStyle(heroIam).fontSize);
+    heroIam.style.fontSize = size * heroNameBlock.offsetHeight / heroIam.offsetHeight + 'px';
+  }
+}
+
+fitHeroIam();
+window.addEventListener('resize', fitHeroIam);
+document.fonts.ready.then(fitHeroIam);
+
 // Mobile menu
 const menuToggle = document.querySelector('.menu-toggle');
 
