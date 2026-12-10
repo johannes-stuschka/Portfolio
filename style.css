@@ -100,17 +100,9 @@ h2 {
 .btn-outline:hover { background: var(--green-dark); color: var(--bg); }
 
 /* Logo */
-.logo { display: block; width: 96px; height: 42px; }
-.logo svg { width: 100%; height: 100%; fill: var(--ink); }
-.logo text {
-  text-anchor: middle;
-  font-family: 'Poppins', sans-serif;
-  font-weight: 800;
-  font-size: 86px;
-  letter-spacing: -5px;
-}
-.logo-light { width: 128px; height: 56px; }
-.logo-light svg { fill: var(--bg); }
+.logo { display: inline-block; line-height: 0; }
+.logo svg { height: 42px; width: auto; color: var(--ink); }
+.logo-light svg { height: 56px; color: var(--bg); }
 
 /* Header */
 .header {
@@ -587,6 +579,10 @@ h2 {
 }
 
 @media (max-width: 1024px) {
+  .hero-inner { flex-direction: column; align-items: center; gap: 40px; padding-right: var(--side); }
+  .hero-text { margin-top: 0; }
+  .hero-bg { height: 640px; }
+  .hero-bottom { margin-top: 60px; }
   .about, .skills, .contact-inner { flex-direction: column; padding-right: var(--side); }
   .about-portrait { align-self: center; margin-top: 0; }
   .portrait-line { display: none; }
@@ -612,7 +608,8 @@ h2 {
   h2 { font-size: 44px; }
 
   .header { padding: 29px 19px 0 var(--side); }
-  .logo { width: 91px; height: 40px; }
+  .logo svg { height: 40px; }
+  .logo-light svg { height: 52px; }
   .menu-toggle { display: flex; z-index: 2; }
   .nav {
     position: fixed;
@@ -704,7 +701,7 @@ h2 {
   .footer { margin-top: 40px; }
   .footer-inner { flex-direction: column; justify-content: center; gap: 28px; padding: 60px var(--side) 40px; text-align: center; }
   .footer-left { display: contents; }
-  .footer .logo-light { width: 119px; height: 52px; order: 0; }
+  .footer .logo-light { order: 0; }
   .copyright { order: 1; }
   .footer .socials { order: 2; gap: 38px; }
   .footer .social { width: 34px; height: 34px; }
