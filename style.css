@@ -616,6 +616,11 @@ h2 {
   .legal-page h2 { font-size: 20px; }
 }
 
+/* side by side: the photo never takes so much width that the name gets tiny */
+@media (min-width: 1025px) {
+  .hero-photo { height: min(clamp(200px, 100svh - var(--rest), 1000px), (min(100vw, 1440px) - 740px) * 1.374); }
+}
+
 /* ---------- Tablet ---------- */
 @media (max-width: 1280px) {
   :root { --side: 60px; }

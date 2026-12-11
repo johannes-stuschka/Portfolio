@@ -60,8 +60,26 @@ function fitHeroPhoto() {
   if (overflow > 0) heroPhoto.style.height = Math.max(120, heroPhoto.offsetHeight - overflow) + 'px';
 }
 
+// Name and role shrink together when the name block would run past the right edge
+const heroNameBlock = document.querySelector('.hero-name');
+function fitHeroName() {
+  heroName.style.fontSize = '';
+  heroRole.style.fontSize = '';
+  for (let i = 0; i < 2; i++) {
+    const box = heroNameBlock.getBoundingClientRect();
+    const right = Math.min(hero.getBoundingClientRect().right, document.documentElement.clientWidth) - 30;
+    const ratio = (right - box.left) / box.width;
+    if (ratio >= 1) break;
+    heroName.style.fontSize = parseFloat(getComputedStyle(heroName).fontSize) * ratio + 'px';
+    heroRole.style.fontSize = parseFloat(getComputedStyle(heroRole).fontSize) * ratio + 'px';
+    fitHeroIam();
+  }
+}
+
 function layoutHero() {
   fitHeroIam();
+  fitHeroPhoto();
+  fitHeroName();
   fitHeroPhoto();
   alignHeroSlant();
 }
