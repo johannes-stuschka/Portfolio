@@ -6,7 +6,7 @@ const DE = {
   'slot.portrait': 'Porträt',
   'slot.quote': 'Foto',
   'hero.btn': 'Lass uns reden!',
-  'hero.scroll': 'Weiter unten',
+  'hero.scroll': 'Scroll weiter',
   'about.intro': 'Ich bin Frontend-Entwickler und KI-Fan durch und durch. Am Programmieren reizt mich, wie schnell aus einer Idee etwas wird, das Leute wirklich verwenden. Mit KI geht das noch schneller. Ich arbeite jeden Tag damit, lerne damit und probiere Dinge aus, die ich vor ein paar Jahren allein kaum geschafft hätte.',
   'about.1': 'Ich wohne in Gols im Burgenland. Für das richtige Team pendle ich gern nach Wien, remote passt mir aber genauso.',
   'about.2': 'Neben dem Kurs baue ich eigene KI-Projekte: eine Lern-App mit Spaced Repetition, einen Dienstplaner mit KI-Agent und Tools, die KI-Assistenten mit Alltags-Apps verbinden.',
