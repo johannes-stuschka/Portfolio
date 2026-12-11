@@ -271,14 +271,20 @@ h2 {
 .about {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 60px;
-  margin-top: 140px;
+  /* fits on one screen: text left, portrait right */
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: min(40px, 4svh);
+  padding-bottom: min(40px, 4svh);
   padding-right: 0;
 }
-.about-text { max-width: 480px; }
-.about-text > p { margin-top: 38px; font-size: 16px; line-height: 1.2; }
-.about-list { margin-top: 38px; display: flex; flex-direction: column; gap: 32px; }
+.about-text { flex: 1 1 0; max-width: 480px; }
+/* shrink heading and spacing on short windows so the section stays one screen */
+.about h2 { font-size: min(90px, 11svh); }
+.about-text > p { margin-top: min(38px, 4svh); font-size: clamp(14px, 2.4svh, 16px); line-height: 1.2; }
+.about-list { margin-top: min(38px, 4svh); display: flex; flex-direction: column; gap: min(32px, 3.4svh); }
 .about-list li { display: flex; gap: 26px; align-items: flex-start; }
 .about-list svg {
   flex-shrink: 0;
@@ -286,19 +292,18 @@ h2 {
   margin-left: 8px;
   fill: none; stroke: var(--green-dark); stroke-width: 1.8;
 }
-.about-list p { font-size: 16px; line-height: 1.2; }
+.about-list p { font-size: clamp(14px, 2.4svh, 16px); line-height: 1.2; }
 
 .about-portrait {
   display: flex;
   align-items: center;
   flex: 1;
   max-width: 716px;
-  margin-top: 47px;
 }
 .portrait-ring {
   flex-shrink: 0;
-  width: 447px; height: 447px;
-  padding: 18px;
+  width: min(447px, 34vw, 62svh); height: min(447px, 34vw, 62svh);
+  padding: 4%;
   border: 4px solid var(--green);
   border-radius: 50%;
 }
@@ -627,12 +632,12 @@ h2 {
 @media (max-width: 1280px) {
   :root { --side: 60px; }
   h2 { font-size: 72px; }
+  .about h2 { font-size: min(72px, 11svh, 8vw); white-space: nowrap; }
   .hero-text { margin-top: calc((100svh - var(--rest)) * 0.25); }
   .hero h1 { font-size: 52px; }
   .hero-role { font-size: 38px; }
   .hero-btn { margin-left: 0; }
   .lang { margin-left: 40px; }
-  .portrait-ring { width: 360px; height: 360px; }
   .skill-grid { grid-template-columns: repeat(3, 130px); margin-left: 0; }
   .project { gap: 60px; }
   .project-links { gap: 30px; }
@@ -652,8 +657,9 @@ h2 {
   .hero-role { font-size: min(38px, 4.4svh); }
   .hero-btn { margin-top: clamp(16px, 3svh, 55px); }
   .hero-bottom { padding: clamp(16px, 3svh, 40px) 0; }
-  .about, .skills, .contact-inner { flex-direction: column; padding-right: var(--side); }
-  .about-portrait { align-self: center; margin-top: 0; }
+  .skills, .contact-inner { flex-direction: column; padding-right: var(--side); }
+  .about { gap: 40px; padding-right: var(--side); }
+  .about-portrait { flex: 0 0 auto; }
   .portrait-line { display: none; }
   .skills { flex-direction: column-reverse; align-items: center; }
   .skills-text { align-self: flex-end; }
@@ -712,7 +718,9 @@ h2 {
   .social { width: 32px; height: 32px; }
   .hero-mail, .scroll-down { display: none; }
 
-  .about { margin-top: 103px; gap: 40px; }
+  .about h2 { font-size: 44px; }
+  .about { flex-direction: column; min-height: 0; padding-top: 103px; gap: 40px; }
+  .about-portrait { align-self: center; }
   .about-text > p, .about-list { margin-top: 20px; }
   .about-list li { gap: 26px; }
   .about-list svg { width: 26px; height: 26px; }
