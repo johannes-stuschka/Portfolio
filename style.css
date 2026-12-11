@@ -224,7 +224,9 @@ h2 {
   padding-bottom: 40px;
 }
 .hero-bottom > .line { width: 100px; }
-.hero-mail { font-size: 24px; }
+.hero-mail { font-size: clamp(16px, 2.2vw, 24px); }
+/* keep the row clear of the vertical scroll hint on the right */
+.hero-bottom { padding-right: 140px; }
 .scroll-down {
   position: absolute;
   right: 94px;
@@ -705,6 +707,7 @@ h2 {
   .hero-btn { display: table; margin: 30px auto 0; height: 47px; line-height: 47px; font-size: 16px; border-radius: 8px; }
   .hero-bottom { gap: 14px; padding-bottom: 30px; }
   .hero-bottom > .line { width: 93px; }
+  .hero-bottom { padding-right: 0; }
   .socials { gap: 40px; }
   .social { width: 32px; height: 32px; }
   .hero-mail, .scroll-down { display: none; }
