@@ -475,9 +475,13 @@ h2 {
 }
 .quote-mark {
   position: absolute;
-  top: -36px; left: 0;
-  width: 97px; height: 70px;
+  z-index: 1;
+  top: -36px; left: 40px;
+  width: 48px; height: 70px;
+  overflow: visible;
   fill: var(--ink);
+  /* background-colored outline cuts a small gap into the card border where the mark crosses it */
+  stroke: var(--bg); stroke-width: 10px; stroke-linejoin: round; paint-order: stroke;
 }
 .quote-card {
   flex: 0 1 851px;
@@ -788,7 +792,7 @@ h2 {
   .quote-photo .line { display: none; }
   .slider-controls { justify-content: flex-start; margin-left: -7px; }
   .quote-photo .picture-slot { width: 142px; height: 142px; }
-  .quote-mark { width: 64px; height: 46px; top: calc(142px + 30px - 23px); left: 14px; }
+  .quote-mark { width: 32px; height: 46px; top: calc(142px + 30px - 23px); left: 14px; }
   .quote-card { margin: 0; flex: none; width: 100%; padding: 56px 14px 20px; border-width: 3px; border-radius: 16px; min-height: 268px; }
   .quote-card p { font-size: 15px; line-height: 1.25; }
 

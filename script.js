@@ -129,7 +129,7 @@ function renderQuote() {
   renderDots();
 }
 
-// Slide the quote, author and photo out and the next ones in from the side we are moving to
+// Slide the quote, author and photo out and the next ones in from the side we are moving to (fade only for reduced motion)
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const quoteParts = [quoteText, quoteAuthor.parentElement, document.querySelector('.quote-photo .picture-slot')];
 let quoteBusy = false;
@@ -137,22 +137,23 @@ let quoteBusy = false;
 async function showQuote(index, dir = index > currentQuote ? 1 : -1) {
   const next = (index + testimonials.length) % testimonials.length;
   if (quoteBusy || next === currentQuote) return;
-  if (reduceMotion.matches) { currentQuote = next; renderQuote(); return; }
   quoteBusy = true;
+  const shift = reduceMotion.matches ? 0 : 40 * dir;
   const out = quoteParts.map(el => el.animate(
-    [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-40 * dir}px)` }],
+    [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-shift}px)` }],
     { duration: 250, easing: 'ease-in', fill: 'forwards' }));
   await Promise.all(out.map(a => a.finished));
   currentQuote = next;
   renderQuote();
   out.forEach(a => a.cancel());
   quoteParts.forEach(el => el.animate(
-    [{ opacity: 0, transform: `translateX(${40 * dir}px)` }, { opacity: 1, transform: 'none' }],
+    [{ opacity: 0, transform: `translateX(${shift}px)` }, { opacity: 1, transform: 'none' }],
     { duration: 400, easing: 'ease-out' }));
   quoteBusy = false;
 }
 
-// Autoplay every 6 s; pauses while the pointer or keyboard focus is on the slider, off for reduced motion
+// Autoplay every 6 s; pauses while keyboard focus is in the slider, off for reduced motion.
+// No pause on mouse hover: a pointer resting mid-screen sits on the section and kept it from ever moving.
 const slider = document.querySelector('.testimonials');
 let quoteTimer = null;
 let quotePaused = false;
@@ -160,11 +161,8 @@ function scheduleQuotes() {
   clearInterval(quoteTimer);
   if (!quotePaused && !reduceMotion.matches) quoteTimer = setInterval(() => showQuote(currentQuote + 1, 1), 6000);
 }
-const pauseQuotes = on => () => { quotePaused = on; scheduleQuotes(); };
-slider.addEventListener('mouseenter', pauseQuotes(true));
-slider.addEventListener('mouseleave', pauseQuotes(false));
-slider.addEventListener('focusin', pauseQuotes(true));
-slider.addEventListener('focusout', pauseQuotes(false));
+slider.addEventListener('focusin', e => { quotePaused = e.target.matches(':focus-visible'); scheduleQuotes(); });
+slider.addEventListener('focusout', () => { quotePaused = false; scheduleQuotes(); });
 reduceMotion.addEventListener('change', scheduleQuotes);
 
 document.getElementById('prevQuote').addEventListener('click', () => { showQuote(currentQuote - 1, -1); scheduleQuotes(); });
