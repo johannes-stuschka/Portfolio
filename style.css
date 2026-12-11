@@ -673,21 +673,18 @@ h2 {
   .portrait-line { display: none; }
   /* stacked layout: one rule for every section, everything starts at the left content edge;
      heading lines run from the heading to the right screen edge */
-  .skills-text h2 { align-self: stretch; }
-  .skills-text h2, .portfolio-head h2, .contact-title { gap: 24px; }
-  .skills-text h2 .line, .portfolio-head h2 .line:last-child, .contact-title .line {
+  .portfolio-head h2, .contact-title { gap: 24px; }
+  .portfolio-head h2 .line:last-child, .contact-title .line {
     order: 1;
     flex: 1;
     width: auto; min-width: 40px; max-width: none;
     margin: 0 calc(var(--side) * -1) 0 0;
   }
   .portfolio-head h2 .line:first-child { display: none; }
-  .skills { flex-direction: column-reverse; align-items: flex-start; }
-  .skills-text { align-self: stretch; align-items: flex-start; text-align: left; max-width: none; }
-  .skills-text > p, .skills-text .skills-cta { max-width: 620px; margin-right: 0; }
-  .skills-text .btn { margin-right: 0; }
-  .skill-grid { grid-template-columns: repeat(4, 130px); margin-left: 0; }
-  .skill-grid li { align-items: flex-start; text-align: left; }
+  /* skills keep their own layout: text right-aligned on tablet, centred on phones */
+  .skills { flex-direction: column-reverse; align-items: center; }
+  .skills-text { align-self: flex-end; }
+  .skill-grid { grid-template-columns: repeat(4, 130px); }
   .portfolio-head { text-align: left; }
   .portfolio-head h2 { justify-content: flex-start; }
   .portfolio-head p { margin-top: 30px; }
@@ -758,11 +755,15 @@ h2 {
   .about-list svg { width: 26px; height: 26px; }
   .portrait-ring { width: 280px; height: 280px; padding: 12px; border-width: 3px; }
 
-  .skills { margin-top: 120px; gap: 40px; }
+  .skills { margin-top: 120px; gap: 40px; padding-right: 0; }
+  .skills-text { align-self: stretch; align-items: center; text-align: center; }
+  .skills-text h2 { align-self: flex-end; gap: 17px; }
+  .skills-text h2 .line { width: 26px; }
+  .skills-text > p, .skills-text .skills-cta, .skills-text .btn { margin-right: var(--side); }
   .skills-text > p:first-of-type { margin-top: 30px; }
   .skills-text .skills-cta { font-size: 22px; font-weight: 700; }
   .skills-text .btn { height: 47px; line-height: 47px; font-size: 16px; border-radius: 8px; margin-top: 30px; }
-  .skill-grid { grid-template-columns: repeat(3, 1fr); width: 100%; margin-left: 0; column-gap: 10px; row-gap: 20px; }
+  .skill-grid { grid-template-columns: repeat(3, 1fr); width: 100%; padding-right: var(--side); column-gap: 10px; row-gap: 20px; }
   .skill-grid li { font-size: 13px; }
   .skill-grid img, .skill-grid svg { width: 50px; height: 50px; }
 
