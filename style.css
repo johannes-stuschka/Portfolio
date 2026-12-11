@@ -688,18 +688,16 @@ h2 {
   .portfolio-head { text-align: left; }
   .portfolio-head h2 { justify-content: flex-start; }
   .portfolio-head p { margin-top: 30px; }
-  .project, .project.reverse { grid-template-columns: 1fr; gap: 40px; }
+  /* tablet: laptop left, text right for every project, so the width is used */
+  .projects { gap: 80px; margin-top: 60px; }
+  .project, .project.reverse { grid-template-columns: 1fr 1fr; gap: 40px; }
   .project.reverse .laptop { order: 0; }
-  .laptop { justify-self: start; }
+  .laptop { justify-self: start; --u: calc(min(364px, (100vw - 2 * var(--side) - 40px) / 2) / 100); width: calc(var(--u) * 100); }
+  /* about already fills a whole screen, so less gap after it */
+  .skills { margin-top: 80px; }
+  .testimonials { margin-top: 140px; }
+  .portfolio, .contact { margin-top: 120px; }
   .project-info, .project.reverse .project-info { text-align: left; align-items: flex-start; justify-self: start; }
-  .testimonials { padding-right: var(--side); }
-  .testimonial { flex-direction: column-reverse; align-items: flex-start; gap: 40px; }
-  .quote-photo { flex: none; }
-  .quote-photo .line { display: none; }
-  .quote-card { margin: 0; flex: none; width: 100%; padding-top: 60px; }
-  /* quote mark sits on the card's top border, like on desktop */
-  .quote-mark { top: calc(200px + 40px - 36px); left: 20px; }
-  .slider-controls { justify-content: flex-start; margin-left: -7px; }
   .contact-title { padding: 0 var(--side); }
   .contact-form { width: 100%; }
   .send-btn { align-self: flex-start; }
@@ -770,7 +768,7 @@ h2 {
   .portfolio { margin-top: 120px; }
   .portfolio-head h2 { font-size: 40px; }
   .projects { gap: 80px; margin-top: 70px; }
-  .project, .project.reverse { gap: 30px; }
+  .project, .project.reverse { grid-template-columns: 1fr; gap: 30px; }
   /* laptop fills the content width on phones */
   .laptop { --u: calc(min(364px, 100vw - 2 * var(--side)) / 100); width: calc(var(--u) * 100); }
   .project-info h3 { font-size: 30px; }
@@ -778,11 +776,14 @@ h2 {
   .project-info > p:not(.project-tech) { font-size: 15px; margin-top: 24px; }
   .btn-dark, .btn-outline { height: 47px; line-height: 44px; font-size: 16px; }
 
-  .testimonials { margin-top: 120px; }
-  .testimonial { gap: 30px; }
+  .testimonials { margin-top: 120px; padding-right: var(--side); }
+  .testimonial { flex-direction: column-reverse; align-items: flex-start; gap: 30px; }
+  .quote-photo { flex: none; }
+  .quote-photo .line { display: none; }
+  .slider-controls { justify-content: flex-start; margin-left: -7px; }
   .quote-photo .picture-slot { width: 142px; height: 142px; }
   .quote-mark { width: 64px; height: 46px; top: calc(142px + 30px - 23px); left: 14px; }
-  .quote-card { padding: 56px 14px 20px; border-width: 3px; border-radius: 16px; min-height: 268px; }
+  .quote-card { margin: 0; flex: none; width: 100%; padding: 56px 14px 20px; border-width: 3px; border-radius: 16px; min-height: 268px; }
   .quote-card p { font-size: 15px; line-height: 1.25; }
 
   .contact { margin-top: 120px; }
