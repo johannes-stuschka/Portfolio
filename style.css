@@ -671,12 +671,20 @@ h2 {
   .about { gap: 40px; padding-right: var(--side); }
   .about-portrait { flex: 0 0 auto; }
   .portrait-line { display: none; }
-  /* stacked layout: one rule for every section, everything starts at the left content edge,
-     headings lose the decorative lines that only work in the side-by-side desktop layout */
-  .skills-text h2 .line, .portfolio-head h2 .line, .contact-title .line { display: none; }
+  /* stacked layout: one rule for every section, everything starts at the left content edge;
+     heading lines run from the heading to the right screen edge */
+  .skills-text h2 { align-self: stretch; }
+  .skills-text h2, .portfolio-head h2, .contact-title { gap: 24px; }
+  .skills-text h2 .line, .portfolio-head h2 .line:last-child, .contact-title .line {
+    order: 1;
+    flex: 1;
+    width: auto; min-width: 40px; max-width: none;
+    margin: 0 calc(var(--side) * -1) 0 0;
+  }
+  .portfolio-head h2 .line:first-child { display: none; }
   .skills { flex-direction: column-reverse; align-items: flex-start; }
-  .skills-text { align-self: stretch; align-items: flex-start; text-align: left; max-width: 620px; }
-  .skills-text > p, .skills-text .skills-cta { max-width: none; margin-right: 0; }
+  .skills-text { align-self: stretch; align-items: flex-start; text-align: left; max-width: none; }
+  .skills-text > p, .skills-text .skills-cta { max-width: 620px; margin-right: 0; }
   .skills-text .btn { margin-right: 0; }
   .skill-grid { grid-template-columns: repeat(4, 130px); margin-left: 0; }
   .skill-grid li { align-items: flex-start; text-align: left; }
