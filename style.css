@@ -558,6 +558,24 @@ h2 {
 .copyright { font-size: 22px; }
 .footer .socials { gap: 42px; }
 
+/* Legal notice page */
+.legal-header { position: static; align-items: center; }
+.back-link { font-size: 18px; }
+.legal-page { max-width: 900px; padding-top: 80px; padding-bottom: 40px; }
+.legal-page h1 { font-size: 64px; line-height: 1.2; }
+.legal-sub { margin-top: 8px; color: var(--green-dark); }
+.legal-page section { margin-top: 40px; }
+.legal-page h2 { font-size: 24px; margin-bottom: 10px; }
+.legal-page p { font-size: 16px; line-height: 1.5; }
+.legal-page a { color: var(--green-dark); text-decoration: underline; }
+@media (max-width: 768px) {
+  .legal-header { padding-right: var(--side); }
+  .back-link { font-size: 15px; }
+  .legal-page { padding-top: 50px; }
+  .legal-page h1 { font-size: 40px; }
+  .legal-page h2 { font-size: 20px; }
+}
+
 /* ---------- Tablet ---------- */
 @media (max-width: 1280px) {
   :root { --side: 60px; }
