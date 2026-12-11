@@ -52,8 +52,17 @@ function alignHeroSlant() {
   heroPhoto.style.clipPath = `polygon(0 0, 100% 0, 100% ${yRight}px, 0 ${photo.height * 0.96}px)`;
 }
 
+// Hero is exactly one screen high: if its content does not fit, shrink the photo by the overflow
+const hero = document.querySelector('.hero');
+function fitHeroPhoto() {
+  heroPhoto.style.height = '';
+  const overflow = hero.scrollHeight - hero.clientHeight;
+  if (overflow > 0) heroPhoto.style.height = Math.max(120, heroPhoto.offsetHeight - overflow) + 'px';
+}
+
 function layoutHero() {
   fitHeroIam();
+  fitHeroPhoto();
   alignHeroSlant();
 }
 

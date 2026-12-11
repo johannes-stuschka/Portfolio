@@ -154,6 +154,13 @@ h2 {
   position: relative;
   max-width: 1440px;
   margin: 0 auto;
+  /* exactly one screen high; --rest is everything in the hero except the photo */
+  --rest: 300px;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
 }
 .hero-bg {
   position: absolute;
@@ -166,6 +173,7 @@ h2 {
   z-index: -1;
 }
 .hero-inner {
+  flex-shrink: 0;
   display: flex;
   align-items: flex-start;
   gap: 50px;
@@ -173,15 +181,16 @@ h2 {
 }
 .hero-photo {
   flex-shrink: 0;
-  width: 490px;
-  height: 673px;
+  width: auto;
+  height: clamp(200px, 100svh - var(--rest), 1000px);
+  aspect-ratio: 490 / 673;
   clip-path: polygon(0 0, 100% 0, 100% 78%, 0 96%);
 }
 .hero-text {
   display: flex;
   align-items: flex-start;
   gap: 30px;
-  margin-top: 178px;
+  margin-top: calc((100svh - var(--rest)) * 0.26);
 }
 .hero-name { display: flex; align-items: flex-start; gap: 24px; }
 .hero-iam {
@@ -207,10 +216,12 @@ h2 {
 .hero-text > div { display: flex; flex-direction: column; align-items: flex-start; }
 
 .hero-bottom {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 32px;
-  margin-top: 105px;
+  margin-top: auto;
+  padding-bottom: 40px;
 }
 .hero-bottom > .line { width: 100px; }
 .hero-mail { font-size: 24px; }
@@ -609,12 +620,10 @@ h2 {
 @media (max-width: 1280px) {
   :root { --side: 60px; }
   h2 { font-size: 72px; }
-  .hero-photo { width: 400px; height: 560px; }
-  .hero-text { margin-top: 140px; }
+  .hero-text { margin-top: calc((100svh - var(--rest)) * 0.25); }
   .hero h1 { font-size: 52px; }
   .hero-role { font-size: 38px; }
   .hero-btn { margin-left: 0; }
-  .hero-bg { height: 700px; }
   .lang { margin-left: 40px; }
   .portrait-ring { width: 360px; height: 360px; }
   .skill-grid { grid-template-columns: repeat(3, 130px); margin-left: 0; }
@@ -628,9 +637,14 @@ h2 {
 
 @media (max-width: 1024px) {
   .hero-inner { flex-direction: column; align-items: center; gap: 40px; padding-right: var(--side); }
+  .hero { --rest: 420px; }
+  /* stacked hero: spacing and type shrink on low screens so the photo keeps its room */
+  .hero-inner { padding-top: clamp(90px, 13svh, 130px); gap: clamp(16px, 3svh, 40px); }
   .hero-text { margin-top: 0; }
-  .hero-bg { height: 640px; }
-  .hero-bottom { margin-top: 60px; }
+  .hero h1 { font-size: min(52px, 6svh); }
+  .hero-role { font-size: min(38px, 4.4svh); }
+  .hero-btn { margin-top: clamp(16px, 3svh, 55px); }
+  .hero-bottom { padding: clamp(16px, 3svh, 40px) 0; }
   .about, .skills, .contact-inner { flex-direction: column; padding-right: var(--side); }
   .about-portrait { align-self: center; margin-top: 0; }
   .portrait-line { display: none; }
@@ -675,15 +689,16 @@ h2 {
   .menu-open { overflow: hidden; }
   .lang { margin: 20px 0 0; }
 
-  .hero-bg { height: 560px; clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); }
-  .hero-inner { flex-direction: column; align-items: stretch; gap: 30px; padding: 125px var(--side) 0; }
-  .hero-photo { width: 100%; max-width: 307px; height: 426px; align-self: center; clip-path: polygon(0 0, 100% 0, 100% 87%, 0 98%); }
+
+  .hero-inner { flex-direction: column; align-items: stretch; gap: clamp(16px, 3.5svh, 30px); padding: clamp(90px, 15svh, 125px) var(--side) 0; }
+  .hero { --rest: 340px; }
+  .hero-photo { max-width: 100%; aspect-ratio: 307 / 426; align-self: center; }
   .hero-text { margin-top: 0; gap: 8px; justify-content: center; }
   .hero-name { gap: 10px; }
   .hero h1 { font-size: clamp(24px, 7.7vw, 30px); }
   .hero-role { font-size: clamp(19px, 6.1vw, 24px); }
   .hero-btn { display: table; margin: 30px auto 0; height: 47px; line-height: 47px; font-size: 16px; border-radius: 8px; }
-  .hero-bottom { margin-top: 42px; gap: 14px; }
+  .hero-bottom { gap: 14px; padding-bottom: 30px; }
   .hero-bottom > .line { width: 93px; }
   .socials { gap: 40px; }
   .social { width: 32px; height: 32px; }
