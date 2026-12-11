@@ -692,9 +692,13 @@ h2 {
     margin: 0 calc(var(--side) * -1) 0 0;
   }
   .portfolio-head h2 .line:first-child { display: none; }
-  /* skills keep their own layout: text right-aligned on tablet, centred on phones */
-  .skills { flex-direction: column-reverse; align-items: center; }
-  .skills-text { align-self: flex-end; }
+  /* skills follow the same rule: heading left, its line runs to the right screen edge */
+  .skills { flex-direction: column-reverse; align-items: flex-start; padding-right: 0; }
+  .skills-text { align-self: stretch; align-items: flex-start; text-align: left; max-width: none; }
+  .skills-text h2 { align-self: stretch; gap: 24px; }
+  .skills-text h2 .line { flex: 1; width: auto; min-width: 40px; margin-right: 0; }
+  .skills-text > p, .skills-text .skills-cta, .skills-text .btn { margin-right: var(--side); }
+  .skills-text > p { max-width: 520px; }
   .skill-grid { grid-template-columns: repeat(4, 130px); }
   .portfolio-head { text-align: left; }
   .portfolio-head h2 { justify-content: flex-start; }
@@ -764,12 +768,8 @@ h2 {
   .about-list svg { width: 26px; height: 26px; }
 
   .skills { margin-top: 120px; gap: 40px; padding-right: 0; }
-  .skills-text { align-self: stretch; align-items: center; text-align: center; }
-  .skills-text h2 { align-self: flex-end; gap: 17px; }
-  .skills-text h2 .line { width: 26px; }
-  .skills-text > p, .skills-text .skills-cta, .skills-text .btn { margin-right: var(--side); }
   .skills-text > p:first-of-type { margin-top: 30px; }
-  .skills-text .skills-cta { font-size: 22px; font-weight: 700; }
+  .skills-text .skills-cta { font-size: 22px; font-weight: 700; white-space: normal; }
   .skills-text .btn { height: 47px; line-height: 47px; font-size: 16px; border-radius: 8px; margin-top: 30px; }
   .skill-grid { padding-right: var(--side); column-gap: 10px; row-gap: 20px; }
   .skill-grid li { font-size: 13px; }
