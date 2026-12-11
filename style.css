@@ -7,6 +7,8 @@
   --slot: #E2DCCB;
   --muted: #555555;
   --side: 100px;
+  /* space between the 1440px content box and the screen edge, so edge lines still reach the edge on wide screens */
+  --bleed: max(0px, (100vw - 1440px) / 2);
 }
 
 * { box-sizing: border-box; }
@@ -233,7 +235,7 @@ h2 {
   margin-top: auto;
   padding-bottom: 40px;
 }
-.hero-bottom > .line { width: 100px; }
+.hero-bottom > .line { width: calc(100px + var(--bleed)); margin-left: calc(var(--bleed) * -1); }
 .hero-mail { font-size: clamp(16px, 2.2vw, 24px); }
 /* keep the row clear of the vertical scroll hint on the right */
 .hero-bottom { padding-right: 140px; }
@@ -318,7 +320,7 @@ h2 {
   border-radius: 50%;
 }
 .portrait-ring .picture-slot { border-radius: 50%; }
-.portrait-line { flex: 1; height: 3px; background: var(--green); }
+.portrait-line { flex: 1; height: 3px; background: var(--green); margin-right: calc(var(--bleed) * -1); }
 
 /* Skills */
 .skills {
@@ -361,7 +363,7 @@ h2 {
   max-width: 600px;
 }
 .skills-text h2 { display: flex; align-items: center; gap: 34px; white-space: nowrap; }
-.skills-text h2 .line { width: 66px; }
+.skills-text h2 .line { width: calc(66px + var(--bleed)); margin-right: calc(var(--bleed) * -1); }
 .skills-text > p { max-width: 400px; margin-right: 99px; font-size: 16px; line-height: 1.2; }
 .skills-text > p:first-of-type { margin-top: 56px; }
 .skills-text .skills-cta {
@@ -382,7 +384,7 @@ h2 {
   justify-content: center;
 }
 .portfolio-head h2 .line:first-child { width: 102px; margin-left: auto; }
-.portfolio-head h2 .line:last-child { flex: 1; max-width: 506px; margin-right: calc(var(--side) * -1); margin-left: 0; }
+.portfolio-head h2 .line:last-child { flex: 1; max-width: calc(506px + var(--bleed)); margin-right: calc((var(--side) + var(--bleed)) * -1); margin-left: 26px; }
 .portfolio-head h2 .line { margin: 0 26px; }
 .portfolio-head p { margin-top: 70px; font-size: 16px; line-height: 1.2; }
 
@@ -507,7 +509,7 @@ h2 {
   border-radius: 50%;
   font-size: 14px;
 }
-.quote-photo .line { flex: 1; }
+.quote-photo .line { flex: 1; margin-right: calc(var(--bleed) * -1); }
 
 .slider-controls {
   display: flex;
@@ -543,7 +545,7 @@ h2 {
   max-width: 1440px;
   margin: 0 auto;
 }
-.contact-title .line { width: 536px; }
+.contact-title .line { width: calc(536px + var(--bleed)); margin-left: calc(var(--bleed) * -1); }
 .contact-inner {
   display: flex;
   justify-content: space-between;
@@ -633,9 +635,14 @@ h2 {
   .legal-page h2 { font-size: 20px; }
 }
 
-/* side by side: the photo never takes so much width that the name gets tiny */
-@media (min-width: 1025px) {
+/* side by side (desktop, and tablets held sideways): the photo never takes so much width that the name gets tiny */
+@media (min-width: 1025px), (min-width: 769px) and (orientation: landscape) {
   .hero-photo { height: min(clamp(200px, 100svh - var(--rest), 1000px), (min(100vw, 1440px) - 740px) * 1.374); }
+}
+
+/* below 1440px four skill columns leave the German heading too little room */
+@media (max-width: 1439px) {
+  .skill-grid { grid-template-columns: repeat(3, 130px); }
 }
 
 /* ---------- Tablet ---------- */
@@ -648,7 +655,7 @@ h2 {
   .hero-role { font-size: 38px; }
   .hero-btn { margin-left: 0; }
   .lang { margin-left: 40px; }
-  .skill-grid { grid-template-columns: repeat(3, 130px); margin-left: 0; }
+  .skill-grid { margin-left: 0; }
   .project { gap: 60px; }
   .project-links { gap: 30px; }
   .quote-card { padding: 33px 48px; margin-right: 30px; }
@@ -657,8 +664,9 @@ h2 {
   .contact-title .line { width: calc(var(--side) + 300px); }
 }
 
-@media (max-width: 1024px) {
-  .hero-inner { flex-direction: column; align-items: center; gap: 40px; padding-right: var(--side); }
+/* stacked hero on upright tablets; held sideways they keep photo and name side by side */
+@media (max-width: 1024px) and (orientation: portrait) {
+  .hero-inner { flex-direction: column; align-items: center; padding-right: var(--side); }
   .hero { --rest: 420px; }
   /* stacked hero: spacing and type shrink on low screens so the photo keeps its room */
   .hero-inner { padding-top: clamp(90px, 13svh, 130px); gap: clamp(16px, 3svh, 40px); }
@@ -667,6 +675,9 @@ h2 {
   .hero-role { font-size: min(38px, 4.4svh); }
   .hero-btn { margin-top: clamp(16px, 3svh, 55px); }
   .hero-bottom { padding: clamp(16px, 3svh, 40px) 0; }
+}
+
+@media (max-width: 1024px) {
   .skills, .contact-inner { flex-direction: column; padding-right: var(--side); }
   .about { gap: 40px; padding-right: var(--side); }
   .about-portrait { flex: 0 0 auto; }
@@ -696,6 +707,8 @@ h2 {
   /* about already fills a whole screen, so less gap after it */
   .skills { margin-top: 80px; }
   .testimonials { margin-top: 140px; }
+  /* the photo never touches the screen edge: a piece of line always runs out to it */
+  .quote-photo .line { min-width: 40px; }
   .portfolio, .contact { margin-top: 120px; }
   .project-info, .project.reverse .project-info { text-align: left; align-items: flex-start; justify-self: start; }
   .contact-title { padding: 0 var(--side); }
@@ -735,8 +748,8 @@ h2 {
   .hero-photo { max-width: 100%; aspect-ratio: 307 / 426; align-self: center; }
   .hero-text { margin-top: 0; gap: 8px; justify-content: center; }
   .hero-name { gap: 10px; }
-  .hero h1 { font-size: clamp(24px, 7.7vw, 30px); }
-  .hero-role { font-size: clamp(19px, 6.1vw, 24px); }
+  .hero h1 { font-size: clamp(24px, 7.7vw, 40px); }
+  .hero-role { font-size: clamp(19px, 6.1vw, 32px); }
   .hero-btn { display: table; margin: 30px auto 0; height: 47px; line-height: 47px; font-size: 16px; border-radius: 8px; }
   .hero-bottom { gap: 14px; padding-bottom: 30px; }
   .hero-bottom > .line { width: 93px; }
@@ -746,12 +759,9 @@ h2 {
   .hero-mail, .scroll-down { display: none; }
 
   .about h2 { font-size: 44px; }
-  .about { flex-direction: column; min-height: 0; padding-top: 103px; gap: 40px; }
-  .about-portrait { align-self: center; }
   .about-text > p, .about-list { margin-top: 20px; }
   .about-list li { gap: 26px; }
   .about-list svg { width: 26px; height: 26px; }
-  .portrait-ring { width: 280px; height: 280px; padding: 12px; border-width: 3px; }
 
   .skills { margin-top: 120px; gap: 40px; padding-right: 0; }
   .skills-text { align-self: stretch; align-items: center; text-align: center; }
@@ -761,18 +771,14 @@ h2 {
   .skills-text > p:first-of-type { margin-top: 30px; }
   .skills-text .skills-cta { font-size: 22px; font-weight: 700; }
   .skills-text .btn { height: 47px; line-height: 47px; font-size: 16px; border-radius: 8px; margin-top: 30px; }
-  .skill-grid { grid-template-columns: repeat(3, 1fr); width: 100%; padding-right: var(--side); column-gap: 10px; row-gap: 20px; }
+  .skill-grid { padding-right: var(--side); column-gap: 10px; row-gap: 20px; }
   .skill-grid li { font-size: 13px; }
   .skill-grid img, .skill-grid svg { width: 50px; height: 50px; }
 
   .portfolio { margin-top: 120px; }
   .portfolio-head h2 { font-size: 40px; }
   .projects { gap: 80px; margin-top: 70px; }
-  .project, .project.reverse { grid-template-columns: 1fr; gap: 30px; }
-  /* laptop fills the content width on phones */
-  .laptop { --u: calc(min(364px, 100vw - 2 * var(--side)) / 100); width: calc(var(--u) * 100); }
   .project-info h3 { font-size: 30px; }
-  .project-tech { font-size: 22px; }
   .project-info > p:not(.project-tech) { font-size: 15px; margin-top: 24px; }
   .btn-dark, .btn-outline { height: 47px; line-height: 44px; font-size: 16px; }
 
@@ -805,4 +811,36 @@ h2 {
   .footer .socials { order: 2; gap: 38px; }
   .footer .social { width: 34px; height: 34px; }
   .footer .legal { order: 3; font-size: 16px; }
+}
+
+/* narrow phones: about, skills and projects stack; from 600px up they keep the tablet layout side by side */
+@media (max-width: 599px) {
+  .about { flex-direction: column; align-items: stretch; min-height: 0; padding-top: 103px; gap: 40px; }
+  .about-text { max-width: none; }
+  .about-portrait { align-self: center; }
+  .portrait-ring { width: 280px; height: 280px; padding: 12px; border-width: 3px; }
+
+  .skill-grid { grid-template-columns: repeat(3, 1fr); width: 100%; }
+
+  .project, .project.reverse { grid-template-columns: 1fr; gap: 30px; }
+  /* laptop fills the content width on phones */
+  .laptop { --u: calc(min(364px, 100vw - 2 * var(--side)) / 100); width: calc(var(--u) * 100); }
+  .project-tech { font-size: 22px; }
+}
+
+/* phones held sideways and other very low windows: the hero still fits on one screen */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { min-height: 0; }
+  .hero-inner { padding-top: 80px; }
+  .hero-text { margin-top: 0; }
+  .hero h1 { font-size: min(52px, 9svh); }
+  .hero-role { font-size: min(38px, 6.6svh); }
+  .hero-btn { margin-top: 16px; }
+  .hero-bottom { padding-bottom: 16px; }
+}
+@media (max-height: 500px) and (orientation: landscape) and (max-width: 768px) {
+  .hero-inner { flex-direction: row; align-items: flex-start; gap: 30px; padding: 80px var(--side) 0; }
+  .hero-photo { align-self: auto; }
+  .hero-text { justify-content: flex-start; }
+  .hero-btn { display: inline-block; margin: 16px 0 0; }
 }
