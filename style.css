@@ -101,8 +101,8 @@ h2 {
 
 /* Logo */
 .logo { display: inline-block; line-height: 0; }
-.logo svg { height: 42px; width: auto; color: var(--ink); }
-.logo-light svg { height: 56px; color: var(--bg); }
+.logo svg { height: 32px; width: auto; color: var(--ink); }
+.logo-light svg { height: 42px; color: var(--bg); }
 
 /* Header */
 .header {
@@ -677,8 +677,8 @@ h2 {
   h2 { font-size: 44px; }
 
   .header { padding: 29px 19px 0 var(--side); }
-  .logo svg { height: 40px; }
-  .logo-light svg { height: 52px; }
+  .logo svg { height: 30px; }
+  .logo-light svg { height: 38px; }
   .menu-toggle { display: flex; z-index: 2; }
   .nav {
     position: fixed;
