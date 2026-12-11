@@ -626,11 +626,20 @@ h2 {
   justify-content: space-between;
   min-height: 287px;
 }
-.footer-left { display: flex; flex-direction: column; gap: 8px; }
+.footer-left { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.footer-legal { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .footer .legal { color: var(--bg); font-size: 15px; }
 .footer .legal:hover { color: var(--green); }
 .copyright { font-size: 22px; }
 .footer .socials { gap: 42px; }
+/* tablet: too narrow for three columns, so two rows (logo and icons, then links and copyright) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .footer-inner { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: center; gap: 36px 40px; min-height: 0; padding: 64px var(--side) 56px; }
+  .footer-left { display: contents; }
+  .footer .socials { grid-area: 1 / 2; justify-self: end; }
+  .footer-legal { grid-area: 2 / 1; }
+  .copyright { grid-area: 2 / 2; justify-self: end; font-size: 18px; }
+}
 
 /* Legal notice page: same look as the homepage (shape band, big heading with its line, green accents) */
 .legal-header .lang { margin: 0; }
@@ -643,6 +652,7 @@ h2 {
 }
 .back-link { font-size: 18px; }
 .legal-title { display: flex; align-items: center; gap: 35px; margin-top: 24px; font-size: 90px; line-height: 1.2; }
+.legal-title > span:first-child { min-width: 0; } /* long German words may break at their soft hyphen */
 .legal-title .line { flex: 1; min-width: 40px; margin-right: calc((var(--side) + var(--bleed)) * -1); }
 .legal-sub { max-width: 640px; margin-top: 12px; font-size: 20px; line-height: 1.4; color: var(--green-dark); }
 .legal-body {
@@ -664,6 +674,9 @@ h2 {
 .legal-text h2 { font-size: 24px; line-height: 1.3; }
 .legal-text p { margin-top: 12px; font-size: 16px; line-height: 1.6; }
 .legal-page a:not(.back-link) { color: var(--green-dark); text-decoration: underline; overflow-wrap: anywhere; }
+.legal-date { font-size: 14px; color: var(--muted); }
+/* placeholders that must be filled in before the site goes live */
+.todo { background: #FFE58A; color: var(--ink); padding: 0 4px; }
 @media (max-width: 1280px) {
   .legal-title { font-size: 72px; }
 }
@@ -869,7 +882,8 @@ h2 {
   .copyright { order: 1; }
   .footer .socials { order: 2; gap: 38px; }
   .footer .social { width: 34px; height: 34px; }
-  .footer .legal { order: 3; font-size: 16px; }
+  .footer-legal { order: 3; }
+  .footer .legal { font-size: 16px; }
 }
 
 /* narrow phones: about, skills and projects stack; from 600px up they keep the tablet layout side by side */
