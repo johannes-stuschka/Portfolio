@@ -80,6 +80,8 @@ function layoutHero() {
   fitHeroIam();
   fitHeroPhoto();
   fitHeroName();
+  // the button lines up with the name, not with "I am"
+  hero.style.setProperty('--name-x', heroName.getBoundingClientRect().left - heroNameBlock.getBoundingClientRect().left + 'px');
   fitHeroPhoto();
   alignHeroSlant();
 }

@@ -9,6 +9,10 @@
   --side: 100px;
   /* space between the 1440px content box and the screen edge, so edge lines still reach the edge on wide screens */
   --bleed: max(0px, (100vw - 1440px) / 2);
+  /* one visible gap between all sections (smaller on tablet and phone) */
+  --gap: 160px;
+  /* empty space below the hero's bottom row, taken off the gap before About */
+  --hero-pb: 40px;
 }
 
 * { box-sizing: border-box; }
@@ -168,6 +172,7 @@ h2 {
   margin: 0 auto;
   /* exactly one screen high; --rest is everything in the hero except the photo */
   --rest: 300px;
+  --photo-h: clamp(200px, 100svh - var(--rest), 1000px);
   display: flex;
   flex-direction: column;
   height: 100vh;
@@ -190,11 +195,13 @@ h2 {
   align-items: flex-start;
   gap: 50px;
   padding: 130px 0 0 var(--side);
+  /* room the photo cannot use (tall windows) is split above and below the content */
+  margin-top: max(0px, (100svh - var(--rest) - var(--photo-h)) / 2);
 }
 .hero-photo {
   flex-shrink: 0;
   width: auto;
-  height: clamp(200px, 100svh - var(--rest), 1000px);
+  height: var(--photo-h);
   aspect-ratio: 490 / 673;
   clip-path: polygon(0 0, 100% 0, 100% 78%, 0 96%);
 }
@@ -202,7 +209,7 @@ h2 {
   display: flex;
   align-items: flex-start;
   gap: 30px;
-  margin-top: calc((100svh - var(--rest)) * 0.26);
+  margin-top: calc(var(--photo-h) * 0.26);
 }
 .hero-name { display: flex; align-items: flex-start; gap: 24px; }
 .hero-iam {
@@ -224,7 +231,7 @@ h2 {
   line-height: 1.2;
   color: var(--green-dark);
 }
-.hero-btn { margin: 55px 0 0 173px; }
+.hero-btn { margin: 55px 0 0 var(--name-x, 0px); } /* --name-x from script.js: flush with the name */
 .hero-text > div { display: flex; flex-direction: column; align-items: flex-start; }
 
 .hero-bottom {
@@ -233,7 +240,7 @@ h2 {
   align-items: center;
   gap: 32px;
   margin-top: auto;
-  padding-bottom: 40px;
+  padding-bottom: var(--hero-pb);
 }
 .hero-bottom > .line { width: calc(100px + var(--bleed)); margin-left: calc(var(--bleed) * -1); }
 .hero-mail { font-size: clamp(16px, 2.2vw, 24px); }
@@ -286,10 +293,7 @@ h2 {
   align-items: center;
   gap: 60px;
   /* fits on one screen: text left, portrait right */
-  min-height: 100vh;
-  min-height: 100svh;
-  padding-top: min(40px, 4svh);
-  padding-bottom: min(40px, 4svh);
+  padding-top: calc(var(--gap) - var(--hero-pb));
   padding-right: 0;
 }
 .about-text { flex: 1 1 0; max-width: 480px; }
@@ -327,7 +331,7 @@ h2 {
   display: flex;
   justify-content: space-between;
   gap: 60px;
-  margin-top: 215px;
+  margin-top: var(--gap);
   padding-right: 0;
 }
 .skill-grid {
@@ -376,7 +380,7 @@ h2 {
 .skills-text .btn { margin: 42px 99px 0 0; }
 
 /* Portfolio */
-.portfolio { margin-top: 170px; }
+.portfolio { margin-top: var(--gap); }
 .portfolio-head { text-align: center; }
 .portfolio-head h2 {
   display: flex;
@@ -467,7 +471,8 @@ h2 {
 .project-links { display: flex; gap: 90px; margin-top: 30px; }
 
 /* Testimonials */
-.testimonials { margin-top: 215px; padding-right: 0; }
+/* the quote mark sticks out 36px above the card */
+.testimonials { margin-top: calc(var(--gap) + 36px); padding-right: 0; }
 .testimonial {
   display: flex;
   align-items: flex-start;
@@ -541,7 +546,7 @@ h2 {
 .dot.active { background: var(--green); }
 
 /* Contact */
-.contact { margin-top: 175px; }
+.contact { margin-top: var(--gap); }
 .contact-title {
   display: flex;
   align-items: center;
@@ -604,7 +609,7 @@ h2 {
 
 /* Footer */
 .footer {
-  margin-top: 90px;
+  margin-top: var(--gap);
   background: var(--ink);
   border-top: 3px solid var(--green);
   color: var(--bg);
@@ -621,27 +626,60 @@ h2 {
 .copyright { font-size: 22px; }
 .footer .socials { gap: 42px; }
 
-/* Legal notice page */
-.legal-header { position: static; align-items: center; }
+/* Legal notice page: same look as the homepage (shape band, big heading with its line, green accents) */
+.legal-header .lang { margin: 0; }
+.legal-intro {
+  /* the band's lower edge rises to the right, like the hero */
+  --rise: min(8vw, 120px);
+  padding: 140px 0 calc(var(--rise) + 40px);
+  background: var(--bg-shape);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--rise)), 0 100%);
+}
 .back-link { font-size: 18px; }
-.legal-page { max-width: 900px; padding-top: 80px; padding-bottom: 40px; }
-.legal-page h1 { font-size: 64px; line-height: 1.2; }
-.legal-sub { margin-top: 8px; color: var(--green-dark); }
-.legal-page section { margin-top: 40px; }
-.legal-page h2 { font-size: 24px; margin-bottom: 10px; }
-.legal-page p { font-size: 16px; line-height: 1.5; }
-.legal-page a { color: var(--green-dark); text-decoration: underline; }
+.legal-title { display: flex; align-items: center; gap: 35px; margin-top: 24px; font-size: 90px; line-height: 1.2; }
+.legal-title .line { flex: 1; min-width: 40px; margin-right: calc((var(--side) + var(--bleed)) * -1); }
+.legal-sub { max-width: 640px; margin-top: 12px; font-size: 20px; line-height: 1.4; color: var(--green-dark); }
+.legal-body {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 680px);
+  justify-content: space-between;
+  gap: 64px 80px;
+  margin-top: 70px;
+}
+.legal-facts { display: flex; flex-direction: column; gap: 48px; }
+.legal-fact h2 {
+  display: flex; align-items: center; gap: 16px;
+  font-size: 14px; font-weight: 600; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--green-dark);
+}
+.legal-fact h2::before { content: ''; flex: none; width: 40px; height: 2px; background: var(--ink); }
+.legal-fact p { margin-top: 14px; font-size: 20px; line-height: 1.5; }
+.legal-text { display: flex; flex-direction: column; gap: 44px; }
+.legal-text h2 { font-size: 24px; line-height: 1.3; }
+.legal-text p { margin-top: 12px; font-size: 16px; line-height: 1.6; }
+.legal-page a:not(.back-link) { color: var(--green-dark); text-decoration: underline; overflow-wrap: anywhere; }
+@media (max-width: 1280px) {
+  .legal-title { font-size: 72px; }
+}
+@media (max-width: 1024px) {
+  .legal-title { gap: 24px; }
+  .legal-body { grid-template-columns: minmax(0, 680px); }
+  .legal-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 60px; }
+  .legal-fact p { font-size: 18px; }
+}
 @media (max-width: 768px) {
   .legal-header { padding-right: var(--side); }
+  .legal-intro { padding-top: 100px; }
   .back-link { font-size: 15px; }
-  .legal-page { padding-top: 50px; }
-  .legal-page h1 { font-size: 40px; }
-  .legal-page h2 { font-size: 20px; }
+  .legal-title { margin-top: 16px; font-size: 44px; }
+  .legal-sub { font-size: 16px; }
+  .legal-body { margin-top: 40px; }
+  .legal-text h2 { font-size: 20px; }
 }
 
-/* side by side (desktop, and tablets held sideways): the photo never takes so much width that the name gets tiny */
-@media (min-width: 1025px), (min-width: 769px) and (orientation: landscape) {
-  .hero-photo { height: min(clamp(200px, 100svh - var(--rest), 1000px), (min(100vw, 1440px) - 740px) * 1.374); }
+/* side by side (landscape windows from tablet up): the photo never takes so much width that the name gets tiny */
+@media (min-width: 769px) and (orientation: landscape) {
+  .hero { --photo-h: min(clamp(200px, 100svh - var(--rest), 1000px), (min(100vw, 1440px) - 740px) * 1.374); }
 }
 
 /* below 1440px four skill columns leave the German heading too little room */
@@ -654,10 +692,9 @@ h2 {
   :root { --side: 60px; }
   h2 { font-size: 72px; }
   .about h2 { font-size: min(72px, 11svh, 8vw); white-space: nowrap; }
-  .hero-text { margin-top: calc((100svh - var(--rest)) * 0.25); }
+  .hero-text { margin-top: calc(var(--photo-h) * 0.25); }
   .hero h1 { font-size: 52px; }
   .hero-role { font-size: 38px; }
-  .hero-btn { margin-left: 0; }
   .lang { margin-left: 40px; }
   .skill-grid { margin-left: 0; }
   .project { gap: 60px; }
@@ -668,21 +705,39 @@ h2 {
   .contact-title .line { width: calc(var(--side) + 300px); }
 }
 
-/* stacked hero on upright tablets; held sideways they keep photo and name side by side */
-@media (max-width: 1024px) and (orientation: portrait) {
+/* stacked hero on every upright window (tablets, monitors turned or tall browser windows);
+   landscape windows keep photo and name side by side */
+@media (orientation: portrait) {
   .hero-inner { flex-direction: column; align-items: center; padding-right: var(--side); }
   .hero { --rest: 420px; }
   /* stacked hero: spacing and type shrink on low screens so the photo keeps its room */
-  .hero-inner { padding-top: clamp(90px, 13svh, 130px); gap: clamp(16px, 3svh, 40px); }
+  .hero-inner { padding-top: clamp(90px, 13svh, 130px); gap: var(--hero-pb); }
   .hero-text { margin-top: 0; }
-  .hero h1 { font-size: min(52px, 6svh); }
-  .hero-role { font-size: min(38px, 4.4svh); }
+  /* name block sits midway between the photo's lowest visible point (96% of its box) and the bottom row */
+  .hero-inner { flex: 1 0 auto; }
+  .hero-text { flex: 1 0 auto; align-items: center; margin-bottom: calc(var(--photo-h) * 0.04); }
+  .hero h1 { font-size: min(6svh, max(52px, 4.6vw)); }
+  .hero-role { font-size: min(4.4svh, max(38px, 3.5vw)); }
   .hero-btn { margin-top: clamp(16px, 3svh, 55px); }
-  .hero-bottom { padding: clamp(16px, 3svh, 40px) 0; }
+  :root { --hero-pb: clamp(16px, 3svh, 40px); }
+  .hero-bottom { padding: var(--hero-pb) 0; }
+}
+
+/* skills stack up to 1150px: next to the grid the German heading has no room there;
+   heading left, its line runs to the right screen edge, like every stacked section */
+@media (max-width: 1150px) {
+  .skills { flex-direction: column-reverse; align-items: flex-start; padding-right: 0; }
+  .skills-text { align-self: stretch; align-items: flex-start; text-align: left; max-width: none; }
+  .skills-text h2 { align-self: stretch; gap: 24px; }
+  .skills-text h2 .line { flex: 1; width: auto; min-width: 40px; margin-right: 0; }
+  .skills-text > p, .skills-text .skills-cta, .skills-text .btn { margin-right: var(--side); }
+  .skills-text > p { max-width: 520px; }
+  .skill-grid { grid-template-columns: repeat(4, 130px); }
 }
 
 @media (max-width: 1024px) {
-  .skills, .contact-inner { flex-direction: column; padding-right: var(--side); }
+  :root { --gap: 120px; }
+  .contact-inner { flex-direction: column; padding-right: var(--side); }
   .about { gap: 40px; padding-right: var(--side); }
   .about-portrait { flex: 0 0 auto; }
   .portrait-line { display: none; }
@@ -696,14 +751,6 @@ h2 {
     margin: 0 calc(var(--side) * -1) 0 0;
   }
   .portfolio-head h2 .line:first-child { display: none; }
-  /* skills follow the same rule: heading left, its line runs to the right screen edge */
-  .skills { flex-direction: column-reverse; align-items: flex-start; padding-right: 0; }
-  .skills-text { align-self: stretch; align-items: flex-start; text-align: left; max-width: none; }
-  .skills-text h2 { align-self: stretch; gap: 24px; }
-  .skills-text h2 .line { flex: 1; width: auto; min-width: 40px; margin-right: 0; }
-  .skills-text > p, .skills-text .skills-cta, .skills-text .btn { margin-right: var(--side); }
-  .skills-text > p { max-width: 520px; }
-  .skill-grid { grid-template-columns: repeat(4, 130px); }
   .portfolio-head { text-align: left; }
   .portfolio-head h2 { justify-content: flex-start; }
   .portfolio-head p { margin-top: 30px; }
@@ -712,12 +759,8 @@ h2 {
   .project, .project.reverse { grid-template-columns: 1fr 1fr; gap: 40px; }
   .project.reverse .laptop { order: 0; }
   .laptop { justify-self: start; --u: calc(min(364px, (100vw - 2 * var(--side) - 40px) / 2) / 100); width: calc(var(--u) * 100); }
-  /* about already fills a whole screen, so less gap after it */
-  .skills { margin-top: 80px; }
-  .testimonials { margin-top: 140px; }
   /* the photo never touches the screen edge: a piece of line always runs out to it */
   .quote-photo .line { min-width: 40px; }
-  .portfolio, .contact { margin-top: 120px; }
   .project-info, .project.reverse .project-info { text-align: left; align-items: flex-start; justify-self: start; }
   .contact-title { padding: 0 var(--side); }
   .contact-form { width: 100%; }
@@ -727,7 +770,7 @@ h2 {
 
 /* ---------- Mobile ---------- */
 @media (max-width: 768px) {
-  :root { --side: 24px; }
+  :root { --side: 24px; --gap: 100px; --hero-pb: 30px; }
   h2 { font-size: 44px; }
 
   .header { padding: 29px 19px 0 var(--side); }
@@ -751,7 +794,7 @@ h2 {
   .lang { margin: 20px 0 0; }
 
 
-  .hero-inner { flex-direction: column; align-items: stretch; gap: clamp(16px, 3.5svh, 30px); padding: clamp(90px, 15svh, 125px) var(--side) 0; }
+  .hero-inner { flex-direction: column; align-items: stretch; gap: var(--hero-pb); padding: clamp(90px, 15svh, 125px) var(--side) 0; }
   .hero { --rest: 340px; }
   .hero-photo { max-width: 100%; aspect-ratio: 307 / 426; align-self: center; }
   .hero-text { margin-top: 0; gap: 8px; justify-content: center; }
@@ -759,7 +802,7 @@ h2 {
   .hero h1 { font-size: clamp(24px, 7.7vw, 40px); }
   .hero-role { font-size: clamp(19px, 6.1vw, 32px); }
   .hero-btn { display: table; margin: 30px auto 0; height: 47px; line-height: 47px; font-size: 16px; border-radius: 8px; }
-  .hero-bottom { gap: 14px; padding-bottom: 30px; }
+  .hero-bottom { gap: 14px; }
   .hero-bottom > .line { width: 93px; }
   .hero-bottom { padding-right: 0; }
   .socials { gap: 40px; }
@@ -771,7 +814,7 @@ h2 {
   .about-list li { gap: 26px; }
   .about-list svg { width: 26px; height: 26px; }
 
-  .skills { margin-top: 120px; gap: 40px; padding-right: 0; }
+  .skills { gap: 40px; padding-right: 0; }
   .skills-text > p:first-of-type { margin-top: 30px; }
   .skills-text .skills-cta { font-size: 22px; font-weight: 700; white-space: normal; }
   .skills-text .btn { height: 47px; line-height: 47px; font-size: 16px; border-radius: 8px; margin-top: 30px; }
@@ -779,14 +822,13 @@ h2 {
   .skill-grid li { font-size: 13px; }
   .skill-grid img, .skill-grid svg { width: 50px; height: 50px; }
 
-  .portfolio { margin-top: 120px; }
   .portfolio-head h2 { font-size: 40px; }
   .projects { gap: 80px; margin-top: 70px; }
   .project-info h3 { font-size: 30px; }
   .project-info > p:not(.project-tech) { font-size: 15px; margin-top: 24px; }
   .btn-dark, .btn-outline { height: 47px; line-height: 44px; font-size: 16px; }
 
-  .testimonials { margin-top: 120px; padding-right: var(--side); }
+  .testimonials { margin-top: var(--gap); padding-right: var(--side); }
   .testimonial { flex-direction: column-reverse; align-items: flex-start; gap: 30px; }
   .quote-photo { flex: none; }
   .quote-photo .line { display: none; }
@@ -796,7 +838,6 @@ h2 {
   .quote-card { margin: 0; flex: none; width: 100%; padding: 56px 14px 20px; border-width: 3px; border-radius: 16px; min-height: 268px; }
   .quote-card p { font-size: 15px; line-height: 1.25; }
 
-  .contact { margin-top: 120px; }
   .contact-inner { margin-top: 30px; gap: 30px; }
   .contact-text { gap: 20px; }
   .contact-text h3 { font-size: 24px; }
@@ -807,7 +848,6 @@ h2 {
   .send-btn { width: auto; min-width: 194px; white-space: nowrap; height: 48px; line-height: 48px; font-size: 16px; border-radius: 8px; }
   .to-top { padding-right: var(--side); margin-top: 30px; }
 
-  .footer { margin-top: 40px; }
   .footer-inner { flex-direction: column; align-items: flex-start; justify-content: center; gap: 28px; padding: 60px var(--side) 40px; }
   .footer-left { display: contents; }
   .footer .logo-light { order: 0; }
@@ -819,7 +859,7 @@ h2 {
 
 /* narrow phones: about, skills and projects stack; from 600px up they keep the tablet layout side by side */
 @media (max-width: 599px) {
-  .about { flex-direction: column; align-items: stretch; min-height: 0; padding-top: 103px; gap: 40px; }
+  .about { flex-direction: column; align-items: stretch; gap: 40px; }
   .about-text { max-width: none; }
   .about-portrait { align-self: center; }
   .portrait-ring { width: 280px; height: 280px; padding: 12px; border-width: 3px; }
@@ -839,12 +879,12 @@ h2 {
   .hero-text { margin-top: 0; }
   .hero h1 { font-size: min(52px, 9svh); }
   .hero-role { font-size: min(38px, 6.6svh); }
+  :root { --hero-pb: 16px; }
   .hero-btn { margin-top: 16px; }
-  .hero-bottom { padding-bottom: 16px; }
 }
 @media (max-height: 500px) and (orientation: landscape) and (max-width: 768px) {
   .hero-inner { flex-direction: row; align-items: flex-start; gap: 30px; padding: 80px var(--side) 0; }
   .hero-photo { align-self: auto; }
   .hero-text { justify-content: flex-start; }
-  .hero-btn { display: inline-block; margin: 16px 0 0; }
+  .hero-btn { display: inline-block; margin: 16px 0 0 var(--name-x, 0px); }
 }
