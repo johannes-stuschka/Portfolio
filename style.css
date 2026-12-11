@@ -183,7 +183,7 @@ h2 {
   gap: 30px;
   margin-top: 178px;
 }
-.hero-name { display: flex; align-items: center; gap: 24px; }
+.hero-name { display: flex; align-items: flex-start; gap: 24px; }
 .hero-iam {
   writing-mode: vertical-rl;
   transform: rotate(180deg);

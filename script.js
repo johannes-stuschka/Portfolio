@@ -1,18 +1,65 @@
-// Hero: "I am" as tall as the name + role block next to it
+// Hero: "I am" spans exactly from the top of the name to the bottom of the role
 const heroIam = document.querySelector('.hero-iam');
-const heroNameBlock = heroIam.nextElementSibling;
+const heroName = document.querySelector('.hero h1');
+const heroRole = document.querySelector('.hero-role');
+const measureCtx = document.createElement('canvas').getContext('2d');
+
+function measure(el, text) {
+  const style = getComputedStyle(el);
+  measureCtx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  return { m: measureCtx.measureText(text), lineHeight: parseFloat(style.lineHeight), size: parseFloat(style.fontSize) };
+}
+
+// Ink top / bottom of a single-line text element, in page coordinates
+function inkEdges(el) {
+  const { m, lineHeight } = measure(el, el.textContent);
+  const baseline = el.getBoundingClientRect().top + (lineHeight - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
+  return { top: baseline - m.actualBoundingBoxAscent, bottom: baseline + m.actualBoundingBoxDescent };
+}
 
 function fitHeroIam() {
   heroIam.style.fontSize = '';
-  for (let i = 0; i < 2; i++) {
-    const size = parseFloat(getComputedStyle(heroIam).fontSize);
-    heroIam.style.fontSize = size * heroNameBlock.offsetHeight / heroIam.offsetHeight + 'px';
-  }
+  heroIam.style.marginTop = '';
+  const top = inkEdges(heroName).top;
+  const bottom = inkEdges(heroRole).bottom;
+  // ink length scales linearly with font size
+  let { m, size } = measure(heroIam, 'I am');
+  size = size * (bottom - top) / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
+  heroIam.style.fontSize = size + 'px';
+  ({ m } = measure(heroIam, 'I am'));
+  // rotated 180deg: the text runs bottom to top, so its ink starts (advance - right edge) below the box top
+  const inkTopInBox = m.width - m.actualBoundingBoxRight;
+  const boxTop = heroIam.getBoundingClientRect().top;
+  heroIam.style.marginTop = (top - boxTop - inkTopInBox) + 'px';
 }
 
-fitHeroIam();
-window.addEventListener('resize', fitHeroIam);
-document.fonts.ready.then(fitHeroIam);
+// Hero: the slanted background edge and the photo's slanted bottom are one line
+const heroBg = document.querySelector('.hero-bg');
+const heroPhoto = document.querySelector('.hero-photo');
+
+function alignHeroSlant() {
+  heroPhoto.style.clipPath = '';
+  const bg = heroBg.getBoundingClientRect();
+  const photo = heroPhoto.getBoundingClientRect();
+  const slope = window.innerWidth > 768 ? 0.289 : 0.2; // rise per px, from the design
+  const x0 = photo.left - bg.left;
+  const y0 = photo.top - bg.top + photo.height * 0.96;
+  const yAt = x => y0 - slope * (x - x0);
+  const w = bg.width;
+  heroBg.style.height = yAt(0) + 'px';
+  heroBg.style.clipPath = `polygon(0 0, ${w}px 0, ${w}px ${yAt(w)}px, 0 ${yAt(0)}px)`;
+  const yRight = yAt(x0 + photo.width) - (photo.top - bg.top);
+  heroPhoto.style.clipPath = `polygon(0 0, 100% 0, 100% ${yRight}px, 0 ${photo.height * 0.96}px)`;
+}
+
+function layoutHero() {
+  fitHeroIam();
+  alignHeroSlant();
+}
+
+layoutHero();
+window.addEventListener('resize', layoutHero);
+document.fonts.ready.then(layoutHero);
 
 // Mobile menu
 const menuToggle = document.querySelector('.menu-toggle');
