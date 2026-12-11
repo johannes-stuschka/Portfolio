@@ -123,19 +123,57 @@ function renderDots() {
     .join('');
 }
 
-function showQuote(index) {
-  currentQuote = (index + testimonials.length) % testimonials.length;
+function renderQuote() {
   quoteText.textContent = testimonials[currentQuote].text;
   quoteAuthor.textContent = `${testimonials[currentQuote].name} - ${t('quote.partner')}`;
   renderDots();
 }
 
-document.getElementById('prevQuote').addEventListener('click', () => showQuote(currentQuote - 1));
-document.getElementById('nextQuote').addEventListener('click', () => showQuote(currentQuote + 1));
+// Slide the quote, author and photo out and the next ones in from the side we are moving to
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const quoteParts = [quoteText, quoteAuthor.parentElement, document.querySelector('.quote-photo .picture-slot')];
+let quoteBusy = false;
+
+async function showQuote(index, dir = index > currentQuote ? 1 : -1) {
+  const next = (index + testimonials.length) % testimonials.length;
+  if (quoteBusy || next === currentQuote) return;
+  if (reduceMotion.matches) { currentQuote = next; renderQuote(); return; }
+  quoteBusy = true;
+  const out = quoteParts.map(el => el.animate(
+    [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-40 * dir}px)` }],
+    { duration: 250, easing: 'ease-in', fill: 'forwards' }));
+  await Promise.all(out.map(a => a.finished));
+  currentQuote = next;
+  renderQuote();
+  out.forEach(a => a.cancel());
+  quoteParts.forEach(el => el.animate(
+    [{ opacity: 0, transform: `translateX(${40 * dir}px)` }, { opacity: 1, transform: 'none' }],
+    { duration: 400, easing: 'ease-out' }));
+  quoteBusy = false;
+}
+
+// Autoplay every 6 s; pauses while the pointer or keyboard focus is on the slider, off for reduced motion
+const slider = document.querySelector('.testimonials');
+let quoteTimer = null;
+let quotePaused = false;
+function scheduleQuotes() {
+  clearInterval(quoteTimer);
+  if (!quotePaused && !reduceMotion.matches) quoteTimer = setInterval(() => showQuote(currentQuote + 1, 1), 6000);
+}
+const pauseQuotes = on => () => { quotePaused = on; scheduleQuotes(); };
+slider.addEventListener('mouseenter', pauseQuotes(true));
+slider.addEventListener('mouseleave', pauseQuotes(false));
+slider.addEventListener('focusin', pauseQuotes(true));
+slider.addEventListener('focusout', pauseQuotes(false));
+reduceMotion.addEventListener('change', scheduleQuotes);
+
+document.getElementById('prevQuote').addEventListener('click', () => { showQuote(currentQuote - 1, -1); scheduleQuotes(); });
+document.getElementById('nextQuote').addEventListener('click', () => { showQuote(currentQuote + 1, 1); scheduleQuotes(); });
 dotsBox.addEventListener('click', e => {
-  if (e.target.dataset.index) showQuote(Number(e.target.dataset.index));
+  if (e.target.dataset.index) { showQuote(Number(e.target.dataset.index)); scheduleQuotes(); }
 });
-showQuote(0);
+renderQuote();
+scheduleQuotes();
 
 // Contact form: button only active when everything is valid
 const form = document.getElementById('contactForm');
@@ -166,6 +204,6 @@ form.addEventListener('submit', e => {
 // Language switch (i18n.js): re-fit the hero and re-render the current quote
 document.addEventListener('langchange', () => {
   layoutHero();
-  showQuote(currentQuote);
+  renderQuote();
   menuToggle.setAttribute('aria-label', t(document.body.classList.contains('menu-open') ? 'menu.close' : 'menu.open'));
 });
