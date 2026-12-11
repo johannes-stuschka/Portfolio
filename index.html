@@ -12,12 +12,13 @@
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
+  <script src="i18n.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body id="top">
 
   <header class="header">
-    <a href="#top" class="logo" aria-label="Johannes Stuschka, home">
+    <a href="#top" class="logo" aria-label="Johannes Stuschka, home" data-i18n-attr="aria-label:home">
       <svg viewBox="110 138 1045 478" aria-hidden="true"><g fill="currentColor"><path d="M114 143H307V215H208V537H307V608H114ZM1152 143H958V215H1057V537H958V608H1152Z"/><path d="M604.5 167.7V405.9Q604.5 466.6 571.6 498.7Q538.7 530.9 481.1 530.9Q419.9 530.9 383.4 496.7Q347 462.5 347 398.3H445.9Q446.4 440.6 477 440.6Q504.6 440.6 504.6 405.9V167.7Z"/><path d="M638.5 473.6H745.1Q746.6 492.5 756.3 501.1Q766 509.8 781.3 509.8Q795.1 509.8 804 502.9Q812.9 496 812.9 483.8Q812.9 468 798.2 459.3Q783.4 450.7 750.2 439.9Q715 428.2 693.4 417.3Q671.7 406.3 655.6 385.1Q639.5 364 639.5 329.8Q639.5 295.1 656.9 270.4Q674.2 245.6 704.8 232.9Q735.4 220.1 774.2 220.1Q836.9 220.1 874.4 249.5Q911.9 278.8 914.4 331.8H805.8Q805.3 315.5 795.9 307.3Q786.4 299.2 771.6 299.2Q760.4 299.2 753.3 305.8Q746.1 312.4 746.1 324.7Q746.1 334.9 754 342.3Q761.9 349.7 773.7 355Q785.4 360.4 808.4 368.5Q842.5 380.3 864.7 391.8Q886.9 403.2 903 423.9Q919 444.5 919 476.2Q919 508.3 903 533.8Q886.9 559.3 856.6 574.1Q826.2 588.9 784.9 588.9Q722.2 588.9 681.9 559Q641.6 529.2 638.5 473.6Z"/></g></svg>
     </a>
 
@@ -26,7 +27,7 @@
     </button>
 
     <nav class="nav" id="nav">
-      <a href="#about">About me</a>
+      <a href="#about" data-i18n="nav.about">About me</a>
       <a href="#skills">Skills</a>
       <a href="#portfolio">Portfolio</a>
       <div class="lang">
@@ -41,17 +42,17 @@
     <section class="hero">
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="hero-inner">
-        <div class="hero-photo picture-slot">Your photo</div>
+        <div class="hero-photo picture-slot" data-i18n="slot.photo">Your photo</div>
         <div class="hero-text">
           <div>
             <div class="hero-name">
-              <span class="hero-iam">I am</span>
+              <span class="hero-iam" data-i18n="hero.iam">I am</span>
               <div>
                 <h1>Johannes Stuschka</h1>
                 <p class="hero-role">FRONTEND DEVELOPER</p>
               </div>
             </div>
-            <a href="#contact" class="btn hero-btn">Let's talk!</a>
+            <a href="#contact" class="btn hero-btn" data-i18n="hero.btn">Let's talk!</a>
           </div>
         </div>
       </div>
@@ -69,7 +70,7 @@
           </a>
         </div>
         <a href="mailto:johannes.stuschka@icloud.com" class="hero-mail">johannes.stuschka@icloud.com</a>
-        <a href="#about" class="scroll-down">Scroll down
+        <a href="#about" class="scroll-down"><span data-i18n="hero.scroll">Scroll down</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
         </a>
       </div>
@@ -78,25 +79,25 @@
     <!-- About -->
     <section class="about container" id="about">
       <div class="about-text">
-        <h2>About me</h2>
-        <p>I'm a frontend developer and an AI enthusiast through and through. What fascinates me about coding is how fast an idea turns into something people can actually use. AI pushes that even further, so I use it every day: to learn, to build and to try out ideas that would have been out of reach a few years ago.</p>
+        <h2 data-i18n="nav.about">About me</h2>
+        <p data-i18n="about.intro">I'm a frontend developer and an AI enthusiast through and through. What fascinates me about coding is how fast an idea turns into something people can actually use. AI pushes that even further, so I use it every day: to learn, to build and to try out ideas that would have been out of reach a few years ago.</p>
         <ul class="about-list">
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            <p>I live in Gols in Burgenland, Austria. For the right team I'm happy to commute to Vienna, and I'm just as comfortable working remotely.</p>
+            <p data-i18n="about.1">I live in Gols in Burgenland, Austria. For the right team I'm happy to commute to Vienna, and I'm just as comfortable working remotely.</p>
           </li>
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
-            <p>Besides my training I build my own AI projects: a spaced-repetition study platform, a staff scheduler with an AI agent, and integrations that connect AI assistants with everyday apps.</p>
+            <p data-i18n="about.2">Besides my training I build my own AI projects: a spaced-repetition study platform, a staff scheduler with an AI agent, and integrations that connect AI assistants with everyday apps.</p>
           </li>
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H4z"/></svg>
-            <p>I loved the group projects at the Developer Akademie, like Join. I enjoy solving problems as a team, and modern AI tools are a natural part of how I work.</p>
+            <p data-i18n="about.3">I loved the group projects at the Developer Akademie, like Join. I enjoy solving problems as a team, and modern AI tools are a natural part of how I work.</p>
           </li>
         </ul>
       </div>
       <div class="about-portrait">
-        <div class="portrait-ring"><div class="picture-slot">Portrait</div></div>
+        <div class="portrait-ring"><div class="picture-slot" data-i18n="slot.portrait">Portrait</div></div>
         <span class="portrait-line" aria-hidden="true"></span>
       </div>
     </section>
@@ -125,15 +126,15 @@
         </li>
         <li class="skill-learning">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#1E7A57" stroke-width="1.6"/><path d="M12 6l6 3.2-6 3.2-6-3.2z" fill="#3FB68B"/><path d="M8 11.3v3c0 1 1.8 2 4 2s4-1 4-2v-3l-4 2.1z" fill="#1E7A57"/></svg>
-          <span>Continually<br>learning</span>
+          <span data-i18n="skills.learning">Continually<br>learning</span>
         </li>
       </ul>
       <div class="skills-text">
-        <h2>My skills <span class="line" aria-hidden="true"></span></h2>
-        <p>From plain HTML, CSS and JavaScript to TypeScript, Angular and Supabase: these are the tools I have used in my projects.</p>
-        <p class="skills-cta">Looking for <span class="accent">another skill</span>?</p>
-        <p>I'm always learning, especially everything around AI. Tell me what you need, and I'll get into it.</p>
-        <a href="#contact" class="btn">Get in touch</a>
+        <h2 data-i18n="skills.title">My skills <span class="line" aria-hidden="true"></span></h2>
+        <p data-i18n="skills.text">From plain HTML, CSS and JavaScript to TypeScript, Angular and Supabase: these are the tools I have used in my projects.</p>
+        <p class="skills-cta" data-i18n="skills.cta">Looking for <span class="accent">another skill</span>?</p>
+        <p data-i18n="skills.more">I'm always learning, especially everything around AI. Tell me what you need, and I'll get into it.</p>
+        <a href="#contact" class="btn" data-i18n="skills.btn">Get in touch</a>
       </div>
     </section>
 
@@ -141,51 +142,51 @@
     <section class="portfolio" id="portfolio">
       <div class="portfolio-head container">
         <h2><span class="line" aria-hidden="true"></span>Portfolio<span class="line" aria-hidden="true"></span></h2>
-        <p>Explore a selection of my work here - Interact with projects to see my skills in action.</p>
+        <p data-i18n="portfolio.intro">Explore a selection of my work here - Interact with projects to see my skills in action.</p>
       </div>
       <div class="projects container">
         <article class="project">
-          <a class="laptop" href="https://github.com/johannes-stuschka/Join" target="_blank" rel="noopener" aria-label="Open Join on GitHub"><div class="laptop-screen"><img src="assets/projects/join.jpg" alt="Screenshot of Join" loading="lazy"></div><div class="laptop-base"></div></a>
+          <a class="laptop" href="https://github.com/johannes-stuschka/Join" target="_blank" rel="noopener" aria-label="Open Join on GitHub" data-i18n-attr="aria-label:open|Join"><div class="laptop-screen"><img src="assets/projects/join.jpg" alt="Screenshot of Join" data-i18n-attr="alt:shot|Join" loading="lazy"></div><div class="laptop-base"></div></a>
           <div class="project-info">
             <h3>Join</h3>
             <p class="project-tech">HTML | CSS | JavaScript | Firebase</p>
-            <p>Task manager inspired by the Kanban system, built as a team project. Create and organize tasks with drag and drop, assign contacts and categories, and track progress on the board.</p>
+            <p data-i18n="p.join">Task manager inspired by the Kanban system, built as a team project. Create and organize tasks with drag and drop, assign contacts and categories, and track progress on the board.</p>
             <div class="project-links"><a href="https://github.com/johannes-stuschka/Join" class="btn-outline" target="_blank" rel="noopener">Github</a></div>
           </div>
         </article>
         <article class="project reverse">
-          <a class="laptop" href="https://github.com/johannes-stuschka/Brave-Fox" target="_blank" rel="noopener" aria-label="Open Brave Fox on GitHub"><div class="laptop-screen"><img src="assets/projects/brave-fox.jpg" alt="Screenshot of Brave Fox" loading="lazy"></div><div class="laptop-base"></div></a>
+          <a class="laptop" href="https://github.com/johannes-stuschka/Brave-Fox" target="_blank" rel="noopener" aria-label="Open Brave Fox on GitHub" data-i18n-attr="aria-label:open|Brave Fox"><div class="laptop-screen"><img src="assets/projects/brave-fox.jpg" alt="Screenshot of Brave Fox" data-i18n-attr="alt:shot|Brave Fox" loading="lazy"></div><div class="laptop-base"></div></a>
           <div class="project-info">
             <h3>Brave Fox</h3>
             <p class="project-tech">JavaScript | HTML | CSS</p>
-            <p>A jump-and-run game built with object-oriented JavaScript. Help the brave fox save its duck friends, collect berries and chase the hunters out of the forest.</p>
+            <p data-i18n="p.fox">A jump-and-run game built with object-oriented JavaScript. Help the brave fox save its duck friends, collect berries and chase the hunters out of the forest.</p>
             <div class="project-links"><a href="https://github.com/johannes-stuschka/Brave-Fox" class="btn-outline" target="_blank" rel="noopener">Github</a></div>
           </div>
         </article>
         <article class="project">
-          <a class="laptop" href="https://github.com/johannes-stuschka/PollApp" target="_blank" rel="noopener" aria-label="Open PollApp on GitHub"><div class="laptop-screen"><img src="assets/projects/pollapp.jpg" alt="Screenshot of PollApp" loading="lazy"></div><div class="laptop-base"></div></a>
+          <a class="laptop" href="https://github.com/johannes-stuschka/PollApp" target="_blank" rel="noopener" aria-label="Open PollApp on GitHub" data-i18n-attr="aria-label:open|PollApp"><div class="laptop-screen"><img src="assets/projects/pollapp.jpg" alt="Screenshot of PollApp" data-i18n-attr="alt:shot|PollApp" loading="lazy"></div><div class="laptop-base"></div></a>
           <div class="project-info">
             <h3>PollApp</h3>
             <p class="project-tech">Angular | TypeScript | Supabase</p>
-            <p>Create surveys, vote and follow the results live. New polls and votes appear instantly on every open browser via Supabase Realtime.</p>
+            <p data-i18n="p.poll">Create surveys, vote and follow the results live. New polls and votes appear instantly on every open browser via Supabase Realtime.</p>
             <div class="project-links"><a href="https://github.com/johannes-stuschka/PollApp" class="btn-outline" target="_blank" rel="noopener">Github</a></div>
           </div>
         </article>
         <article class="project reverse">
-          <a class="laptop" href="https://github.com/johannes-stuschka/Memory" target="_blank" rel="noopener" aria-label="Open Memory on GitHub"><div class="laptop-screen"><img src="assets/projects/memory.jpg" alt="Screenshot of Memory" loading="lazy"></div><div class="laptop-base"></div></a>
+          <a class="laptop" href="https://github.com/johannes-stuschka/Memory" target="_blank" rel="noopener" aria-label="Open Memory on GitHub" data-i18n-attr="aria-label:open|Memory"><div class="laptop-screen"><img src="assets/projects/memory.jpg" alt="Screenshot of Memory" data-i18n-attr="alt:shot|Memory" loading="lazy"></div><div class="laptop-base"></div></a>
           <div class="project-info">
             <h3>Memory</h3>
             <p class="project-tech">TypeScript | SCSS | Vite</p>
-            <p>A memory game for two players with four themes and three board sizes, built with TypeScript and SCSS.</p>
+            <p data-i18n="p.memory">A memory game for two players with four themes and three board sizes, built with TypeScript and SCSS.</p>
             <div class="project-links"><a href="https://github.com/johannes-stuschka/Memory" class="btn-outline" target="_blank" rel="noopener">Github</a></div>
           </div>
         </article>
         <article class="project">
-          <a class="laptop" href="https://github.com/johannes-stuschka/Pokedex" target="_blank" rel="noopener" aria-label="Open Pokédex on GitHub"><div class="laptop-screen"><img src="assets/projects/pokedex.jpg" alt="Screenshot of Pokédex" loading="lazy"></div><div class="laptop-base"></div></a>
+          <a class="laptop" href="https://github.com/johannes-stuschka/Pokedex" target="_blank" rel="noopener" aria-label="Open Pokédex on GitHub" data-i18n-attr="aria-label:open|Pokédex"><div class="laptop-screen"><img src="assets/projects/pokedex.jpg" alt="Screenshot of Pokédex" data-i18n-attr="alt:shot|Pokédex" loading="lazy"></div><div class="laptop-base"></div></a>
           <div class="project-info">
             <h3>Pokédex</h3>
             <p class="project-tech">JavaScript | HTML | CSS | API</p>
-            <p>Based on the PokéAPI, a library that loads, searches and catalogues Pokémon with their types and stats.</p>
+            <p data-i18n="p.pokedex">Based on the PokéAPI, a library that loads, searches and catalogues Pokémon with their types and stats.</p>
             <div class="project-links"><a href="https://github.com/johannes-stuschka/Pokedex" class="btn-outline" target="_blank" rel="noopener">Github</a></div>
           </div>
         </article>
@@ -193,7 +194,7 @@
     </section>
 
     <!-- Testimonials -->
-    <section class="testimonials container" aria-label="Testimonials">
+    <section class="testimonials container" aria-label="Testimonials" data-i18n-attr="aria-label:testimonials">
       <div class="testimonial">
         <svg class="quote-mark" viewBox="0 0 97 70" aria-hidden="true"><path d="M22 0h22L22 70H0z"/><path d="M75 0h22L75 70H53z"/></svg>
         <div class="quote-card">
@@ -201,16 +202,16 @@
           <p class="quote-author"><span class="line" aria-hidden="true"></span><span id="quoteAuthor">V. Schuster - Team Partner</span></p>
         </div>
         <div class="quote-photo">
-          <div class="picture-slot">Photo</div>
+          <div class="picture-slot" data-i18n="slot.quote">Photo</div>
           <span class="line" aria-hidden="true"></span>
         </div>
       </div>
       <div class="slider-controls">
-        <button type="button" class="slider-arrow" id="prevQuote" aria-label="Previous">
+        <button type="button" class="slider-arrow" id="prevQuote" aria-label="Previous" data-i18n-attr="aria-label:prev">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>
         </button>
         <div class="dots" id="quoteDots"></div>
-        <button type="button" class="slider-arrow" id="nextQuote" aria-label="Next">
+        <button type="button" class="slider-arrow" id="nextQuote" aria-label="Next" data-i18n-attr="aria-label:next">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
         </button>
       </div>
@@ -218,29 +219,29 @@
 
     <!-- Contact -->
     <section class="contact" id="contact">
-      <h2 class="contact-title"><span class="line" aria-hidden="true"></span>Contact</h2>
+      <h2 class="contact-title" data-i18n="contact.title"><span class="line" aria-hidden="true"></span>Contact</h2>
       <div class="contact-inner container">
         <div class="contact-text">
-          <h3>Got a problem to solve?</h3>
-          <p>I'm looking for a role as a frontend developer, ideally in a team that builds with AI. I bring curiosity, clean code and a lot of drive. Let's talk about your project.</p>
-          <p>Need a Frontend developer? <a href="#contact" class="bold">Contact me!</a></p>
+          <h3 data-i18n="contact.h3">Got a problem to solve?</h3>
+          <p data-i18n="contact.text">I'm looking for a role as a frontend developer, ideally in a team that builds with AI. I bring curiosity, clean code and a lot of drive. Let's talk about your project.</p>
+          <p data-i18n="contact.cta">Need a Frontend developer? <a href="#contact" class="bold">Contact me!</a></p>
         </div>
         <form class="contact-form" id="contactForm" novalidate>
-          <label class="sr-only" for="name">Your name</label>
-          <input id="name" name="name" type="text" placeholder="Your name" required autocomplete="name">
-          <label class="sr-only" for="email">Your email</label>
-          <input id="email" name="email" type="email" placeholder="Your email" required autocomplete="email">
-          <label class="sr-only" for="message">Your message</label>
-          <textarea id="message" name="message" placeholder="Your message" required></textarea>
+          <label class="sr-only" for="name" data-i18n="form.name">Your name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" data-i18n-attr="placeholder:form.name" required autocomplete="name">
+          <label class="sr-only" for="email" data-i18n="form.email">Your email</label>
+          <input id="email" name="email" type="email" placeholder="Your email" data-i18n-attr="placeholder:form.email" required autocomplete="email">
+          <label class="sr-only" for="message" data-i18n="form.message">Your message</label>
+          <textarea id="message" name="message" placeholder="Your message" data-i18n-attr="placeholder:form.message" required></textarea>
           <label class="privacy">
             <input type="checkbox" id="privacy" required>
-            <span>I've read the <a href="#" class="accent">privacy policy</a> and agree to the processing of my data as outlined.</span>
+            <span data-i18n="form.privacy">I've read the <a href="#" class="accent">privacy policy</a> and agree to the processing of my data as outlined.</span>
           </label>
-          <button type="submit" class="btn send-btn" id="sendBtn" disabled>Send message :)</button>
+          <button type="submit" class="btn send-btn" id="sendBtn" disabled data-i18n="form.send">Send message :)</button>
           <p class="form-status" id="formStatus" role="status"></p>
         </form>
       </div>
-      <a href="#top" class="to-top container" aria-label="Back to top">
+      <a href="#top" class="to-top container" aria-label="Back to top" data-i18n-attr="aria-label:totop">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M12 17V7M8 11l4-4 4 4"/></svg>
       </a>
     </section>
@@ -249,10 +250,10 @@
   <footer class="footer">
     <div class="footer-inner container">
       <div class="footer-left">
-        <a href="#top" class="logo logo-light" aria-label="Johannes Stuschka, home">
+        <a href="#top" class="logo logo-light" aria-label="Johannes Stuschka, home" data-i18n-attr="aria-label:home">
           <svg viewBox="110 138 1045 478" aria-hidden="true"><g fill="currentColor"><path d="M114 143H307V215H208V537H307V608H114ZM1152 143H958V215H1057V537H958V608H1152Z"/><path d="M604.5 167.7V405.9Q604.5 466.6 571.6 498.7Q538.7 530.9 481.1 530.9Q419.9 530.9 383.4 496.7Q347 462.5 347 398.3H445.9Q446.4 440.6 477 440.6Q504.6 440.6 504.6 405.9V167.7Z"/><path d="M638.5 473.6H745.1Q746.6 492.5 756.3 501.1Q766 509.8 781.3 509.8Q795.1 509.8 804 502.9Q812.9 496 812.9 483.8Q812.9 468 798.2 459.3Q783.4 450.7 750.2 439.9Q715 428.2 693.4 417.3Q671.7 406.3 655.6 385.1Q639.5 364 639.5 329.8Q639.5 295.1 656.9 270.4Q674.2 245.6 704.8 232.9Q735.4 220.1 774.2 220.1Q836.9 220.1 874.4 249.5Q911.9 278.8 914.4 331.8H805.8Q805.3 315.5 795.9 307.3Q786.4 299.2 771.6 299.2Q760.4 299.2 753.3 305.8Q746.1 312.4 746.1 324.7Q746.1 334.9 754 342.3Q761.9 349.7 773.7 355Q785.4 360.4 808.4 368.5Q842.5 380.3 864.7 391.8Q886.9 403.2 903 423.9Q919 444.5 919 476.2Q919 508.3 903 533.8Q886.9 559.3 856.6 574.1Q826.2 588.9 784.9 588.9Q722.2 588.9 681.9 559Q641.6 529.2 638.5 473.6Z"/></g></svg>
         </a>
-        <a href="legal-notice.html" class="legal">Legal Notice</a>
+        <a href="legal-notice.html" class="legal" data-i18n="legal">Legal Notice</a>
       </div>
       <p class="copyright">© Johannes Stuschka 2026</p>
       <div class="socials socials-light">

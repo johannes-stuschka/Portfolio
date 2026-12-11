@@ -23,10 +23,10 @@ function fitHeroIam() {
   const top = inkEdges(heroName).top;
   const bottom = inkEdges(heroRole).bottom;
   // ink length scales linearly with font size
-  let { m, size } = measure(heroIam, 'I am');
+  let { m, size } = measure(heroIam, heroIam.textContent);
   size = size * (bottom - top) / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
   heroIam.style.fontSize = size + 'px';
-  ({ m } = measure(heroIam, 'I am'));
+  ({ m } = measure(heroIam, heroIam.textContent));
   // rotated 180deg: the text runs bottom to top, so its ink starts (advance - right edge) below the box top
   const inkTopInBox = m.width - m.actualBoundingBoxRight;
   const boxTop = heroIam.getBoundingClientRect().top;
@@ -72,11 +72,12 @@ document.fonts.ready.then(layoutHero);
 
 // Mobile menu
 const menuToggle = document.querySelector('.menu-toggle');
+menuToggle.setAttribute('aria-label', t('menu.open'));
 
 menuToggle.addEventListener('click', () => {
   const isOpen = document.body.classList.toggle('menu-open');
   menuToggle.setAttribute('aria-expanded', isOpen);
-  menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  menuToggle.setAttribute('aria-label', t(isOpen ? 'menu.close' : 'menu.open'));
 });
 
 document.querySelectorAll('.nav a').forEach(link => {
@@ -86,21 +87,12 @@ document.querySelectorAll('.nav a').forEach(link => {
   });
 });
 
-// Language buttons (only toggles the active state for now)
-document.querySelectorAll('.lang-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.lang-btn').forEach(b => {
-      b.classList.toggle('active', b === btn);
-      b.setAttribute('aria-pressed', b === btn);
-    });
-  });
-});
 
 // Testimonials slider
 const testimonials = [
-  { text: "Michael really kept the team together with his great organization and clear communication. We wouldn't have got this far without his commitment.", author: 'V. Schuster - Team Partner' },
-  { text: '[Testimonial 2]', author: '[Name - Team Partner]' },
-  { text: '[Testimonial 3]', author: '[Name - Team Partner]' },
+  { text: "Michael really kept the team together with his great organization and clear communication. We wouldn't have got this far without his commitment.", name: 'V. Schuster' },
+  { text: '[Testimonial 2]', name: '[Name]' },
+  { text: '[Testimonial 3]', name: '[Name]' },
 ];
 let currentQuote = 0;
 const quoteText = document.getElementById('quoteText');
@@ -116,7 +108,7 @@ function renderDots() {
 function showQuote(index) {
   currentQuote = (index + testimonials.length) % testimonials.length;
   quoteText.textContent = testimonials[currentQuote].text;
-  quoteAuthor.textContent = testimonials[currentQuote].author;
+  quoteAuthor.textContent = `${testimonials[currentQuote].name} - ${t('quote.partner')}`;
   renderDots();
 }
 
@@ -125,7 +117,7 @@ document.getElementById('nextQuote').addEventListener('click', () => showQuote(c
 dotsBox.addEventListener('click', e => {
   if (e.target.dataset.index) showQuote(Number(e.target.dataset.index));
 });
-renderDots();
+showQuote(0);
 
 // Contact form: button only active when everything is valid
 const form = document.getElementById('contactForm');
@@ -148,7 +140,14 @@ form.addEventListener('submit', e => {
   e.preventDefault();
   if (!isFormValid()) return;
   // shortcut: no backend yet, the message is not sent anywhere; hook up mail sending before going live
-  document.getElementById('formStatus').textContent = 'Thank you! Your message has been sent.';
+  document.getElementById('formStatus').textContent = t('form.sent');
   form.reset();
   sendBtn.disabled = true;
+});
+
+// Language switch (i18n.js): re-fit the hero and re-render the current quote
+document.addEventListener('langchange', () => {
+  layoutHero();
+  showQuote(currentQuote);
+  menuToggle.setAttribute('aria-label', t(document.body.classList.contains('menu-open') ? 'menu.close' : 'menu.open'));
 });
