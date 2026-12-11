@@ -217,7 +217,11 @@ h2 {
 .scroll-down {
   position: absolute;
   right: 94px;
-  bottom: -10px;
+  /* bottom edge sits exactly at the end of the first screen */
+  top: 100vh;
+  top: 100svh;
+  transform: translateY(-100%);
+  white-space: nowrap;
   writing-mode: vertical-rl;
   display: flex;
   align-items: center;
