@@ -729,7 +729,7 @@ h2 {
 }
 
 /* skills stack up to 1150px: next to the grid the German heading has no room there;
-   stacked they are centered, the heading between two lines that run to both screen edges */
+   stacked they are centered; the heading keeps one line, from it to the right screen edge */
 @media (max-width: 1150px) {
   /* order: heading and intro, the icons, then the "missing a skill?" block */
   .skills { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; justify-items: center; gap: 60px; padding-right: var(--side); }
@@ -737,7 +737,8 @@ h2 {
   .skill-grid { margin: 0; }
   .skills-text, .skills-ask { justify-self: stretch; align-items: center; text-align: center; }
   .skills-text h2 { align-self: stretch; justify-content: center; gap: 24px; margin: 0 calc(var(--side) * -1); }
-  .skills-text h2::before { content: ''; flex: 1; min-width: 40px; height: 2px; background: var(--ink); }
+  /* invisible counterpart of the line, so the heading itself stays centered */
+  .skills-text h2::before { content: ''; flex: 1; min-width: 40px; }
   .skills-text h2 .line { flex: 1; width: auto; min-width: 40px; margin-right: 0; }
   .skills-text p, .skills-ask p, .skills-ask .btn { margin-right: 0; }
   .skills-text p, .skills-ask p { max-width: 520px; }
