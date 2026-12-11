@@ -9,8 +9,9 @@
   --side: 100px;
   /* space between the 1440px content box and the screen edge, so edge lines still reach the edge on wide screens */
   --bleed: max(0px, (100vw - 1440px) / 2);
-  /* one visible gap between all sections (smaller on tablet and phone) */
-  --gap: 160px;
+  /* one visible gap between all sections (smaller on tablet and phone);
+     on low windows it shrinks so About with the gap above it still fits one screen */
+  --gap: min(220px, 24svh);
   /* empty space below the hero's bottom row, taken off the gap before About */
   --hero-pb: 40px;
 }
@@ -747,7 +748,7 @@ h2 {
 }
 
 @media (max-width: 1024px) {
-  :root { --gap: 120px; }
+  :root { --gap: min(160px, 24svh); }
   .contact-inner { flex-direction: column; padding-right: var(--side); }
   .about { gap: 40px; padding-right: var(--side); }
   .about-portrait { flex: 0 0 auto; }
@@ -781,7 +782,7 @@ h2 {
 
 /* ---------- Mobile ---------- */
 @media (max-width: 768px) {
-  :root { --side: 24px; --gap: 100px; --hero-pb: 30px; }
+  :root { --side: 24px; --gap: 130px; --hero-pb: 30px; }
   h2 { font-size: 44px; }
 
   .header { padding: 29px 19px 0 var(--side); }
