@@ -370,6 +370,7 @@ h2 {
 .project.reverse .project-info { text-align: right; align-items: flex-end; }
 
 .laptop {
+  display: block;
   justify-self: center;
   width: 364px;
   transition: transform .3s;
