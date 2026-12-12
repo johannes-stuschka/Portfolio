@@ -2,8 +2,6 @@
 const DE = {
   'home': 'Johannes Stuschka, Startseite',
   'nav.about': 'Über mich',
-  'slot.photo': 'Dein Foto',
-  'slot.portrait': 'Porträt',
   'slot.quote': 'Foto',
   'hero.btn': 'Schreib mir',
   'hero.scroll': 'Scroll weiter',
