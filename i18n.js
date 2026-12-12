@@ -28,7 +28,7 @@ const DE = {
   'next': 'Weiter',
   'contact.title': '<span class="line" aria-hidden="true"></span>Kontakt',
   'contact.h3': 'Du hast eine Aufgabe für mich?',
-  'contact.text': 'Ich suche eine Stelle als Frontend-Entwickler. Ich schreibe sauberen Code, bin neugierig und bleibe dran, bis es läuft. Erzähl mir von deinem Projekt.',
+  'contact.text': 'Ich suche eine Stelle als Frontend-Entwickler. Ich schreibe sauberen Code, bin neugierig und bleibe dran, bis es läuft. Ich bin anpassungsfähig und komme mit neuen Tools schnell zurecht. Erzähl mir von deinem Projekt.',
   'contact.cta': 'Du suchst einen Frontend-Entwickler? <a href="#contact" class="bold">Melde dich!</a>',
   'form.name': 'Dein Name',
   'form.email': 'Deine E-Mail',
