@@ -1013,7 +1013,7 @@ h2 {
   .header.legal-header { padding-right: var(--side); } /* no burger here, so the full side margin */
   .legal-intro { padding-top: 100px; }
   .back-link { font-size: 15px; }
-  .legal-title { margin-top: 16px; font-size: 44px; }
+  .legal-title { margin-top: 16px; font-size: min(44px, 10.5vw); } /* "Datenschutz-" plus its line still fit at 320px */
   .legal-sub { font-size: 16px; }
   .legal-body { margin-top: 40px; }
   .legal-text h2 { font-size: 20px; }
