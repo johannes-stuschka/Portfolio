@@ -131,9 +131,12 @@ function renderQuote() {
   renderDots();
 }
 
-// Slide the quote, author and photo out and the next ones in from the side we are moving to (fade only for reduced motion)
+// Slide the quote and author out and the next ones in from the side we are moving to (fade only for reduced motion).
+// The photo only fades in place: it stays joined to its line, which runs out to the screen edge and never moves.
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const quoteParts = [quoteText, quoteAuthor.parentElement, document.querySelector('.quote-photo .picture-slot')];
+const quotePhoto = document.querySelector('.quote-photo .picture-slot');
+const quoteParts = [quoteText, quoteAuthor.parentElement, quotePhoto];
+const slideOf = (el, shift) => (el === quotePhoto ? 0 : shift);
 let quoteBusy = false;
 
 async function showQuote(index, dir = index > currentQuote ? 1 : -1) {
@@ -142,14 +145,14 @@ async function showQuote(index, dir = index > currentQuote ? 1 : -1) {
   quoteBusy = true;
   const shift = reduceMotion.matches ? 0 : 40 * dir;
   const out = quoteParts.map(el => el.animate(
-    [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-shift}px)` }],
+    [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-slideOf(el, shift)}px)` }],
     { duration: 250, easing: 'ease-in', fill: 'forwards' }));
   await Promise.all(out.map(a => a.finished));
   currentQuote = next;
   renderQuote();
   out.forEach(a => a.cancel());
   quoteParts.forEach(el => el.animate(
-    [{ opacity: 0, transform: `translateX(${shift}px)` }, { opacity: 1, transform: 'none' }],
+    [{ opacity: 0, transform: `translateX(${slideOf(el, shift)}px)` }, { opacity: 1, transform: 'none' }],
     { duration: 400, easing: 'ease-out' }));
   quoteBusy = false;
 }

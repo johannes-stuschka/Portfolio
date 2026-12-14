@@ -583,6 +583,7 @@ h2 {
 .contact-text p { font-size: 16px; line-height: 1.2; }
 
 .contact-form {
+  position: relative;
   width: 620px;
   display: flex;
   flex-direction: column;
@@ -618,29 +619,36 @@ h2 {
 
 .send-btn { align-self: center; min-width: 252px; white-space: nowrap; }
 .send-btn:disabled { background: #C9C5B9; color: #FFFFFF; cursor: not-allowed; }
-.form-status { text-align: center; font-size: 14px; color: var(--green-dark); min-height: 1em; }
+/* the status note appears in the space below the send button and takes no room of its own,
+   so the contact section ends at the button and the gap to the footer matches the other section gaps */
+.form-status { position: absolute; top: calc(100% + 16px); left: 0; right: 0; text-align: center; font-size: 14px; color: var(--green-dark); }
 .form-status.error { color: #C0392B; }
 .form-status a { color: inherit; text-decoration: underline; }
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
 /* Back to top: position sticky keeps it in the bottom right corner of the screen while scrolling;
-   at the end of the page it stops at its own place below the form, so it never covers the footer */
+   at the end of the page it lands in the bottom right corner of the space above the footer, so it never covers the footer */
 .to-top {
   /* the icon sits centered in the side margin, at least 16px from the screen edge */
   --inset: max(16px, (var(--side) - 40px) / 2);
+  /* same distance to the screen edge while scrolling and to the footer when it lands */
+  --rest: calc(var(--inset) - 4px);
   position: sticky;
-  bottom: calc(var(--inset) - 4px);
+  bottom: var(--rest);
   z-index: 5; /* above the content, below the header and the mobile menu (z-index 10) */
   display: block;
   width: 48px;
   height: 48px;
   padding: 4px; /* 48px tap target around the 40px icon */
-  margin: 46px calc(var(--inset) - 4px) 0 auto;
+  /* it stands inside the usual section gap instead of adding to it: space above + 48px button + space below = --gap */
+  margin: calc(var(--gap) - 48px - var(--rest)) var(--rest) var(--rest) auto;
   border-radius: 50%;
   transition: opacity .2s, visibility .2s, transform 160ms var(--ease-out);
 }
 /* hidden on the first screen, where there is nothing to go back to */
 .to-top.is-hidden { opacity: 0; visibility: hidden; }
+/* the button already fills the gap, so the footer adds none of its own */
+.to-top + .footer { margin-top: 0; }
 .to-top svg { display: block; width: 40px; height: 40px; fill: none; stroke: var(--ink); stroke-width: 1.5; transition: stroke .2s; }
 .to-top circle { fill: var(--bg); } /* solid, so text scrolling underneath does not show through */
 @media (hover: hover) and (pointer: fine) { .to-top:hover svg { stroke: var(--green-dark); } }
@@ -943,7 +951,6 @@ h2 {
   .contact-form textarea { height: 162px; padding: 14px 24px; }
   .privacy { align-items: flex-start; margin-left: 2px; }
   .send-btn { width: auto; min-width: 194px; white-space: nowrap; height: 48px; line-height: 48px; font-size: 16px; border-radius: 8px; }
-  .to-top { margin-top: 26px; }
 
   .footer-inner { padding-top: 56px; padding-bottom: 32px; }
   .footer-top { padding-bottom: 36px; }
