@@ -36,6 +36,9 @@ const DE = {
   'form.privacy': 'Ich habe die <a href="privacy-policy.html" target="_blank" rel="noopener" class="accent">Datenschutzerklärung</a> gelesen und stimme der beschriebenen Verarbeitung meiner Daten zu.',
   'form.send': 'Nachricht senden',
   'form.sent': 'Danke! Deine Nachricht wurde gesendet.',
+  'form.sending': 'Wird gesendet …',
+  'form.error': 'Das hat leider nicht geklappt. Schreib mir bitte direkt an <a href="mailto:johannes.stuschka@icloud.com">johannes.stuschka@icloud.com</a>.',
+  'form.tooMany': 'Du hast gerade mehrere Nachrichten geschickt. Probier es bitte später noch einmal.',
   'totop': 'Nach oben',
   'menu.open': 'Menü öffnen',
   'menu.close': 'Menü schließen',
@@ -67,7 +70,7 @@ const DE = {
   'pp.hostingH': 'Hosting und Server-Logfiles',
   'pp.hosting': 'Diese Website wird bei Railway Corporation, 548 Market St PMB 68956, San Francisco, CA 94104, USA, auf Servern in der EU-Region gehostet. Bei jedem Aufruf verarbeitet der Server automatisch Daten, die dein Browser mitschickt: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Referrer sowie Browser und Betriebssystem. Das ist nötig, um die Seite auszuliefern und sicher zu betreiben. Rechtsgrundlage ist mein berechtigtes Interesse daran (Art. 6 Abs. 1 lit. f DSGVO). Railway ist ein US-Unternehmen und gibt an, Daten hauptsächlich in den USA zu verarbeiten. Deine Daten können daher auch in die USA übermittelt werden. Mehr dazu in der <a href="https://railway.com/legal/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Railway</a>. Die Logfiles werden nach 90 Tagen gelöscht.',
   'pp.contactH': 'Kontaktformular und E-Mail',
-  'pp.contactText': 'Wenn du mir über das Kontaktformular oder per E-Mail schreibst, verarbeite ich deinen Namen, deine E-Mail-Adresse und deine Nachricht, um dir zu antworten. Rechtsgrundlage ist deine Einwilligung, die du mit dem Häkchen im Formular gibst (Art. 6 Abs. 1 lit. a DSGVO), und bei Anfragen zu einer Zusammenarbeit auch die Anbahnung eines Vertrags (Art. 6 Abs. 1 lit. b DSGVO). Nachrichten aus dem Formular werden über <mark class="todo">[Dienst für den Formularversand eintragen]</mark> an mich zugestellt. Ich gebe deine Daten nicht an Dritte weiter und lösche sie, sobald deine Anfrage erledigt ist und keine gesetzliche Aufbewahrungspflicht besteht. Deine Einwilligung kannst du jederzeit per E-Mail widerrufen.',
+  'pp.contactText': 'Wenn du mir über das Kontaktformular oder per E-Mail schreibst, verarbeite ich deinen Namen, deine E-Mail-Adresse und deine Nachricht, um dir zu antworten. Rechtsgrundlage ist deine Einwilligung, die du mit dem Häkchen im Formular gibst (Art. 6 Abs. 1 lit. a DSGVO), und bei Anfragen zu einer Zusammenarbeit auch die Anbahnung eines Vertrags (Art. 6 Abs. 1 lit. b DSGVO). Nachrichten aus dem Formular gehen an einen kleinen Server von mir bei Railway (EU-Region). Er speichert sie nicht, sondern schickt sie sofort über mein iCloud-Mail-Konto (Apple Distribution International Ltd., Irland) als E-Mail an mich weiter. Damit niemand das Formular für Massenversand missbraucht, merkt sich der Server deine IP-Adresse kurz im Arbeitsspeicher, längstens bis zum Ende des Tages. Ich gebe deine Daten nicht an Dritte weiter und lösche sie, sobald deine Anfrage erledigt ist und keine gesetzliche Aufbewahrungspflicht besteht. Deine Einwilligung kannst du jederzeit per E-Mail widerrufen.',
   'pp.storageH': 'Sprachwahl im Browser',
   'pp.storage': 'Damit deine Sprachwahl (DE oder EN) beim nächsten Besuch erhalten bleibt, speichert dein Browser sie lokal im sogenannten Local Storage (Eintrag „lang“). Dieser Wert bleibt auf deinem Gerät, wird nicht an mich übertragen und lässt sich jederzeit in den Browser-Einstellungen löschen. Gespeichert wird er nur, weil du die Sprache selbst umstellst (§ 165 Abs. 3 TKG 2021).',
   'pp.linksH': 'Links zu anderen Websites',
@@ -82,6 +85,9 @@ const DE = {
 // English texts that only exist in script.js
 const EN = {
   'form.sent': 'Thank you! Your message has been sent.',
+  'form.sending': 'Sending …',
+  'form.error': 'Sorry, that didn\'t work. Please email me directly at <a href="mailto:johannes.stuschka@icloud.com">johannes.stuschka@icloud.com</a>.',
+  'form.tooMany': 'You\'ve just sent several messages. Please try again later.',
   'menu.open': 'Open menu',
   'menu.close': 'Close menu',
   'quote.partner': 'Team Partner',

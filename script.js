@@ -176,6 +176,8 @@ renderQuote();
 scheduleQuotes();
 
 // Contact form: button only active when everything is valid
+const CONTACT_URL = 'https://mail-backend-production-41d7cf84.up.railway.app/contact';
+const formOpenedAt = Date.now(); // the backend ignores forms sent within 3 seconds (bots)
 const form = document.getElementById('contactForm');
 const sendBtn = document.getElementById('sendBtn');
 const fields = [form.elements.name, form.elements.email, form.elements.message];
@@ -192,13 +194,33 @@ fields.forEach(f => f.addEventListener('blur', () => {
   f.classList.toggle('invalid', !f.value.trim() || !f.checkValidity());
 }));
 
-form.addEventListener('submit', e => {
+form.addEventListener('submit', async e => {
   e.preventDefault();
   if (!isFormValid()) return;
-  // shortcut: no backend yet, the message is not sent anywhere; hook up mail sending before going live
-  document.getElementById('formStatus').textContent = t('form.sent');
-  form.reset();
+  const status = document.getElementById('formStatus');
   sendBtn.disabled = true;
+  status.classList.remove('error');
+  status.textContent = t('form.sending');
+  try {
+    const response = await fetch(CONTACT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: form.elements.name.value,
+        email: form.elements.email.value,
+        message: form.elements.message.value,
+        website: form.elements.website.value, // hidden field, stays empty for humans
+        fillTime: Date.now() - formOpenedAt,
+      }),
+    });
+    if (!response.ok) throw new Error(response.status);
+    status.textContent = t('form.sent');
+    form.reset();
+  } catch (error) {
+    status.classList.add('error');
+    status.innerHTML = t(error.message === '429' ? 'form.tooMany' : 'form.error');
+    sendBtn.disabled = !isFormValid();
+  }
 });
 
 // Language switch (i18n.js): re-fit the hero and re-render the current quote

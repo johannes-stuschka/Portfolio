@@ -618,6 +618,9 @@ h2 {
 .send-btn { align-self: center; min-width: 252px; white-space: nowrap; }
 .send-btn:disabled { background: #C9C5B9; color: #FFFFFF; cursor: not-allowed; }
 .form-status { text-align: center; font-size: 14px; color: var(--green-dark); min-height: 1em; }
+.form-status.error { color: #C0392B; }
+.form-status a { color: inherit; text-decoration: underline; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
 .to-top { display: flex; justify-content: flex-end; margin-top: 50px; padding-right: 99px; }
 .to-top svg { width: 40px; height: 40px; fill: none; stroke: var(--ink); stroke-width: 1.5; transition: stroke .2s; }
