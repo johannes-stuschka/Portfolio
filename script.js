@@ -132,9 +132,9 @@ function renderQuote() {
 }
 
 // Slide the quote and author out and the next ones in from the side we are moving to (fade only for reduced motion).
-// The photo only fades in place: it stays joined to its line, which runs out to the screen edge and never moves.
+// The photo only fades in place, inside its black ring: ring and line stay where they are and never fade or move.
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const quotePhoto = document.querySelector('.quote-photo .picture-slot');
+const quotePhoto = document.querySelector('.quote-photo-fill');
 const quoteParts = [quoteText, quoteAuthor.parentElement, quotePhoto];
 const slideOf = (el, shift) => (el === quotePhoto ? 0 : shift);
 let quoteBusy = false;
