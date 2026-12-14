@@ -217,13 +217,32 @@ form.addEventListener('submit', async e => {
       }),
     });
     if (!response.ok) throw new Error(response.status);
-    status.textContent = t('form.sent');
     form.reset();
+    showSentDialog(status);
   } catch (error) {
     status.classList.add('error');
     status.innerHTML = t(error.message === '429' ? 'form.tooMany' : 'form.error');
     sendBtn.disabled = !isFormValid();
   }
+});
+
+// Success dialog: opens after a message went through; closes with its button, Esc or a click next to it
+const sentDialog = document.getElementById('sentDialog');
+
+function showSentDialog(status) {
+  if (typeof sentDialog.showModal !== 'function') { // very old browsers: the status line has to do
+    status.textContent = t('form.sent');
+    return;
+  }
+  status.textContent = '';
+  sentDialog.showModal();
+}
+
+sentDialog.addEventListener('click', e => {
+  if (e.target !== sentDialog) return; // a click on the text or the button
+  const box = sentDialog.getBoundingClientRect();
+  const inside = e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom;
+  if (!inside) sentDialog.close(); // the click landed on the dark backdrop
 });
 
 // Back to top: shows up once at least half of the hero has scrolled out of view

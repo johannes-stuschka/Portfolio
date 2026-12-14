@@ -9,9 +9,9 @@
   <link rel="icon" href="assets/favicon.svg?v=2026-12-14" type="image/svg+xml">
   <link rel="icon" href="assets/favicon.png?v=2026-12-14" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2026-12-14">
-  <link rel="stylesheet" href="style.css?v=2026-12-14d">
-  <script src="i18n.js?v=2026-12-14" defer></script>
-  <script src="script.js?v=2026-12-14b" defer></script>
+  <link rel="stylesheet" href="style.css?v=2026-12-14e">
+  <script src="i18n.js?v=2026-12-14b" defer></script>
+  <script src="script.js?v=2026-12-14c" defer></script>
 </head>
 <body id="top">
 
@@ -244,6 +244,12 @@
           <button type="submit" class="btn send-btn" id="sendBtn" disabled data-i18n="form.send">Send message</button>
           <p class="form-status" id="formStatus" role="status"></p>
         </form>
+        <dialog class="sent-dialog" id="sentDialog" aria-labelledby="sentTitle" aria-describedby="sentText">
+          <svg class="sent-icon" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28"/><path d="M17 28.5l7.5 7.5L39.5 21"/></svg>
+          <h3 class="sent-title" id="sentTitle" data-i18n="sent.title">Thanks for your message!</h3>
+          <p class="sent-text" id="sentText" data-i18n="sent.text">It reached me safely. I'll get back to you as soon as I can.</p>
+          <form method="dialog"><button class="btn sent-close" data-i18n="sent.close">Got it</button></form>
+        </dialog>
       </div>
     </section>
   </main>
