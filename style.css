@@ -534,7 +534,8 @@ h2 {
   border-radius: 50%;
   font-size: 14px;
 }
-.quote-photo .line { flex: 1; margin-right: calc(var(--bleed) * -1); }
+/* the photo never touches the screen edge: a piece of line always runs out to it */
+.quote-photo .line { flex: 1; min-width: 40px; margin-right: calc(var(--bleed) * -1); }
 
 .slider-controls {
   display: flex;
@@ -854,8 +855,6 @@ h2 {
   .project, .project.reverse { grid-template-columns: 1fr 1fr; gap: 40px; }
   .project.reverse .laptop { order: 0; }
   .laptop { justify-self: start; --u: calc(min(364px, (100vw - 2 * var(--side) - 40px) / 2) / 100); width: calc(var(--u) * 100); }
-  /* the photo never touches the screen edge: a piece of line always runs out to it */
-  .quote-photo .line { min-width: 40px; }
   .project-info, .project.reverse .project-info { text-align: left; align-items: flex-start; justify-self: start; }
   .contact-title { padding: 0 var(--side); }
   .contact-form { width: 100%; }
