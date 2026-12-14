@@ -760,9 +760,14 @@ h2 {
    on narrower windows the name shrinks instead (fitHeroName in script.js) */
 @media (min-width: 769px) and (orientation: landscape) {
   .hero {
+    /* low windows: less space above the photo, and no minimum height, so the hero stays exactly one screen */
+    min-height: 0;
+    --pad-top: clamp(90px, 18svh, 130px);
+    --rest: calc(var(--pad-top) + clamp(120px, 23svh, 170px));
     --name-room: 920px;
     --photo-h: min(clamp(200px, 100svh - var(--rest), 1000px), max(min(100vw, 1440px) - var(--name-room), min(100vw, 1440px) * 0.34) * 1.374);
   }
+  .hero-inner { padding-top: var(--pad-top); }
 }
 
 /* below 1440px four skill columns leave the German heading too little room */
@@ -963,9 +968,10 @@ h2 {
   .project-tech { font-size: 22px; }
 }
 
-/* phones held sideways and other very low windows: the hero still fits on one screen */
-@media (max-height: 500px) and (orientation: landscape) {
-  .hero { min-height: 0; }
+/* phones held sideways and other very low windows: the hero still fits on one screen
+   (narrow windows up to 559px high too, where the hero's 560px minimum would push it past the screen) */
+@media (max-height: 500px) and (orientation: landscape), (max-height: 559px) and (orientation: landscape) and (max-width: 768px) {
+  .hero { min-height: 0; --rest: 200px; }
   .hero-inner { padding-top: 80px; }
   .hero-text { margin-top: 0; }
   .hero h1 { font-size: min(52px, 9svh); }
@@ -973,7 +979,7 @@ h2 {
   :root { --hero-pb: 16px; }
   .hero-btn { margin-top: 16px; }
 }
-@media (max-height: 500px) and (orientation: landscape) and (max-width: 768px) {
+@media (max-height: 559px) and (orientation: landscape) and (max-width: 768px) {
   .hero-inner { flex-direction: row; align-items: flex-start; gap: 30px; padding: 80px var(--side) 0; }
   .hero-photo { align-self: auto; }
   .hero-text { justify-content: flex-start; }
