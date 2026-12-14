@@ -21,13 +21,15 @@ function fitHeroIam() {
   heroIam.style.fontSize = '';
   heroIam.style.marginTop = '';
   // only the first letters: the h and k of the name reach higher than the J
-  const top = inkEdges(heroName, heroName.textContent.trim()[0]).top;
-  const bottom = inkEdges(heroRole, heroRole.textContent.trim()[0]).bottom;
+  const jTop = () => inkEdges(heroName, heroName.textContent.trim()[0]).top;
+  const fBottom = inkEdges(heroRole, heroRole.textContent.trim()[0]).bottom;
   // ink length scales linearly with font size
   let { m, size } = measure(heroIam, heroIam.textContent);
-  size = size * (bottom - top) / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
+  size = size * (fBottom - jTop()) / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
   heroIam.style.fontSize = size + 'px';
   ({ m } = measure(heroIam, heroIam.textContent));
+  // a shorter "I am" can make the centered name block lower, which moves the name: measure the J again
+  const top = jTop();
   // rotated 180deg: the text runs bottom to top, so its ink starts (advance - right edge) below the box top
   const inkTopInBox = m.width - m.actualBoundingBoxRight;
   const boxTop = heroIam.getBoundingClientRect().top;
