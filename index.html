@@ -9,9 +9,9 @@
   <link rel="icon" href="assets/favicon.svg?v=2026-12-14" type="image/svg+xml">
   <link rel="icon" href="assets/favicon.png?v=2026-12-14" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2026-12-14">
-  <link rel="stylesheet" href="style.css?v=2026-12-14h">
-  <script src="i18n.js?v=2026-12-14d" defer></script>
-  <script src="script.js?v=2026-12-14f" defer></script>
+  <link rel="stylesheet" href="style.css?v=2026-12-14j">
+  <script src="i18n.js?v=2026-12-14e" defer></script>
+  <script src="script.js?v=2026-12-14h" defer></script>
 </head>
 <body id="top">
 
@@ -28,6 +28,7 @@
       <a href="#about" data-i18n="nav.about">About me</a>
       <a href="#skills">Skills</a>
       <a href="#portfolio">Portfolio</a>
+      <a href="#contact" class="nav-contact" data-i18n="nav.contact">Contact</a>
       <div class="lang">
         <button type="button" class="lang-btn" aria-pressed="false">DE</button>
         <button type="button" class="lang-btn active" aria-pressed="true">EN</button>
@@ -38,21 +39,17 @@
   <main>
     <!-- Hero -->
     <section class="hero">
-      <div class="hero-bg" aria-hidden="true"></div>
+      <span class="blob dark" style="--x:-293px; --y:99px; --w:835px; --h:833px" aria-hidden="true"></span>
+      <span class="blob" style="--r:-510px; --y:-6px; --w:865px; --h:819px" aria-hidden="true"></span>
       <div class="hero-inner">
-        <div class="hero-photo"><img src="assets/johannes-hero.webp?v=2026-12-14" width="1000" height="1374" alt="Johannes Stuschka"></div>
-        <div class="hero-text">
+        <div class="hero-name">
+          <span class="hero-iam">I am</span>
           <div>
-            <div class="hero-name">
-              <span class="hero-iam">I am</span>
-              <div>
-                <h1>Johannes Stuschka</h1>
-                <p class="hero-role">FRONTEND DEVELOPER</p>
-              </div>
-            </div>
-            <a href="#contact" class="btn hero-btn" data-i18n="hero.btn">Get in touch</a>
+            <h1>Johannes Stuschka</h1>
+            <p class="hero-role">FRONTEND DEVELOPER</p>
           </div>
         </div>
+        <a href="#contact" class="btn hero-btn" data-i18n="hero.btn">Get in touch</a>
       </div>
       <div class="hero-bottom">
         <span class="line" aria-hidden="true"></span>
@@ -67,7 +64,6 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" class="social-bg"/><text x="12" y="15.8" class="social-text">in</text></svg>
           </a>
         </div>
-        <a href="mailto:johannes.stuschka@icloud.com" class="hero-mail">johannes.stuschka@icloud.com</a>
         <a href="#about" class="scroll-down"><span data-i18n="hero.scroll">Scroll down</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
         </a>
@@ -94,14 +90,17 @@
           </li>
         </ul>
       </div>
-      <div class="about-portrait">
-        <div class="portrait-ring"><img src="assets/johannes-portrait.webp?v=2026-12-14" width="900" height="900" alt="" loading="lazy"></div>
-        <span class="portrait-line" aria-hidden="true"></span>
+      <div class="about-bg" aria-hidden="true"></div>
+      <div class="about-photo">
+        <span class="blob dark" style="--x:-32px; --y:165px; --w:374px; --h:558px" aria-hidden="true"></span>
+        <span class="blob" style="--x:171px; --y:106px; --w:431px; --h:536px" aria-hidden="true"></span>
+        <img src="assets/johannes-cutout.webp?v=2026-12-14" width="1000" height="1374" alt="Johannes Stuschka">
       </div>
     </section>
 
     <!-- Skills -->
     <section class="skills container" id="skills">
+      <span class="blob" style="--x:-499px; --y:163px; --w:828px; --h:1041px" aria-hidden="true"></span>
       <div class="skills-text">
         <h2 data-i18n="skills.title">My skills <span class="line" aria-hidden="true"></span></h2>
         <p data-i18n="skills.text">These are the tools I've used in my projects, from plain HTML, CSS and JavaScript to TypeScript, Angular and Supabase.</p>
@@ -145,49 +144,51 @@
         <p data-i18n="portfolio.intro">A few of my projects. Click a screen to see the code on GitHub.</p>
       </div>
       <div class="projects container">
+        <span class="blob dark" style="--x:-226px; --y:707px; --w:731px; --h:827px" aria-hidden="true"></span>
+        <span class="blob" style="--r:-612px; --y:1619px; --w:979px; --h:973px" aria-hidden="true"></span>
         <article class="project">
-          <a class="laptop" href="https://github.com/johannes-stuschka/Join" target="_blank" rel="noopener" aria-label="Open Join on GitHub" data-i18n-attr="aria-label:open|Join"><div class="laptop-screen"><img src="assets/projects/join.jpg" alt="Screenshot of Join" data-i18n-attr="alt:shot|Join" loading="lazy"></div><div class="laptop-base"></div></a>
+          <div class="laptop-box"><a class="laptop" href="https://github.com/johannes-stuschka/Join" target="_blank" rel="noopener" aria-label="Open Join on GitHub" data-i18n-attr="aria-label:open|Join"><div class="laptop-screen"><img src="assets/projects/join.jpg" alt="Screenshot of Join" data-i18n-attr="alt:shot|Join" loading="lazy"></div><div class="laptop-base"></div></a></div>
           <div class="project-info">
             <h3>Join</h3>
             <p class="project-tech">HTML | CSS | JavaScript | Firebase</p>
             <p data-i18n="p.join">A Kanban task manager we built as a team. Drag tasks between columns, assign contacts and categories, and see at a glance where everything stands.</p>
-            <div class="project-links"><a href="https://github.com/johannes-stuschka/Join" class="btn-outline" target="_blank" rel="noopener">Github</a></div>
+            <div class="project-links"><a href="#" class="btn-live" target="_blank" rel="noopener" hidden>Live test</a><a href="https://github.com/johannes-stuschka/Join" class="btn-outline" target="_blank" rel="noopener">Github</a></div>
           </div>
         </article>
         <article class="project reverse">
-          <a class="laptop" href="https://github.com/johannes-stuschka/Brave-Fox" target="_blank" rel="noopener" aria-label="Open Brave Fox on GitHub" data-i18n-attr="aria-label:open|Brave Fox"><div class="laptop-screen"><img src="assets/projects/brave-fox.jpg" alt="Screenshot of Brave Fox" data-i18n-attr="alt:shot|Brave Fox" loading="lazy"></div><div class="laptop-base"></div></a>
+          <div class="laptop-box"><a class="laptop" href="https://github.com/johannes-stuschka/Brave-Fox" target="_blank" rel="noopener" aria-label="Open Brave Fox on GitHub" data-i18n-attr="aria-label:open|Brave Fox"><div class="laptop-screen"><img src="assets/projects/brave-fox.jpg" alt="Screenshot of Brave Fox" data-i18n-attr="alt:shot|Brave Fox" loading="lazy"></div><div class="laptop-base"></div></a></div>
           <div class="project-info">
             <h3>Brave Fox</h3>
             <p class="project-tech">JavaScript | HTML | CSS</p>
             <p data-i18n="p.fox">A jump-and-run game in object-oriented JavaScript. The fox rescues its duck friends, collects berries and drives the hunters out of the forest.</p>
-            <div class="project-links"><a href="https://github.com/johannes-stuschka/Brave-Fox" class="btn-outline" target="_blank" rel="noopener">Github</a></div>
+            <div class="project-links"><a href="#" class="btn-live" target="_blank" rel="noopener" hidden>Live test</a><a href="https://github.com/johannes-stuschka/Brave-Fox" class="btn-outline" target="_blank" rel="noopener">Github</a></div>
           </div>
         </article>
         <article class="project">
-          <a class="laptop" href="https://github.com/johannes-stuschka/PollApp" target="_blank" rel="noopener" aria-label="Open PollApp on GitHub" data-i18n-attr="aria-label:open|PollApp"><div class="laptop-screen"><img src="assets/projects/pollapp.jpg" alt="Screenshot of PollApp" data-i18n-attr="alt:shot|PollApp" loading="lazy"></div><div class="laptop-base"></div></a>
+          <div class="laptop-box"><a class="laptop" href="https://github.com/johannes-stuschka/PollApp" target="_blank" rel="noopener" aria-label="Open PollApp on GitHub" data-i18n-attr="aria-label:open|PollApp"><div class="laptop-screen"><img src="assets/projects/pollapp.jpg" alt="Screenshot of PollApp" data-i18n-attr="alt:shot|PollApp" loading="lazy"></div><div class="laptop-base"></div></a></div>
           <div class="project-info">
             <h3>PollApp</h3>
             <p class="project-tech">Angular | TypeScript | Supabase</p>
             <p data-i18n="p.poll">Create polls, vote and watch the results change live. Supabase Realtime pushes new polls and votes to every open browser right away.</p>
-            <div class="project-links"><a href="https://github.com/johannes-stuschka/PollApp" class="btn-outline" target="_blank" rel="noopener">Github</a></div>
+            <div class="project-links"><a href="#" class="btn-live" target="_blank" rel="noopener" hidden>Live test</a><a href="https://github.com/johannes-stuschka/PollApp" class="btn-outline" target="_blank" rel="noopener">Github</a></div>
           </div>
         </article>
         <article class="project reverse">
-          <a class="laptop" href="https://github.com/johannes-stuschka/Memory" target="_blank" rel="noopener" aria-label="Open Memory on GitHub" data-i18n-attr="aria-label:open|Memory"><div class="laptop-screen"><img src="assets/projects/memory.jpg" alt="Screenshot of Memory" data-i18n-attr="alt:shot|Memory" loading="lazy"></div><div class="laptop-base"></div></a>
+          <div class="laptop-box"><a class="laptop" href="https://github.com/johannes-stuschka/Memory" target="_blank" rel="noopener" aria-label="Open Memory on GitHub" data-i18n-attr="aria-label:open|Memory"><div class="laptop-screen"><img src="assets/projects/memory.jpg" alt="Screenshot of Memory" data-i18n-attr="alt:shot|Memory" loading="lazy"></div><div class="laptop-base"></div></a></div>
           <div class="project-info">
             <h3>Memory</h3>
             <p class="project-tech">TypeScript | SCSS | Vite</p>
             <p data-i18n="p.memory">A two-player memory game with four themes and three board sizes, written in TypeScript and SCSS.</p>
-            <div class="project-links"><a href="https://github.com/johannes-stuschka/Memory" class="btn-outline" target="_blank" rel="noopener">Github</a></div>
+            <div class="project-links"><a href="#" class="btn-live" target="_blank" rel="noopener" hidden>Live test</a><a href="https://github.com/johannes-stuschka/Memory" class="btn-outline" target="_blank" rel="noopener">Github</a></div>
           </div>
         </article>
         <article class="project">
-          <a class="laptop" href="https://github.com/johannes-stuschka/Pokedex" target="_blank" rel="noopener" aria-label="Open Pokédex on GitHub" data-i18n-attr="aria-label:open|Pokédex"><div class="laptop-screen"><img src="assets/projects/pokedex.jpg" alt="Screenshot of Pokédex" data-i18n-attr="alt:shot|Pokédex" loading="lazy"></div><div class="laptop-base"></div></a>
+          <div class="laptop-box"><a class="laptop" href="https://github.com/johannes-stuschka/Pokedex" target="_blank" rel="noopener" aria-label="Open Pokédex on GitHub" data-i18n-attr="aria-label:open|Pokédex"><div class="laptop-screen"><img src="assets/projects/pokedex.jpg" alt="Screenshot of Pokédex" data-i18n-attr="alt:shot|Pokédex" loading="lazy"></div><div class="laptop-base"></div></a></div>
           <div class="project-info">
             <h3>Pokédex</h3>
             <p class="project-tech">JavaScript | HTML | CSS | API</p>
             <p data-i18n="p.pokedex">A Pokédex built on the PokéAPI: load, search and browse Pokémon with their types and stats.</p>
-            <div class="project-links"><a href="https://github.com/johannes-stuschka/Pokedex" class="btn-outline" target="_blank" rel="noopener">Github</a></div>
+            <div class="project-links"><a href="#" class="btn-live" target="_blank" rel="noopener" hidden>Live test</a><a href="https://github.com/johannes-stuschka/Pokedex" class="btn-outline" target="_blank" rel="noopener">Github</a></div>
           </div>
         </article>
       </div>
@@ -221,6 +222,7 @@
     <section class="contact" id="contact">
       <h2 class="contact-title" data-i18n="contact.title"><span class="line" aria-hidden="true"></span>Contact</h2>
       <div class="contact-inner container">
+        <span class="blob dark" style="--x:-321px; --y:250px; --w:915px; --h:600px" aria-hidden="true"></span>
         <div class="contact-text">
           <h3 data-i18n="contact.h3">Got a problem to solve?</h3>
           <p data-i18n="contact.text">I'm looking for a job as a frontend developer. I write clean code, I'm curious, and I stick with a problem until it works. I adapt easily and get comfortable with new tools fast. Tell me about your project.</p>

@@ -33,42 +33,47 @@ function fitHeroIam() {
   heroIam.style.marginTop = (top - boxTop - inkTopInBox) + 'px';
 }
 
-// Hero: the slanted background edge and the photo's slanted bottom are one line
-const heroBg = document.querySelector('.hero-bg');
-const heroPhoto = document.querySelector('.hero-photo');
-
-function alignHeroSlant() {
-  heroPhoto.style.clipPath = '';
-  const bg = heroBg.getBoundingClientRect();
-  const photo = heroPhoto.getBoundingClientRect();
-  const slope = window.innerWidth > 768 ? 0.289 : 0.2; // rise per px, from the design
-  const x0 = photo.left - bg.left;
-  const y0 = photo.top - bg.top + photo.height * 0.96;
-  const yAt = x => y0 - slope * (x - x0);
-  const w = bg.width;
-  heroBg.style.height = yAt(0) + 'px';
-  heroBg.style.clipPath = `polygon(0 0, ${w}px 0, ${w}px ${yAt(w)}px, 0 ${yAt(0)}px)`;
-  const yRight = yAt(x0 + photo.width) - (photo.top - bg.top);
-  heroPhoto.style.clipPath = `polygon(0 0, 100% 0, 100% ${yRight}px, 0 ${photo.height * 0.96}px)`;
-}
-
-// Hero is exactly one screen high: if its content does not fit, shrink the photo by the overflow
+// About: behind the photo a band in the shape color starts along the curve from the Figma file
+// (version B, 1440 px wide): it rises to the right and meets the photo's bottom left corner.
 const hero = document.querySelector('.hero');
-function fitHeroPhoto() {
-  heroPhoto.style.height = '';
-  const overflow = hero.scrollHeight - hero.clientHeight;
-  if (overflow > 0) heroPhoto.style.height = Math.max(120, heroPhoto.offsetHeight - overflow) + 'px';
+const heroNameBlock = document.querySelector('.hero-name');
+const heroBottom = document.querySelector('.hero-bottom');
+const aboutBg = document.querySelector('.about-bg');
+const aboutImg = document.querySelector('.about-photo img');
+const BAND = [[1440, 0], [1152.8, 240], [0, 166.1], [0, 166.1]]; // cubic Bézier of the band's top edge
+
+function bandPoint(t) {
+  const m = 1 - t;
+  const w = [m * m * m, 3 * m * m * t, 3 * m * t * t, t * t * t];
+  return [0, 1].map(i => BAND.reduce((sum, p, k) => sum + w[k] * p[i], 0));
+}
+const bandCurve = Array.from({ length: 33 }, (_, i) => bandPoint(i / 32)); // right to left
+
+function alignAboutSlant() {
+  const s = document.documentElement.clientWidth / 1440;
+  const section = aboutBg.parentElement.getBoundingClientRect();
+  const photo = aboutImg.getBoundingClientRect();
+  // curve height at the photo's left edge, so the band touches its bottom left corner
+  const atPhoto = bandCurve.reduce((best, p) => (Math.abs(p[0] * s - photo.left) < Math.abs(best[0] * s - photo.left) ? p : best))[1] * s;
+  aboutBg.style.top = photo.bottom - section.top - atPhoto + 'px';
+  aboutBg.style.height = 177 * s + 700 + 'px';
+  const edge = bandCurve.map(([x, y]) => `${(x / 14.4).toFixed(2)}% ${(y * s).toFixed(1)}px`);
+  aboutBg.style.clipPath = `polygon(${edge.join(', ')}, 0 100%, 100% 100%)`;
 }
 
-// Name and role shrink together when the name block would run past the right edge
-const heroNameBlock = document.querySelector('.hero-name');
+// Name and role shrink together when the name block is wider than the hero or the hero is taller than the screen
 function fitHeroName() {
   heroName.style.fontSize = '';
   heroRole.style.fontSize = '';
+  fitHeroIam();
   for (let i = 0; i < 2; i++) {
+    const inner = heroNameBlock.parentElement;
+    const pad = getComputedStyle(inner);
+    const room = inner.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
     const box = heroNameBlock.getBoundingClientRect();
-    const right = Math.min(hero.getBoundingClientRect().right, document.documentElement.clientWidth) - 30;
-    const ratio = (right - box.left) / box.width;
+    // content height against the screen; hero.scrollHeight would also count the color spots that hang out of it
+    const overflow = Math.max(inner.scrollHeight, inner.offsetHeight) + heroBottom.offsetHeight - hero.clientHeight;
+    const ratio = Math.min(room / box.width, overflow > 0 ? (box.height - overflow) / box.height : 1);
     if (ratio >= 1) break;
     heroName.style.fontSize = parseFloat(getComputedStyle(heroName).fontSize) * ratio + 'px';
     heroRole.style.fontSize = parseFloat(getComputedStyle(heroRole).fontSize) * ratio + 'px';
@@ -77,18 +82,24 @@ function fitHeroName() {
 }
 
 function layoutHero() {
-  fitHeroIam();
-  fitHeroPhoto();
   fitHeroName();
-  // the button lines up with the name, not with "I am"
-  hero.style.setProperty('--name-x', heroName.getBoundingClientRect().left - heroNameBlock.getBoundingClientRect().left + 'px');
-  fitHeroPhoto();
-  alignHeroSlant();
+  alignAboutSlant();
 }
 
 layoutHero();
 window.addEventListener('resize', layoutHero);
 document.fonts.ready.then(layoutHero);
+
+// Menu: the section in the middle of the screen gets the active look (green text, line under it)
+const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
+const navObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    const link = navLinks.find(a => a.getAttribute('href') === '#' + entry.target.id);
+    if (entry.isIntersecting) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+}, { rootMargin: '-50% 0px -50% 0px' });
+navLinks.forEach(a => navObserver.observe(document.querySelector(a.getAttribute('href'))));
 
 // Mobile menu
 const menuToggle = document.querySelector('.menu-toggle');
@@ -230,6 +241,8 @@ function showError(el, key) {
   box.dataset.key = key;
   box.textContent = key ? t(key) : '';
   el.classList.toggle('invalid', Boolean(key));
+  // a filled-in field that passes gets the green "done" look (Figma), the checkbox keeps its own tick
+  el.classList.toggle('valid', !key && el.type !== 'checkbox' && el.value.trim() !== '');
   if (key) el.setAttribute('aria-invalid', 'true');
   else el.removeAttribute('aria-invalid');
 }
