@@ -2,7 +2,6 @@
 const DE = {
   'home': 'Johannes Stuschka, Startseite',
   'nav.about': 'Über mich',
-  'slot.quote': 'Foto',
   'hero.btn': 'Schreib mir',
   'hero.scroll': 'Scroll weiter',
   'about.intro': 'Ich bin Frontend-Entwickler. Am Programmieren reizt mich, wie aus einer Idee etwas wird, das Leute wirklich verwenden. KI-Tools setze ich dabei bewusst ein, als ein Werkzeug von vielen. Was am Ende im Projekt landet, verstehe und prüfe ich selbst.',
@@ -53,7 +52,6 @@ const DE = {
   'totop': 'Nach oben',
   'menu.open': 'Menü öffnen',
   'menu.close': 'Menü schließen',
-  'quote.partner': 'Teampartner',
   'legal': 'Impressum',
   'privacy': 'Datenschutz',
   'legalNav': 'Rechtliches',
@@ -109,7 +107,6 @@ const EN = {
   'err.privacy': 'Please confirm the privacy policy.',
   'menu.open': 'Open menu',
   'menu.close': 'Close menu',
-  'quote.partner': 'Team Partner',
 };
 
 let lang = localStorage.getItem('lang') === 'de' ? 'de' : 'en';

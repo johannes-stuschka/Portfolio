@@ -109,10 +109,19 @@ document.querySelectorAll('.nav a').forEach(link => {
 
 
 // Testimonials slider
+// Real testimonials only. Each one has its text and role in both languages; add more here and the
+// arrows and dots come back by themselves (they are hidden while there is only one).
+// No photo yet: the circle shows the initials instead.
 const testimonials = [
-  { text: "Michael really kept the team together with his great organization and clear communication. We wouldn't have got this far without his commitment.", name: 'V. Schuster' },
-  { text: '[Testimonial 2]', name: '[Name]' },
-  { text: '[Testimonial 3]', name: '[Name]' },
+  {
+    name: 'Sebastian Dymarz',
+    initials: 'SD',
+    role: { de: 'Teamkollege bei Join', en: 'Teammate on Join' },
+    text: {
+      de: 'Bei unserer Gruppenarbeit war Johannes sehr engagiert dabei. Ebenso hat er sich mit guten Ideen und Fachwissen eingebracht. Absprachen und Termine hat er immer eingehalten.',
+      en: 'Johannes was highly committed throughout our group project. He also contributed good ideas and solid technical knowledge, and he always kept to agreements and deadlines.',
+    },
+  },
 ];
 let currentQuote = 0;
 const quoteText = document.getElementById('quoteText');
@@ -126,8 +135,11 @@ function renderDots() {
 }
 
 function renderQuote() {
-  quoteText.textContent = testimonials[currentQuote].text;
-  quoteAuthor.textContent = `${testimonials[currentQuote].name} - ${t('quote.partner')}`;
+  const q = testimonials[currentQuote];
+  quoteText.textContent = q.text[lang];
+  quoteAuthor.querySelector('.q-name').textContent = q.name;
+  quoteAuthor.querySelector('.q-role').textContent = q.role[lang];
+  quotePhoto.textContent = q.initials;
   renderDots();
 }
 
@@ -162,8 +174,11 @@ async function showQuote(index, dir = index > currentQuote ? 1 : -1) {
 const slider = document.querySelector('.testimonials');
 let quoteTimer = null;
 let quotePaused = false;
+const singleQuote = testimonials.length < 2;
+document.querySelector('.slider-controls').hidden = singleQuote;
 function scheduleQuotes() {
   clearInterval(quoteTimer);
+  if (singleQuote) return;
   if (!quotePaused && !reduceMotion.matches) quoteTimer = setInterval(() => showQuote(currentQuote + 1, 1), 6000);
 }
 slider.addEventListener('focusin', e => { quotePaused = e.target.matches(':focus-visible'); scheduleQuotes(); });
