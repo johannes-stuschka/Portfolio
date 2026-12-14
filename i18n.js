@@ -21,8 +21,6 @@ const DE = {
   'p.join': 'Ein Kanban-Board, das wir im Team gebaut haben. Aufgaben zwischen Spalten verschieben, Kontakte und Kategorien zuweisen und auf einen Blick sehen, wo was steht.',
   'p.fox': 'Ein Jump-and-Run in objektorientiertem JavaScript. Der Fuchs rettet seine Entenfreunde, sammelt Beeren und vertreibt die Jäger aus dem Wald.',
   'p.poll': 'Umfragen anlegen, abstimmen und zuschauen, wie sich das Ergebnis live ändert. Supabase Realtime schickt neue Umfragen und Stimmen sofort an jeden offenen Browser.',
-  'p.memory': 'Memory für zwei Personen mit vier Themen und drei Spielfeldgrößen, geschrieben in TypeScript und SCSS.',
-  'p.pokedex': 'Ein Pokédex auf Basis der PokéAPI: Pokémon laden, suchen und mit ihren Typen und Werten durchblättern.',
   'open': name => `${name} auf GitHub öffnen`,
   'shot': name => `Screenshot von ${name}`,
   'testimonials': 'Referenzen',
