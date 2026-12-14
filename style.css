@@ -442,14 +442,59 @@ h2 {
   line-height: 1.2;
   text-align: center;
 }
-.skill-grid img, .skill-grid svg {
+.skill-grid li > img, .skill-grid li > svg {
   width: 60px; height: 60px;
   transition: transform .2s;
 }
 @media (hover: hover) and (pointer: fine) {
-  .skill-grid li:hover img, .skill-grid li:hover svg { transform: translateY(-4px); }
+  .skill-grid li:hover > img, .skill-grid li:hover > svg { transform: translateY(-4px); }
 }
-.skill-learning { color: var(--green-dark); }
+.skill-learning { position: relative; color: var(--green-dark); }
+/* Figma: a white speech bubble above the tile names what I am learning right now.
+   Opens on hover, and on focus for keyboard and touch (a tap focuses the tile). */
+.learning-tip {
+  position: absolute;
+  z-index: 2;
+  left: calc(50% - 44px); /* lines up with the left edge of the 88px Figma tile */
+  bottom: calc(100% - 11px);
+  width: 188px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border-radius: 20px;
+  background: #FFFFFF;
+  filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.25)); /* follows the tail too */
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.12;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transform-origin: 48px 100%;
+  transition: opacity .2s var(--ease-out), transform .2s var(--ease-out), visibility .2s;
+  pointer-events: none;
+}
+.learning-tip::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 35px;
+  width: 26px; height: 17px;
+  background: #FFFFFF;
+  clip-path: polygon(0 0, 100% 0, 20% 100%);
+}
+.learning-tools { display: flex; gap: 16px; }
+.learning-tools span { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; line-height: 13px; }
+.learning-tools svg, .learning-tools img { width: 32px; height: 32px; }
+.skill-learning:focus { outline: none; }
+.skill-learning:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 4px; border-radius: 8px; }
+.skill-learning:focus .learning-tip { opacity: 1; visibility: visible; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .skill-learning:hover .learning-tip { opacity: 1; visibility: visible; transform: none; }
+}
 
 .skills-text, .skills-ask {
   grid-column: 2;
@@ -1098,7 +1143,7 @@ h2 {
   .skills-ask .btn { margin-top: 32px; }
   .skill-grid { grid-template-columns: repeat(3, 88px); column-gap: 39px; row-gap: 16px; }
   .skill-grid li { gap: 12px; padding-top: 0; font-size: 14px; }
-  .skill-grid img, .skill-grid svg { width: 48px; height: 48px; }
+  .skill-grid li > img, .skill-grid li > svg { width: 48px; height: 48px; }
 
   .portfolio-head p { margin-top: 32px; }
   .projects { gap: 24px; margin-top: 24px; }
@@ -1157,5 +1202,5 @@ h2 {
   .btn:not(:disabled):hover, .btn-live:active, .btn-outline:active, .lang-btn:not(.active):active,
   .logo:active, .social:hover, .social:active, .slider-arrow:active,
   .laptop:hover, .laptop:focus-visible, .about-list li:hover svg,
-  .skill-grid li:hover img, .skill-grid li:hover svg { transform: none; }
+  .skill-grid li:hover > img, .skill-grid li:hover > svg, .learning-tip { transform: none; }
 }

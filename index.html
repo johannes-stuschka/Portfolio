@@ -9,8 +9,8 @@
   <link rel="icon" href="assets/favicon.svg?v=2026-12-14" type="image/svg+xml">
   <link rel="icon" href="assets/favicon.png?v=2026-12-14" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2026-12-14">
-  <link rel="stylesheet" href="style.css?v=2026-12-14k">
-  <script src="i18n.js?v=2026-12-14f" defer></script>
+  <link rel="stylesheet" href="style.css?v=2026-12-14l">
+  <script src="i18n.js?v=2026-12-14g" defer></script>
   <script src="script.js?v=2026-12-14i" defer></script>
 </head>
 <body id="top">
@@ -125,9 +125,16 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#757575"/><path d="M12 3.5l8.5 8.5-8.5 8.5-8.5-8.5z" fill="#BDBDBD"/><path d="M3.5 12h17L12 20.5z" fill="#FFFFFF"/></svg>
           <span>Material<br>Design</span>
         </li>
-        <li class="skill-learning">
+        <li class="skill-learning" tabindex="0" aria-describedby="learningTip">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#1E7A57" stroke-width="1.6"/><path d="M12 6l6 3.2-6 3.2-6-3.2z" fill="#3FB68B"/><path d="M8 11.3v3c0 1 1.8 2 4 2s4-1 4-2v-3l-4 2.1z" fill="#1E7A57"/></svg>
           <span data-i18n="skills.learning">Continually<br>learning</span>
+          <span class="learning-tip" id="learningTip" role="tooltip">
+            <span data-i18n="skills.tip">I have a special interest in learning</span>
+            <span class="learning-tools">
+              <span><svg viewBox="-11.5 -10.23 23 20.46" aria-hidden="true"><circle r="2.05" fill="#61DAFB"/><g fill="none" stroke="#61DAFB"><ellipse rx="11" ry="4.2"/><ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/></g></svg>React</span>
+              <span><img src="assets/icons/n8n.svg" alt="">n8n</span>
+            </span>
+          </span>
         </li>
       </ul>
       <div class="skills-ask">

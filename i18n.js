@@ -11,6 +11,7 @@ const DE = {
   'about.2': 'Neben dem Kurs arbeite ich an eigenen Projekten: einer Lern-App mit Spaced Repetition, einem Dienstplaner und kleinen Tools, die KI-Assistenten mit Alltags-Apps verbinden.',
   'about.3': 'An der Developer Akademie mochte ich die Gruppenprojekte am liebsten, zum Beispiel Join. Probleme gemeinsam zu knacken macht mir Spaß.',
   'skills.learning': 'Immer am<br>Lernen',
+  'skills.tip': 'Besonders gern lerne ich gerade',
   'skills.title': 'Meine Skills <span class="line" aria-hidden="true"></span>',
   'skills.text': 'Mit diesen Werkzeugen habe ich in meinen Projekten gearbeitet, von HTML, CSS und JavaScript bis zu TypeScript, Angular und Supabase.',
   'skills.cta': 'Dir fehlt <span class="accent">ein bestimmter Skill</span>?',
