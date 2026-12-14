@@ -755,9 +755,14 @@ h2 {
   .legal-text h2 { font-size: 20px; }
 }
 
-/* side by side (landscape windows from tablet up): the photo never takes so much width that the name gets tiny */
+/* side by side (landscape windows from tablet up): the photo gets the width the name block leaves at full size
+   (--name-room: name, side margin and gap), but never less than a third of the window;
+   on narrower windows the name shrinks instead (fitHeroName in script.js) */
 @media (min-width: 769px) and (orientation: landscape) {
-  .hero { --photo-h: min(clamp(200px, 100svh - var(--rest), 1000px), (min(100vw, 1440px) - 740px) * 1.374); }
+  .hero {
+    --name-room: 920px;
+    --photo-h: min(clamp(200px, 100svh - var(--rest), 1000px), max(min(100vw, 1440px) - var(--name-room), min(100vw, 1440px) * 0.34) * 1.374);
+  }
 }
 
 /* below 1440px four skill columns leave the German heading too little room */
@@ -771,6 +776,7 @@ h2 {
   h2 { font-size: 72px; }
   .about h2 { font-size: min(72px, 11svh, 8vw); white-space: nowrap; }
   .hero-text { margin-top: calc(var(--photo-h) * 0.25); }
+  .hero { --name-room: 740px; }
   .hero h1 { font-size: 52px; }
   .hero-role { font-size: 38px; }
   .lang { margin-left: 40px; }
