@@ -9,9 +9,9 @@
   <link rel="icon" href="assets/favicon.svg?v=2026-12-14" type="image/svg+xml">
   <link rel="icon" href="assets/favicon.png?v=2026-12-14" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2026-12-14">
-  <link rel="stylesheet" href="style.css?v=2026-12-14e">
-  <script src="i18n.js?v=2026-12-14b" defer></script>
-  <script src="script.js?v=2026-12-14c" defer></script>
+  <link rel="stylesheet" href="style.css?v=2026-12-14f">
+  <script src="i18n.js?v=2026-12-14c" defer></script>
+  <script src="script.js?v=2026-12-14d" defer></script>
 </head>
 <body id="top">
 
@@ -227,24 +227,36 @@
           <p data-i18n="contact.cta">Need a Frontend developer? <a href="#contact" class="bold">Contact me!</a></p>
         </div>
         <form class="contact-form" id="contactForm" novalidate>
-          <label class="sr-only" for="name" data-i18n="form.name">Your name</label>
-          <input id="name" name="name" type="text" placeholder="Your name" data-i18n-attr="placeholder:form.name" required autocomplete="name">
-          <label class="sr-only" for="email" data-i18n="form.email">Your email</label>
-          <input id="email" name="email" type="email" placeholder="Your email" data-i18n-attr="placeholder:form.email" required autocomplete="email">
-          <label class="sr-only" for="message" data-i18n="form.message">Your message</label>
-          <textarea id="message" name="message" placeholder="Your message" data-i18n-attr="placeholder:form.message" required></textarea>
+          <div class="field">
+            <label class="sr-only" for="name" data-i18n="form.name">Your name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" data-i18n-attr="placeholder:form.name" required maxlength="100" autocomplete="name" aria-describedby="nameError">
+            <p class="field-error" id="nameError"></p>
+          </div>
+          <div class="field">
+            <label class="sr-only" for="email" data-i18n="form.email">Your email</label>
+            <input id="email" name="email" type="email" placeholder="Your email" data-i18n-attr="placeholder:form.email" required maxlength="254" autocomplete="email" aria-describedby="emailError">
+            <p class="field-error" id="emailError"></p>
+          </div>
+          <div class="field">
+            <label class="sr-only" for="message" data-i18n="form.message">Your message</label>
+            <textarea id="message" name="message" placeholder="Your message" data-i18n-attr="placeholder:form.message" required maxlength="5000" aria-describedby="messageError"></textarea>
+            <p class="field-error" id="messageError"></p>
+          </div>
           <div class="hp" aria-hidden="true">
             <label for="website">Website</label>
             <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
-          <label class="privacy">
-            <input type="checkbox" id="privacy" required>
-            <span data-i18n="form.privacy">I've read the <a href="privacy-policy.html" target="_blank" rel="noopener" class="accent">privacy policy</a> and agree to the processing of my data as outlined.</span>
-          </label>
-          <button type="submit" class="btn send-btn" id="sendBtn" disabled data-i18n="form.send">Send message</button>
+          <div class="field">
+            <label class="privacy">
+              <input type="checkbox" id="privacy" name="privacy" required aria-describedby="privacyError">
+              <span data-i18n="form.privacy">I've read the <a href="privacy-policy.html" target="_blank" rel="noopener" class="accent">privacy policy</a> and agree to the processing of my data as outlined.</span>
+            </label>
+            <p class="field-error field-error-privacy" id="privacyError"></p>
+          </div>
+          <button type="submit" class="btn send-btn" id="sendBtn" aria-disabled="true" data-i18n="form.send">Send message</button>
           <p class="form-status" id="formStatus" role="status"></p>
         </form>
-        <dialog class="sent-dialog" id="sentDialog" aria-labelledby="sentTitle" aria-describedby="sentText">
+        <dialog class="sent-dialog" id="sentDialog" aria-labelledby="sentTitle" aria-describedby="sentText" tabindex="-1">
           <svg class="sent-icon" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28"/><path d="M17 28.5l7.5 7.5L39.5 21"/></svg>
           <h3 class="sent-title" id="sentTitle" data-i18n="sent.title">Thanks for your message!</h3>
           <p class="sent-text" id="sentText" data-i18n="sent.text">It reached me safely. I'll get back to you as soon as I can.</p>

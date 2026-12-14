@@ -178,28 +178,79 @@ dotsBox.addEventListener('click', e => {
 renderQuote();
 scheduleQuotes();
 
-// Contact form: button only active when everything is valid
+// Contact form validation
+// Each field shows its own message under it once you leave it, and the message updates while you type.
+// The send button looks inactive until everything is valid; clicking it anyway shows every problem
+// and puts the cursor into the first field that needs fixing.
 const CONTACT_URL = 'https://mail-backend-production-41d7cf84.up.railway.app/contact';
 const formOpenedAt = Date.now(); // the backend ignores forms sent within 3 seconds (bots)
 const form = document.getElementById('contactForm');
 const sendBtn = document.getElementById('sendBtn');
-const fields = [form.elements.name, form.elements.email, form.elements.message];
+const controls = [form.elements.name, form.elements.email, form.elements.message, form.elements.privacy];
+const NAME_PATTERN = /^\p{L}[\p{L}\p{M} .'’-]*$/u; // letters (umlauts too), spaces, hyphen, apostrophe, dot
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/; // same rule as the mail backend
+const touched = new Set(); // fields the visitor has already left once
 
-function isFormValid() {
-  return fields.every(f => f.value.trim() && f.checkValidity()) && form.elements.privacy.checked;
+// returns the i18n key of the first problem, or '' when the field is fine
+function errorFor(el) {
+  if (el.type === 'checkbox') return el.checked ? '' : 'err.privacy';
+  const value = el.value.trim();
+  if (el.name === 'name') {
+    if (!value) return 'err.nameRequired';
+    if (value.length < 2) return 'err.nameShort';
+    return NAME_PATTERN.test(value) ? '' : 'err.nameChars';
+  }
+  if (el.name === 'email') {
+    if (!value) return 'err.emailRequired';
+    return EMAIL_PATTERN.test(value) && el.checkValidity() ? '' : 'err.emailInvalid';
+  }
+  if (!value) return 'err.messageRequired';
+  return value.length < 10 ? 'err.messageShort' : '';
 }
 
-form.addEventListener('input', () => {
-  sendBtn.disabled = !isFormValid();
+function showError(el, key) {
+  const box = document.getElementById(`${el.id}Error`);
+  box.dataset.key = key;
+  box.textContent = key ? t(key) : '';
+  el.classList.toggle('invalid', Boolean(key));
+  if (key) el.setAttribute('aria-invalid', 'true');
+  else el.removeAttribute('aria-invalid');
+}
+
+const isFormValid = () => controls.every(c => !errorFor(c));
+const updateSendBtn = () => sendBtn.setAttribute('aria-disabled', String(!isFormValid()));
+
+function checkField(el) {
+  touched.add(el);
+  showError(el, errorFor(el));
+}
+
+form.addEventListener('input', e => {
+  if (touched.has(e.target)) showError(e.target, errorFor(e.target));
+  updateSendBtn();
+});
+form.elements.privacy.addEventListener('change', () => checkField(form.elements.privacy));
+controls.forEach(c => c.addEventListener('blur', () => checkField(c)));
+
+// the language switch translates messages that are already showing
+document.addEventListener('langchange', () => {
+  form.querySelectorAll('.field-error').forEach(box => { box.textContent = box.dataset.key ? t(box.dataset.key) : ''; });
 });
 
-fields.forEach(f => f.addEventListener('blur', () => {
-  f.classList.toggle('invalid', !f.value.trim() || !f.checkValidity());
-}));
+function resetValidation() {
+  touched.clear();
+  controls.forEach(c => showError(c, ''));
+  updateSendBtn();
+}
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  if (!isFormValid()) return;
+  if (sendBtn.disabled) return; // already sending
+  if (!isFormValid()) {
+    controls.forEach(checkField);
+    controls.find(c => errorFor(c)).focus();
+    return;
+  }
   const status = document.getElementById('formStatus');
   sendBtn.disabled = true;
   status.classList.remove('error');
@@ -218,11 +269,13 @@ form.addEventListener('submit', async e => {
     });
     if (!response.ok) throw new Error(response.status);
     form.reset();
+    resetValidation();
     showSentDialog(status);
   } catch (error) {
     status.classList.add('error');
     status.innerHTML = t(error.message === '429' ? 'form.tooMany' : 'form.error');
-    sendBtn.disabled = !isFormValid();
+  } finally {
+    sendBtn.disabled = false;
   }
 });
 
@@ -236,6 +289,7 @@ function showSentDialog(status) {
   }
   status.textContent = '';
   sentDialog.showModal();
+  sentDialog.focus(); // focus the dialog, not its button: no focus ring until you press Tab
 }
 
 sentDialog.addEventListener('click', e => {
