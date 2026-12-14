@@ -70,7 +70,7 @@ const DE = {
   'legal.linksH': 'Haftung für Links',
   'legal.links': 'Diese Website enthält Links zu externen Websites, zum Beispiel zu GitHub. Für deren Inhalte sind ausschließlich die jeweiligen Betreiber verantwortlich. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Werden solche bekannt, wird der Link umgehend entfernt.',
   'legal.copyH': 'Urheberrecht',
-  'legal.copy': 'Texte, Bilder und Code dieser Website stammen von Johannes Stuschka, sofern nicht anders angegeben. Die Logos der Werkzeuge sind Marken ihrer jeweiligen Inhaber und werden über die Open-Source-Bibliothek Devicon angezeigt.',
+  'legal.copy': 'Texte, Bilder und Code dieser Website stammen von Johannes Stuschka, sofern nicht anders angegeben. Die Logos der Werkzeuge sind Marken ihrer jeweiligen Inhaber und werden über die Open-Source-Bibliotheken Devicon und Simple Icons angezeigt.',
   'pp.title': 'Datenschutzerklärung | Johannes Stuschka',
   'pp.h1': 'Datenschutz&shy;erklärung',
   'pp.sub': 'Informationen nach Art. 13 DSGVO und dem österreichischen Datenschutzgesetz (DSG)',
