@@ -607,6 +607,7 @@ h2 {
   letter-spacing: .02em;
   color: var(--green-dark);
 }
+.quote-photo-fill img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .slider-controls[hidden] { display: none; }
 /* the photo never touches the screen edge: a piece of line always runs out to it */
 .quote-photo .line { flex: 1; min-width: 40px; margin-right: calc(var(--bleed) * -1); }

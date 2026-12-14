@@ -111,11 +111,12 @@ document.querySelectorAll('.nav a').forEach(link => {
 // Testimonials slider
 // Real testimonials only. Each one has its text and role in both languages; add more here and the
 // arrows and dots come back by themselves (they are hidden while there is only one).
-// No photo yet: the circle shows the initials instead.
+// Without a photo the circle shows the initials instead. Raise ?v= when a photo file changes.
 const testimonials = [
   {
     name: 'Sebastian Dymarz',
     initials: 'SD',
+    photo: 'assets/sebastian-dymarz.webp?v=2026-12-14',
     role: { de: 'Teamkollege bei Join', en: 'Teammate on Join' },
     text: {
       de: 'Bei unserer Gruppenarbeit war Johannes sehr engagiert dabei. Ebenso hat er sich mit guten Ideen und Fachwissen eingebracht. Absprachen und Termine hat er immer eingehalten.',
@@ -139,7 +140,8 @@ function renderQuote() {
   quoteText.textContent = q.text[lang];
   quoteAuthor.querySelector('.q-name').textContent = q.name;
   quoteAuthor.querySelector('.q-role').textContent = q.role[lang];
-  quotePhoto.textContent = q.initials;
+  if (q.photo) quotePhoto.innerHTML = `<img src="${q.photo}" width="460" height="460" alt="" loading="lazy">`;
+  else quotePhoto.textContent = q.initials;
   renderDots();
 }
 
