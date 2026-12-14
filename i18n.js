@@ -3,6 +3,7 @@ const DE = {
   'home': 'Johannes Stuschka, Startseite',
   'nav.about': 'Über mich',
   'nav.contact': 'Kontakt',
+  'hero.role': 'FRONTEND ENTWICKLER',
   'hero.btn': 'Schreib mir',
   'hero.scroll': 'Scroll weiter',
   'about.intro': 'Ich bin Frontend-Entwickler. Am Programmieren reizt mich, wie aus einer Idee etwas wird, das Leute wirklich verwenden. KI-Tools setze ich dabei bewusst ein, als ein Werkzeug von vielen. Was am Ende im Projekt landet, verstehe und prüfe ich selbst.',

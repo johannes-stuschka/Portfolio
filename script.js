@@ -1,4 +1,4 @@
-// Hero: "I am" spans exactly from the top of the name to the bottom of the role
+// Hero: "I am" spans exactly from the top of the J in the name to the bottom of the F in the role
 const heroIam = document.querySelector('.hero-iam');
 const heroName = document.querySelector('.hero h1');
 const heroRole = document.querySelector('.hero-role');
@@ -10,9 +10,9 @@ function measure(el, text) {
   return { m: measureCtx.measureText(text), lineHeight: parseFloat(style.lineHeight), size: parseFloat(style.fontSize) };
 }
 
-// Ink top / bottom of a single-line text element, in page coordinates
-function inkEdges(el) {
-  const { m, lineHeight } = measure(el, el.textContent);
+// Ink top / bottom of some text set in a single-line element, in page coordinates
+function inkEdges(el, text) {
+  const { m, lineHeight } = measure(el, text);
   const baseline = el.getBoundingClientRect().top + (lineHeight - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
   return { top: baseline - m.actualBoundingBoxAscent, bottom: baseline + m.actualBoundingBoxDescent };
 }
@@ -20,8 +20,9 @@ function inkEdges(el) {
 function fitHeroIam() {
   heroIam.style.fontSize = '';
   heroIam.style.marginTop = '';
-  const top = inkEdges(heroName).top;
-  const bottom = inkEdges(heroRole).bottom;
+  // only the first letters: the h and k of the name reach higher than the J
+  const top = inkEdges(heroName, heroName.textContent.trim()[0]).top;
+  const bottom = inkEdges(heroRole, heroRole.textContent.trim()[0]).bottom;
   // ink length scales linearly with font size
   let { m, size } = measure(heroIam, heroIam.textContent);
   size = size * (bottom - top) / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
@@ -33,8 +34,8 @@ function fitHeroIam() {
   heroIam.style.marginTop = (top - boxTop - inkTopInBox) + 'px';
 }
 
-// About: behind the photo a band in the shape color starts along the curve from the Figma file
-// (version B, 1440 px wide): it rises to the right and meets the photo's bottom left corner.
+// About: a band in the shape color starts along the curve from the Figma file (version B, 1440 px wide).
+// It rises to the right, meets the photo's bottom left corner, and the photo is cut off along it.
 const hero = document.querySelector('.hero');
 const heroNameBlock = document.querySelector('.hero-name');
 const heroBottom = document.querySelector('.hero-bottom');
@@ -47,18 +48,26 @@ function bandPoint(t) {
   const w = [m * m * m, 3 * m * m * t, 3 * m * t * t, t * t * t];
   return [0, 1].map(i => BAND.reduce((sum, p, k) => sum + w[k] * p[i], 0));
 }
-const bandCurve = Array.from({ length: 33 }, (_, i) => bandPoint(i / 32)); // right to left
+const bandCurve = Array.from({ length: 65 }, (_, i) => bandPoint(i / 64)); // right to left
 
 function alignAboutSlant() {
-  const s = document.documentElement.clientWidth / 1440;
+  aboutImg.style.clipPath = '';
   const section = aboutBg.parentElement.getBoundingClientRect();
+  const band = aboutBg.getBoundingClientRect(); // spans the whole window
   const photo = aboutImg.getBoundingClientRect();
+  const s = band.width / 1440;
+  const xAt = x => band.left + x * s; // Figma x -> window x
   // curve height at the photo's left edge, so the band touches its bottom left corner
-  const atPhoto = bandCurve.reduce((best, p) => (Math.abs(p[0] * s - photo.left) < Math.abs(best[0] * s - photo.left) ? p : best))[1] * s;
-  aboutBg.style.top = photo.bottom - section.top - atPhoto + 'px';
+  const atPhoto = bandCurve.reduce((best, p) => (Math.abs(xAt(p[0]) - photo.left) < Math.abs(xAt(best[0]) - photo.left) ? p : best))[1] * s;
+  const top = photo.bottom - section.top - atPhoto; // band top in the section
+  aboutBg.style.top = top + 'px';
   aboutBg.style.height = 177 * s + 700 + 'px';
   const edge = bandCurve.map(([x, y]) => `${(x / 14.4).toFixed(2)}% ${(y * s).toFixed(1)}px`);
   aboutBg.style.clipPath = `polygon(${edge.join(', ')}, 0 100%, 100% 100%)`;
+  // the photo keeps everything above the same curve
+  const dy = top - (photo.top - section.top);
+  const cut = bandCurve.map(([x, y]) => `${(xAt(x) - photo.left).toFixed(1)}px ${(dy + y * s).toFixed(1)}px`);
+  aboutImg.style.clipPath = `polygon(${(xAt(1440) - photo.left).toFixed(1)}px 0, ${cut.join(', ')}, ${(xAt(0) - photo.left).toFixed(1)}px 0)`;
 }
 
 // Name and role shrink together when the name block is wider than the hero or the hero is taller than the screen

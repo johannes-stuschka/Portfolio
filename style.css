@@ -395,6 +395,8 @@ h2 {
   margin-right: 10px;
   align-self: flex-end; /* when the text is taller, the photo stands on the band where the text ends */
 }
+/* the band covers the color spots behind the photo, as in Figma */
+.about-photo .blob { z-index: -3; }
 .about-photo img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .about-bg {
   position: absolute;
@@ -963,7 +965,7 @@ h2 {
   .legal-fact p { font-size: 18px; }
 }
 @media (max-width: 768px) {
-  .legal-header { padding-right: var(--side); }
+  .header.legal-header { padding-right: var(--side); } /* no burger here, so the full side margin */
   .legal-intro { padding-top: 100px; }
   .back-link { font-size: 15px; }
   .legal-title { margin-top: 16px; font-size: 44px; }
