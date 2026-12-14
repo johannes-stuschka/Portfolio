@@ -622,9 +622,30 @@ h2 {
 .form-status a { color: inherit; text-decoration: underline; }
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
-.to-top { display: flex; justify-content: flex-end; margin-top: 50px; padding-right: 99px; }
-.to-top svg { width: 40px; height: 40px; fill: none; stroke: var(--ink); stroke-width: 1.5; transition: stroke .2s; }
-.to-top:hover svg { stroke: var(--green-dark); }
+/* Back to top: position sticky keeps it in the bottom right corner of the screen while scrolling;
+   at the end of the page it stops at its own place below the form, so it never covers the footer */
+.to-top {
+  /* the icon sits centered in the side margin, at least 16px from the screen edge */
+  --inset: max(16px, (var(--side) - 40px) / 2);
+  position: sticky;
+  bottom: calc(var(--inset) - 4px);
+  z-index: 5; /* above the content, below the header and the mobile menu (z-index 10) */
+  display: block;
+  width: 48px;
+  height: 48px;
+  padding: 4px; /* 48px tap target around the 40px icon */
+  margin: 46px calc(var(--inset) - 4px) 0 auto;
+  border-radius: 50%;
+  transition: opacity .2s, visibility .2s, transform 160ms var(--ease-out);
+}
+/* hidden on the first screen, where there is nothing to go back to */
+.to-top.is-hidden { opacity: 0; visibility: hidden; }
+.to-top svg { display: block; width: 40px; height: 40px; fill: none; stroke: var(--ink); stroke-width: 1.5; transition: stroke .2s; }
+.to-top circle { fill: var(--bg); } /* solid, so text scrolling underneath does not show through */
+@media (hover: hover) and (pointer: fine) { .to-top:hover svg { stroke: var(--green-dark); } }
+.to-top:active { transform: scale(0.95); }
+.to-top:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .to-top:active { transform: none; } }
 
 /* Footer: two rows on every width (logo and icons, then legal links and copyright), split by a hairline */
 .footer {
@@ -912,7 +933,7 @@ h2 {
   .contact-form textarea { height: 162px; padding: 14px 24px; }
   .privacy { align-items: flex-start; margin-left: 2px; }
   .send-btn { width: auto; min-width: 194px; white-space: nowrap; height: 48px; line-height: 48px; font-size: 16px; border-radius: 8px; }
-  .to-top { padding-right: var(--side); margin-top: 30px; }
+  .to-top { margin-top: 26px; }
 
   .footer-inner { padding-top: 56px; padding-bottom: 32px; }
   .footer-top { padding-bottom: 36px; }

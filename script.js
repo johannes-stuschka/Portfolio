@@ -223,6 +223,12 @@ form.addEventListener('submit', async e => {
   }
 });
 
+// Back to top: shows up once at least half of the hero has scrolled out of view
+const toTop = document.querySelector('.to-top');
+new IntersectionObserver(([entry]) => {
+  toTop.classList.toggle('is-hidden', entry.intersectionRatio >= 0.5);
+}, { threshold: 0.5 }).observe(hero);
+
 // Language switch (i18n.js): re-fit the hero and re-render the current quote
 document.addEventListener('langchange', () => {
   layoutHero();
