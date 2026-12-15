@@ -121,9 +121,18 @@ function fitHeroName() {
   }
 }
 
+// The last laptop box is taller than the laptop and its buttons; the testimonials margin takes that off
+const lastProject = document.querySelector('.project:last-child');
+function measurePortfolioSlack() {
+  const visibleEnd = Math.max(...[...lastProject.querySelectorAll('.laptop-base, .project-links')].map(e => e.getBoundingClientRect().bottom));
+  const slack = Math.max(0, lastProject.getBoundingClientRect().bottom - visibleEnd);
+  document.documentElement.style.setProperty('--portfolio-slack', slack + 'px');
+}
+
 function layoutHero() {
   fitHeroName();
   alignAboutSlant();
+  measurePortfolioSlack();
 }
 
 layoutHero();
