@@ -14,7 +14,7 @@ const DE = {
   'skills.learning': 'Immer am<br>Lernen',
   'skills.tip': 'Besonders gern lerne ich gerade',
   'skills.title': 'Meine Skills <span class="line" aria-hidden="true"></span>',
-  'skills.text': 'Mit diesen Werkzeugen habe ich in meinen Projekten gearbeitet, von HTML, CSS und JavaScript bis zu TypeScript, Angular und Supabase.',
+  'skills.text': 'Mit diesen Werkzeugen habe ich in meinen Projekten gearbeitet, von HTML, CSS und JavaScript bis zu TypeScript, Angular, Supabase und Firebase.',
   'skills.cta': 'Dir fehlt <span class="accent">ein bestimmter Skill</span>?',
   'skills.more': 'Ich lerne schnell dazu und arbeite mich gern in neue Themen ein. Sag mir, was du brauchst.',
   'skills.btn': 'Wunsch-Skill nennen',
