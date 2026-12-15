@@ -470,50 +470,12 @@ h2 {
   text-align: center;
 }
 .skill-icon {
-  position: relative;
   width: 60px; height: 60px;
   transition: transform .2s;
 }
-/* the Figma glyphs are white: the mask takes only their shape, the color comes from here */
-.skill-icon::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--ink);
-  mask: var(--icon) center / contain no-repeat;
-}
-.skill-learning .skill-icon::after { background: var(--green-dark); }
 @media (hover: hover) and (pointer: fine) {
   .skill-grid li:hover > .skill-icon { transform: translateY(-4px); }
 }
-/* shortcut: variants B (glass) and C (brand colors) for comparison only, switched on with ?icons=glass or ?icons=brand
-   in script.js; delete the variants that lose */
-/* B: the glyph itself is tinted glass: light falls in from the top left, a bright rim on that edge, a soft shadow below */
-.icons-glass .skill-icon { filter: drop-shadow(0 6px 8px rgb(30 122 87 / .35)); }
-.icons-glass .skill-icon::after {
-  background:
-    radial-gradient(120% 90% at 15% 0%, rgb(255 255 255 / .75), rgb(255 255 255 / 0) 55%),
-    linear-gradient(150deg, rgb(63 182 139 / .45), rgb(30 122 87 / .8));
-}
-.icons-glass .skill-icon::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: rgb(255 255 255 / .9);
-  /* the glyph minus itself moved 1.5px down and right leaves only its top left edges */
-  mask: var(--icon) center / contain no-repeat, var(--icon) calc(50% + 1.5px) calc(50% + 1.5px) / contain no-repeat;
-  mask-composite: subtract;
-}
-.icons-glass .skill-learning .skill-icon::after {
-  background:
-    radial-gradient(120% 90% at 15% 0%, rgb(255 255 255 / .6), rgb(255 255 255 / 0) 55%),
-    linear-gradient(150deg, rgb(30 122 87 / .6), rgb(17 80 56 / .9));
-}
-/* C: each glyph in its brand's color (the non-brand ones keep their earlier colors); the JS letters are cut out of
-   the yellow square, a black square behind it fills them */
-.icons-brand .skill-icon::after, .icons-brand .skill-learning .skill-icon::after { background: var(--brand); }
-.icons-brand .skill-icon::before { content: ''; position: absolute; inset: 8%; background: var(--brand-back, transparent); }
 .skill-learning { position: relative; color: var(--green-dark); }
 /* Figma: a white speech bubble above the tile names what I am learning right now.
    Opens on hover, and on focus for keyboard and touch (a tap focuses the tile). */

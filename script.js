@@ -395,7 +395,3 @@ document.addEventListener('langchange', () => {
   renderQuote();
   menuToggle.setAttribute('aria-label', t(document.body.classList.contains('menu-open') ? 'menu.close' : 'menu.open'));
 });
-
-// shortcut: compares the skill icon looks (?icons=glass, ?icons=brand); delete together with the losing CSS once one is chosen
-const iconLook = new URLSearchParams(location.search).get('icons');
-if (iconLook) document.querySelector('.skills').classList.add(`icons-${iconLook}`);
