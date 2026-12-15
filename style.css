@@ -148,7 +148,7 @@ h2 {
 .btn-live { background: var(--green-dark); border-color: var(--green-dark); color: var(--bg); }
 .btn-live[hidden] { display: none; }
 @media (hover: hover) and (pointer: fine) {
-  .btn:not(:disabled):not([aria-disabled="true"]):hover { background: var(--green-dark); color: var(--bg); transform: scale(1.12); }
+  .btn:not(:disabled):not([aria-disabled="true"]):hover { background: var(--green-dark); color: var(--bg); transform: scale(1.05); }
   .btn-live:hover { background: var(--green); border-color: var(--green); color: var(--ink); }
   .btn-outline:hover { background: var(--green); color: var(--ink); }
 }
