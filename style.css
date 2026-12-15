@@ -171,7 +171,7 @@ h2 {
 
 /* Header: 109px high (37px above and below the 35px row) */
 .header {
-  position: absolute;
+  position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 10;
   max-width: 1440px;
@@ -180,7 +180,30 @@ h2 {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  transition: padding .25s var(--ease-out);
 }
+/* rides along; once the page is scrolled (class set by i18n.js) it gets less space above and a frosted page-color
+   background across the whole window. The blur sits on ::before: backdrop-filter on the header itself would
+   trap the fixed phone menu inside the header. Its lower edge fades out over 40px, 24px of them below the header. */
+.header::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0; bottom: -24px; left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  /* clear glass: only a light tint, the colors behind stay vivid (saturate) */
+  background: rgb(255 252 245 / 0.25);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 40px), transparent);
+  opacity: 0;
+  transition: opacity .25s;
+  pointer-events: none;
+}
+.header.is-scrolled { padding-top: 16px; padding-bottom: 16px; }
+.header.is-scrolled::before { opacity: 1; }
 
 .nav {
   display: flex;
@@ -1070,6 +1093,7 @@ h2 {
   .project-links { column-gap: 16px; } /* the project column is narrowest from 600 to 640px */
 
   .header { padding: 37px 17px 0 var(--side); }
+  .header.is-scrolled { padding-top: 8px; padding-bottom: 8px; } /* the 44px burger brings its own space */
   .logo-light svg { height: 38px; }
   .menu-toggle { display: block; z-index: 2; }
   /* phone menu: covers the page, links right-aligned from just below the close X;
@@ -1091,6 +1115,7 @@ h2 {
     transition: opacity .25s, visibility .25s;
   }
   .nav-contact { display: inline; }
+  .header.is-scrolled .nav { padding-top: calc(8px + 44px + 32px); } /* still 32px below the X */
   .nav .blob { display: block; }
   .menu-open .nav { opacity: 1; visibility: visible; }
   .menu-open { overflow: hidden; }

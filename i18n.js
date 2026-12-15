@@ -162,3 +162,9 @@ document.querySelectorAll('.lang-btn').forEach(btn => {
 });
 
 applyLang();
+
+// Header (all pages): frosted and more compact once the page is scrolled
+const siteHeader = document.querySelector('.header');
+const markScrolled = () => siteHeader.classList.toggle('is-scrolled', scrollY > 0);
+addEventListener('scroll', markScrolled, { passive: true });
+markScrolled();
