@@ -629,9 +629,8 @@ h2 {
 .project-links { display: flex; flex-wrap: wrap; gap: 16px 86px; margin-top: 35px; } /* wraps only below ~330px */
 
 /* Testimonials */
-/* the quote mark sticks out 36px above the card; --portfolio-slack (script.js) is how far the last laptop box
-   reaches below the visible end of the portfolio, so the visible gap matches all others */
-.testimonials { margin-top: calc(var(--gap) + 36px - var(--portfolio-slack, 0px)); padding-right: 0; }
+/* the quote mark sticks out 36px above the card */
+.testimonials { margin-top: calc(var(--gap) + 36px); padding-right: 0; }
 .testimonial {
   display: flex;
   align-items: flex-start;
@@ -733,12 +732,10 @@ h2 {
 /* Contact */
 .contact { margin-top: var(--gap); }
 
-/* every section with the gap above and below it fills at least one screen, its content centered (the hero is one screen);
-   About holds its gap as padding, the testimonial's quote mark sticks out 36px above it, the last laptop box ends below the portfolio */
-.about { min-height: calc(100svh - var(--gap) - var(--hero-pb)); }
-.skills, .contact { min-height: calc(100svh - 2 * var(--gap)); }
-.portfolio { min-height: calc(100svh - 2 * var(--gap) + var(--portfolio-slack, 0px)); }
-.testimonials { min-height: calc(100svh - 2 * var(--gap) - 36px); }
+/* every section on its own is at least one screen high, its content centered, the gap comes on top (the hero is one screen);
+   About holds its gap as padding */
+.about { min-height: calc(100svh + var(--gap) - var(--hero-pb)); }
+.skills, .portfolio, .testimonials, .contact { min-height: 100svh; }
 .skills { align-content: center; }
 .portfolio, .testimonials, .contact { display: flex; flex-direction: column; justify-content: center; }
 .contact-title {
@@ -1133,7 +1130,7 @@ h2 {
   .portfolio-head p { margin-top: 32px; }
   .projects { gap: 24px; margin-top: 24px; }
 
-  .testimonials { margin-top: var(--gap); padding-right: var(--side); min-height: calc(100svh - 2 * var(--gap)); }
+  .testimonials { margin-top: var(--gap); padding-right: var(--side); }
   .testimonial { flex-direction: column-reverse; align-items: flex-start; gap: 24px; }
   /* photo centered, a line runs from it out to the right screen edge; the empty ::before mirrors the line so the photo stays centered */
   .quote-photo { flex: none; align-self: stretch; }
