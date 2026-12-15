@@ -307,6 +307,28 @@ document.addEventListener('langchange', () => {
   form.querySelectorAll('.field-error').forEach(box => { box.textContent = box.dataset.key ? t(box.dataset.key) : ''; });
 });
 
+// Send button: a spinning ring while the message goes out, then "Sent" with a tick for 3 seconds
+const SEND_ICONS = {
+  sending: '<span class="send-spinner" aria-hidden="true"></span>',
+  sent: '<svg class="send-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+};
+let sendState = ''; // '', 'sending' or 'sent'
+
+function renderSendBtn() {
+  sendBtn.innerHTML = sendState ? SEND_ICONS[sendState] + t(`form.${sendState}`) : t('form.send');
+}
+
+function setSendState(state) {
+  sendBtn.style.minWidth = state ? `${sendBtn.offsetWidth}px` : ''; // keeps its width, so it does not jump between the states
+  sendState = state;
+  sendBtn.disabled = Boolean(state); // no second message while one goes out or the tick shows
+  sendBtn.classList.toggle('is-busy', Boolean(state));
+  renderSendBtn();
+}
+
+// the language switch puts the plain label back into the button: show the current state again
+document.addEventListener('langchange', () => { if (sendState) renderSendBtn(); });
+
 function resetValidation() {
   touched.clear();
   controls.forEach(c => showError(c, ''));
@@ -322,8 +344,8 @@ form.addEventListener('submit', async e => {
     return;
   }
   const status = document.getElementById('formStatus');
-  sendBtn.disabled = true;
-  status.classList.remove('error');
+  setSendState('sending');
+  status.className = 'form-status sr-only'; // the button shows the progress, screen readers hear it from here
   status.textContent = t('form.sending');
   try {
     const response = await fetch(CONTACT_URL, {
@@ -340,33 +362,14 @@ form.addEventListener('submit', async e => {
     if (!response.ok) throw new Error(response.status);
     form.reset();
     resetValidation();
-    showSentDialog(status);
-  } catch (error) {
-    status.classList.add('error');
-    status.innerHTML = t(error.message === '429' ? 'form.tooMany' : 'form.error');
-  } finally {
-    sendBtn.disabled = false;
-  }
-});
-
-// Success dialog: opens after a message went through; closes with its button, Esc or a click next to it
-const sentDialog = document.getElementById('sentDialog');
-
-function showSentDialog(status) {
-  if (typeof sentDialog.showModal !== 'function') { // very old browsers: the status line has to do
+    setSendState('sent');
     status.textContent = t('form.sent');
-    return;
+    setTimeout(() => { setSendState(''); status.textContent = ''; }, 3000);
+  } catch (error) {
+    setSendState('');
+    status.className = 'form-status error';
+    status.innerHTML = t(error.message === '429' ? 'form.tooMany' : 'form.error');
   }
-  status.textContent = '';
-  sentDialog.showModal();
-  sentDialog.focus(); // focus the dialog, not its button: no focus ring until you press Tab
-}
-
-sentDialog.addEventListener('click', e => {
-  if (e.target !== sentDialog) return; // a click on the text or the button
-  const box = sentDialog.getBoundingClientRect();
-  const inside = e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom;
-  if (!inside) sentDialog.close(); // the click landed on the dark backdrop
 });
 
 // Back to top: shows up once at least half of the hero has scrolled out of view

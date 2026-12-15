@@ -35,10 +35,7 @@ const DE = {
   'form.message': 'Deine Nachricht',
   'form.privacy': 'Ich habe die <a href="privacy-policy.html" class="accent">Datenschutzerklärung</a> gelesen und stimme der beschriebenen Verarbeitung meiner Daten zu.',
   'form.send': 'Nachricht senden',
-  'form.sent': 'Danke! Deine Nachricht wurde gesendet.',
-  'sent.title': 'Danke für deine Nachricht!',
-  'sent.text': 'Sie ist gut bei mir angekommen. Ich melde mich so schnell wie möglich bei dir.',
-  'sent.close': 'Alles klar',
+  'form.sent': 'Gesendet',
   'form.sending': 'Wird gesendet …',
   'form.error': 'Das hat leider nicht geklappt. Schreib mir bitte direkt an <a href="mailto:johannes.stuschka@icloud.com">johannes.stuschka@icloud.com</a>.',
   'form.tooMany': 'Du hast gerade mehrere Nachrichten geschickt. Probier es bitte später noch einmal.',
@@ -94,7 +91,8 @@ const DE = {
 
 // English texts that only exist in script.js
 const EN = {
-  'form.sent': 'Thank you! Your message has been sent.',
+  'form.send': 'Send message',
+  'form.sent': 'Sent',
   'form.sending': 'Sending …',
   'form.error': 'Sorry, that didn\'t work. Please email me directly at <a href="mailto:johannes.stuschka@icloud.com">johannes.stuschka@icloud.com</a>.',
   'form.tooMany': 'You\'ve just sent several messages. Please try again later.',

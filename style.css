@@ -157,10 +157,14 @@ h2 {
 
 /* Logo */
 .logo { display: inline-block; line-height: 0; transition: transform var(--t-press); }
-.logo svg { height: 35px; width: auto; color: var(--ink); transition: color var(--t-hover); }
+.logo svg { height: 35px; width: auto; color: var(--ink); }
 .logo-light svg { height: 42px; color: var(--bg); }
+/* hover: the logo fills with the favicon's glow, dark green top left to light green bottom right;
+   the gradient's stops take the logo color otherwise, so the hover fades like every other one */
+.logo stop { stop-color: currentColor; transition: stop-color var(--t-hover); }
 @media (hover: hover) and (pointer: fine) {
-  .logo:hover svg { color: var(--green-dark); }
+  .logo:hover stop:first-child { stop-color: var(--green-dark); }
+  .logo:hover stop:last-child { stop-color: var(--green); }
 }
 .logo:active { transform: scale(0.95); }
 
@@ -621,7 +625,7 @@ h2 {
 .project-info h3 { font-size: 32px; font-weight: 700; line-height: 1.2; color: var(--green-dark); }
 .project-tech { margin-top: 15px; font-size: 23px; line-height: 1.2; color: var(--green-dark); }
 .project-info > p:not(.project-tech) { margin-top: 15px; font-size: 16px; line-height: 1.2; }
-.project-links { display: flex; gap: 86px; margin-top: 35px; }
+.project-links { display: flex; flex-wrap: wrap; gap: 16px 86px; margin-top: 35px; } /* wraps only below ~330px */
 
 /* Testimonials */
 /* the quote mark sticks out 36px above the card */
@@ -634,12 +638,10 @@ h2 {
 .quote-mark {
   position: absolute;
   z-index: 1;
-  top: -36px; left: 40px;
+  top: -36px; left: 78px; /* 14px into the card (64px margin), so the lower ends sit inside its border, as on phones */
   width: 48px; height: 70px;
   overflow: visible;
   fill: var(--ink);
-  /* background-colored outline cuts a small gap into the card border where the mark crosses it */
-  stroke: var(--bg); stroke-width: 10px; stroke-linejoin: round; paint-order: stroke;
 }
 .quote-card {
   flex: 0 1 852px;
@@ -665,11 +667,12 @@ h2 {
   align-items: center;
   flex: 1;
 }
-/* the black ring stays put when the testimonial changes; only the photo inside it fades */
+/* the black ring (same black as the line next to it) stays put when the testimonial changes; only the photo inside it fades;
+   green looked lighter here than on the card, next to the dark photo */
 .quote-photo .picture-slot {
   flex-shrink: 0;
   width: 272px; height: 272px;
-  border: 4px solid var(--green-dark);
+  border: 4px solid var(--ink);
   border-radius: 50%;
   overflow: hidden;
   background: none;
@@ -839,39 +842,12 @@ h2 {
 .form-status a { color: inherit; text-decoration: underline; }
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
-/* Success dialog after sending: fades and rises in (300ms), leaves a little faster (200ms) */
-.sent-dialog {
-  width: min(440px, calc(100vw - 32px));
-  padding: 40px 36px 32px;
-  border: 0;
-  border-radius: 16px;
-  background: var(--bg);
-  color: var(--ink);
-  text-align: center;
-  box-shadow: 0 24px 60px rgb(17 17 17 / 0.18);
-  opacity: 0;
-  transform: translateY(8px) scale(0.97);
-  transition: opacity 200ms ease, transform 200ms var(--ease-out), overlay 200ms allow-discrete, display 200ms allow-discrete;
-}
-.sent-dialog[open] { opacity: 1; transform: none; transition-duration: 300ms; }
-@starting-style { .sent-dialog[open] { opacity: 0; transform: translateY(8px) scale(0.97); } }
-.sent-dialog::backdrop {
-  background: rgb(17 17 17 / 0);
-  transition: background-color 200ms ease, overlay 200ms allow-discrete, display 200ms allow-discrete;
-}
-.sent-dialog[open]::backdrop { background: rgb(17 17 17 / 0.45); transition-duration: 300ms; }
-@starting-style { .sent-dialog[open]::backdrop { background: rgb(17 17 17 / 0); } }
-/* on open the dialog itself takes the focus (not the button), so no focus ring shows until you press Tab */
-.sent-dialog:focus { outline: none; }
-.sent-icon { display: block; width: 56px; height: 56px; margin: 0 auto 20px; }
-.sent-icon circle { fill: var(--green); }
-.sent-icon path { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
-.sent-title { font-size: 24px; font-weight: 600; line-height: 1.3; }
-.sent-text { margin-top: 10px; font-size: 16px; line-height: 1.5; color: var(--muted); }
-.sent-close { margin-top: 28px; min-width: 180px; }
-@media (prefers-reduced-motion: reduce) {
-  .sent-dialog, .sent-dialog[open] { transform: none; }
-}
+/* while the message goes out a ring spins in the button, then "Sent" with a tick for 3 seconds;
+   green the whole time, never the grey inactive look; less padding, so "Wird gesendet …" with its ring fits the width of "Nachricht senden" */
+.btn.send-btn.is-busy { display: inline-flex; align-items: center; justify-content: center; gap: .5em; padding: 0 20px; background: var(--green); color: var(--ink); cursor: default; }
+.send-spinner { width: .85em; height: .85em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+.send-check { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes spin { to { transform: rotate(360deg); } }
 
 /* Back to top: position sticky keeps it in the bottom right corner of the screen while scrolling;
    at the end of the page it lands in the bottom right corner of the space above the footer, so it never covers the footer */
@@ -941,12 +917,10 @@ h2 {
 .footer .socials { gap: 14px; margin-right: -5px; } /* icons line up with the content edge, not their tap area */
 .footer .social { width: 44px; height: 44px; padding: 5px; }
 .footer .social-bg { transition: fill 150ms ease; }
-.footer .logo-light svg { transition: color 150ms ease; }
 /* press feedback, quick so it never feels slow */
 .footer .logo, .footer .social { transition: transform 160ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
   .footer .legal:hover { color: var(--bg); }
-  .footer .logo:hover svg { color: var(--green); }
   .footer .social:hover { transform: none; }
 }
 .footer .logo:active, .footer .social:active { transform: scale(0.95); }
@@ -1020,19 +994,13 @@ h2 {
   .legal-text h2 { font-size: 20px; }
 }
 
-/* below 1440px four skill columns leave the German heading too little room */
-@media (max-width: 1439px) {
-  .skill-grid { grid-template-columns: repeat(3, 130px); }
-}
-
 /* ---------- Tablet ---------- */
 @media (max-width: 1280px) {
   :root { --side: 60px; }
   h2 { font-size: 72px; }
   .about h2 { font-size: min(72px, 11svh, 8vw); white-space: nowrap; }
   .lang { margin-left: 40px; }
-  .skill-grid { margin-left: 0; }
-  .project-links { gap: 30px; }
+  .project-links { column-gap: 30px; }
   .quote-card { padding: 48px; margin-right: 30px; }
   .quote-photo .picture-slot { width: 200px; height: 200px; }
   .quote-photo-fill { font-size: 54px; }
@@ -1040,9 +1008,9 @@ h2 {
   .contact-title .line { width: calc(var(--side) + 300px); }
 }
 
-/* skills stack up to 1150px: next to the grid the German heading has no room there;
+/* skills stack below 1440px: side by side only four icon columns fill the width, with three a wide gap opened up;
    stacked they are centered; the heading keeps one line, from it to the right screen edge */
-@media (max-width: 1150px) {
+@media (max-width: 1439px) {
   /* order: heading and intro, the icons, then the "missing a skill?" block */
   .skills { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; justify-items: center; gap: 60px; padding-right: var(--side); }
   .skill-grid, .skills-text, .skills-ask { grid-column: 1; grid-row: auto; }
@@ -1062,6 +1030,8 @@ h2 {
   :root { --gap: min(160px, 24svh); }
   .contact-inner { flex-direction: column; padding-right: var(--side); }
   .about { gap: 40px; }
+  /* from here the project column is too narrow for both buttons at full size */
+  .btn-live, .btn-outline { height: 49px; line-height: 47px; font-size: 16px; }
   .about-photo { margin-right: 0; }
   /* stacked layout: one rule for every section, everything starts at the left content edge;
      heading lines run from the heading to the right screen edge */
@@ -1086,6 +1056,7 @@ h2 {
   .form-status { text-align: left; }
   /* quote next to the photo: smaller photo, and the author may wrap, so the card never pushes the photo off screen */
   .quote-card { margin-left: 48px; }
+  .quote-mark { left: 62px; }
   .quote-card .quote-author { white-space: normal; }
   .quote-photo .picture-slot { width: 160px; height: 160px; }
 }
@@ -1096,6 +1067,7 @@ h2 {
   h2 { font-size: 45px; }
   .blob { --k: .45; }
   .btn { height: 49px; line-height: 49px; font-size: 16px; }
+  .project-links { column-gap: 16px; } /* the project column is narrowest from 600 to 640px */
 
   .header { padding: 37px 17px 0 var(--side); }
   .logo-light svg { height: 38px; }
@@ -1153,8 +1125,10 @@ h2 {
 
   .testimonials { margin-top: var(--gap); padding-right: var(--side); }
   .testimonial { flex-direction: column-reverse; align-items: flex-start; gap: 24px; }
-  .quote-photo { flex: none; }
-  .quote-photo .line { display: none; }
+  /* photo centered, a line runs from it out to the right screen edge; the empty ::before mirrors the line so the photo stays centered */
+  .quote-photo { flex: none; align-self: stretch; }
+  .quote-photo::before { content: ''; flex: 1; margin-left: calc(var(--side) * -1); }
+  .quote-photo .line { margin-right: calc(var(--side) * -1); }
   .slider-controls { justify-content: flex-start; margin-left: -7px; }
   .quote-photo .picture-slot { width: 144px; height: 144px; }
   .quote-photo-fill { font-size: 40px; }
@@ -1190,7 +1164,7 @@ h2 {
 
   .project, .project.reverse { grid-template-columns: minmax(0, 1fr); gap: 35px; }
   .laptop-box { aspect-ratio: 342 / 213; }
-  .project-links { gap: 50px; }
+  .project-links { column-gap: 50px; }
 }
 
 /* phones held sideways and other very low windows: the hero still fits on one screen */
