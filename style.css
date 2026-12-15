@@ -159,12 +159,13 @@ h2 {
 .logo { display: inline-block; line-height: 0; transition: transform var(--t-press); }
 .logo svg { height: 35px; width: auto; color: var(--ink); }
 .logo-light svg { height: 42px; color: var(--bg); }
-/* hover: the logo fills with the favicon's glow, dark green top left to light green bottom right;
-   the gradient's stops take the logo color otherwise, so the hover fades like every other one */
-.logo stop { stop-color: currentColor; transition: stop-color var(--t-hover); }
+/* hover: the logo fills with the favicon's glow, a round light mint from the bottom right corner into deep green;
+   the gradient's stops take the logo color otherwise, so the glow fades in and out (slower than other hovers, so the easing shows) */
+.logo stop { stop-color: currentColor; transition: stop-color 300ms ease-in-out; }
 @media (hover: hover) and (pointer: fine) {
-  .logo:hover stop:first-child { stop-color: var(--green-dark); }
-  .logo:hover stop:last-child { stop-color: var(--green); }
+  .logo:hover stop:nth-child(1) { stop-color: #7FE8BF; }
+  .logo:hover stop:nth-child(2) { stop-color: var(--green); }
+  .logo:hover stop:nth-child(3) { stop-color: #0F5A3E; }
 }
 .logo:active { transform: scale(0.95); }
 
