@@ -198,6 +198,7 @@ h2 {
   transition: color var(--t-hover), text-decoration-color var(--t-hover);
 }
 .nav a[aria-current="true"] { color: var(--green-dark); text-decoration-color: var(--green); }
+.nav .blob { display: none; } /* only the phone menu has a background */
 .nav-contact { display: none; } /* only in the phone menu */
 
 .lang { display: flex; gap: 14px; margin-left: 63px; }
@@ -232,8 +233,8 @@ h2 {
 .menu-toggle span {
   position: absolute;
   left: 7px; right: 7px; top: 50%;
-  height: 2px;
-  margin-top: -1px;
+  height: 2.5px;
+  margin-top: -1.25px;
   border-radius: 2px;
   background: var(--ink);
   transition: transform .3s ease, opacity .2s ease, background-color var(--t-hover);
@@ -1071,22 +1072,26 @@ h2 {
   .header { padding: 37px 17px 0 var(--side); }
   .logo-light svg { height: 38px; }
   .menu-toggle { display: block; z-index: 2; }
-  /* phone menu (Figma overlay): see-through cream, links left-aligned in a centered column */
+  /* phone menu: covers the page, links right-aligned from just below the close X;
+     the right edge lines up with the X (header padding 17px + half the 44px button - half the 45deg-turned 30px line) */
   .nav {
     position: fixed;
     inset: 0;
     display: grid;
-    place-content: center;
-    justify-items: start;
-    grid-template-columns: 5.5em; /* fits "Über mich" too, so the centered column stays put when the language changes */
+    align-content: start;
+    justify-items: end;
     gap: 29px;
-    background: rgb(255 252 245 / 0.8);
-    font-size: 23px;
+    padding: calc(37px + 44px + 32px) calc(17px + 22px - 11.5px) 0 0;
+    overflow: hidden;
+    background: var(--bg);
+    font-size: 32px;
+    font-weight: 600;
     opacity: 0;
     visibility: hidden;
     transition: opacity .25s, visibility .25s;
   }
   .nav-contact { display: inline; }
+  .nav .blob { display: block; }
   .menu-open .nav { opacity: 1; visibility: visible; }
   .menu-open { overflow: hidden; }
   /* languages as text: "DE / EN", the active one green and bold */
@@ -1095,6 +1100,10 @@ h2 {
   .lang-btn.active { color: var(--green-dark); font-weight: 600; }
   .lang-btn + .lang-btn, .lang-btn + .lang-btn:is(.active, :active) { width: 2.15em; } /* room for "/ " and the bold "EN" */
   .lang-btn + .lang-btn::before { content: '/'; margin-right: 8px; color: var(--ink); font-weight: 400; }
+  /* in the menu: as large and bold as the links; widths follow the text, so EN ends at the menu's right edge */
+  .nav .lang-btn, .nav .lang-btn.active, .nav .lang-btn:not(.active):active,
+  .nav .lang-btn + .lang-btn:is(.active, :active) { width: auto; font-size: 32px; font-weight: 600; }
+  .nav .lang-btn.active { font-weight: 700; }
 
   /* Figma mobile: 45 / 29 px at 390 px; grows with the screen, script.js shrinks it to the width */
   .hero-name { gap: clamp(10px, 2.6vw, 35px); }
