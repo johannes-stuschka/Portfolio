@@ -1,0 +1,238 @@
+/**
+ * The game world: holds the fox and the level, runs the game loop and draws everything.
+ */
+class World {
+  character = new Character();
+  level;
+  canvas;
+  ctx;
+  bullets = [];
+  thrownDucks = [];
+  cameraX = 0;
+  cameraOffset = 120;
+  collisionHandler;
+  healthBar = new StatusBar(20, 20, "#c0392b", ICONS.heart, 100);
+  duckBar = new StatusBar(20, 56, "#f5c542", ICONS.duck, MAX_DUCKS, 2);
+  berryBar;
+  bossBar = new StatusBar(507, 20, "#8b1a1a", ICONS.bossHat, 100);
+  boss;
+  sleepZzz = new SleepZzz();
+  animationFrameId;
+
+  /**
+   * Creates the world, connects fox and enemies with it,
+   * starts bullets, thrown ducks, collisions and drawing.
+   * @param {HTMLCanvasElement} canvas - The canvas to draw on.
+   * @param {Level} level - The level that should be played.
+   */
+  constructor(canvas, level) {
+    this.ctx = canvas.getContext("2d");
+    this.ctx.imageSmoothingEnabled = false;
+    this.canvas = canvas;
+    this.level = level;
+    this.berryBar = this.createBerryBar();
+    this.boss = this.findBoss();
+    this.setWorld();
+    this.collisionHandler = new CollisionHandler(this);
+    this.startUpdates();
+    this.draw();
+  }
+
+  /**
+   * Creates the berry bar under the duck bar. It is full when all berries of the level are collected.
+   * @returns {StatusBar} The berry bar.
+   */
+  createBerryBar() {
+    return new StatusBar(20, 92, "#e0243c", ICONS.berry, this.level.berries.length, 2);
+  }
+
+  /**
+   * Finds the end boss among the enemies of the level.
+   * @returns {BossHunter|undefined} The boss, or undefined if the level has none.
+   */
+  findBoss() {
+    return this.level.enemies.find((enemy) => enemy instanceof BossHunter);
+  }
+
+  /**
+   * Gives the fox and every enemy access to the world (e.g. to find the fox).
+   */
+  setWorld() {
+    this.character.world = this;
+    this.level.enemies.forEach((enemy) => {
+      enemy.world = this;
+    });
+  }
+
+  /**
+   * Starts the game tick of the world (60 times per second).
+   */
+  startUpdates() {
+    setTickInterval(() => this.update());
+  }
+
+  /**
+   * One game tick: moves bullets and thrown ducks, then checks all collisions.
+   */
+  update() {
+    this.updateBullets();
+    this.updateThrownDucks();
+    this.checkCollisions();
+  }
+
+  /**
+   * Moves every bullet one step and keeps only the bullets that are still needed,
+   * so the array does not grow forever.
+   */
+  updateBullets() {
+    this.bullets.forEach((bullet) => bullet.move());
+    this.bullets = this.bullets.filter((bullet) => this.isBulletNeeded(bullet));
+  }
+
+  /**
+   * A bullet is needed while it is inside the level, above the ground and not far away from the fox.
+   * @param {Bullet} bullet - The bullet to check.
+   * @returns {boolean} True if the bullet should keep flying.
+   */
+  isBulletNeeded(bullet) {
+    let nearFox = Math.abs(bullet.x - this.character.x) < this.canvas.width;
+    return this.isInsideLevel(bullet) && nearFox && bullet.isAboveGround();
+  }
+
+  /**
+   * Moves every thrown duck one step and keeps only the ducks that are still flying.
+   */
+  updateThrownDucks() {
+    this.thrownDucks.forEach((duck) => duck.move());
+    this.thrownDucks = this.thrownDucks.filter((duck) => this.isInsideLevel(duck) && duck.isAboveGround());
+  }
+
+  /**
+   * Checks if a part of the object is still inside the level.
+   * @param {DrawableObject} item - The object to check.
+   * @returns {boolean} True while the object has not left the level on the left or right.
+   */
+  isInsideLevel(item) {
+    return item.x + item.width > 0 && item.x < this.level.levelEndX;
+  }
+
+  /**
+   * One collision tick: the collision handler checks everything, then the bars are updated.
+   */
+  checkCollisions() {
+    this.collisionHandler.checkAll();
+    this.updateStatusBars();
+  }
+
+  /**
+   * Shows the current energy, the collected ducks and the collected berries of the fox
+   * and the energy of the boss in the bars.
+   */
+  updateStatusBars() {
+    this.healthBar.setValue(this.character.energy);
+    this.duckBar.setValue(this.character.ducks);
+    this.berryBar.setValue(this.character.berries);
+    if (this.boss) {
+      this.bossBar.setValue(this.boss.energy);
+    }
+  }
+
+  /**
+   * Draws one frame: fixed sky, everything that moves with the camera, then the fixed bars.
+   */
+  draw() {
+    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    this.level.sky.draw(this.ctx);
+    this.updateCamera();
+    this.ctx.translate(this.cameraX, 0);
+    this.drawWorldObjects();
+    this.ctx.translate(-this.cameraX, 0);
+    this.drawStatusBars();
+    this.animationFrameId = requestAnimationFrame(() => this.draw());
+  }
+
+  /**
+   * Stops the drawing loop, so this world does not keep running after the game ended.
+   */
+  stop() {
+    cancelAnimationFrame(this.animationFrameId);
+  }
+
+  /**
+   * Draws the fixed bars of the fox. The boss bar only appears once the boss noticed the fox.
+   */
+  drawStatusBars() {
+    this.addObjectsToMap([this.healthBar, this.duckBar, this.berryBar]);
+    if (this.boss && this.boss.isAlerted()) {
+      this.bossBar.draw(this.ctx);
+    }
+  }
+
+  /**
+   * Draws all objects that live in the level (they scroll with the camera).
+   */
+  drawWorldObjects() {
+    this.addObjectsToMap(this.level.clouds);
+    this.addObjectsToMap(this.level.backgrounds);
+    this.addObjectsToMap(this.level.berries);
+    this.addObjectsToMap(this.level.ducks);
+    this.addObjectsToMap(this.level.enemies);
+    this.addObjectsToMap(this.bullets);
+    this.addObjectsToMap(this.thrownDucks);
+    this.character.draw(this.ctx);
+    this.drawSleepZzz();
+    this.drawHitboxes();
+  }
+
+  /**
+   * Draws the rising "Z z z" above the fox while it sleeps.
+   */
+  drawSleepZzz() {
+    if (this.character.isSleeping()) {
+      this.sleepZzz.draw(this.ctx, this.character);
+    }
+  }
+
+  /**
+   * Debug help: draws the hitboxes of fox, hunters, bullets, berries and all ducks when SHOW_HITBOXES is true.
+   */
+  drawHitboxes() {
+    if (!SHOW_HITBOXES) {
+      return;
+    }
+    let objects = [this.character, ...this.level.enemies, ...this.bullets, ...this.level.ducks, ...this.thrownDucks];
+    objects.push(...this.level.berries);
+    objects.forEach((item) => this.drawHitbox(item));
+  }
+
+  /**
+   * Draws the hitbox of one object as a thin red frame.
+   * @param {DrawableObject} item - The object whose hitbox is shown.
+   */
+  drawHitbox(item) {
+    let box = item.getHitbox();
+    this.ctx.strokeStyle = "red";
+    this.ctx.lineWidth = 1;
+    this.ctx.strokeRect(box.x, box.y, box.width, box.height);
+  }
+
+  /**
+   * Moves the camera so the fox stays cameraOffset pixels from the left edge.
+   * The camera stops at the start and at the end of the level.
+   * Math.round keeps whole pixels, so no thin lines appear between tiles.
+   */
+  updateCamera() {
+    let wantedX = this.cameraOffset - this.character.x;
+    let minX = this.canvas.width - this.level.levelEndX;
+    let cameraX = Math.min(0, Math.max(minX, wantedX));
+    this.cameraX = Math.round(cameraX);
+  }
+
+  /**
+   * Lets every object of a list draw itself on the canvas.
+   * @param {DrawableObject[]} objects - The objects to draw.
+   */
+  addObjectsToMap(objects) {
+    objects.forEach((item) => item.draw(this.ctx));
+  }
+}

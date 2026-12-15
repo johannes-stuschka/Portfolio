@@ -1,0 +1,38 @@
+* {
+  box-sizing: border-box;
+  font-family: "Open Sans", sans-serif;
+  font-weight: 400;
+  color: #1a1a1a;
+  scrollbar-color: var(--main-color) transparent;
+  scrollbar-width: thin;
+}
+
+img {
+  pointer-events: none;
+}
+
+body {
+  margin: 0;
+}
+
+:root {
+  --main-color: rgba(18, 104, 255, 1);
+  --selected-color: rgba(210, 227, 255, 1);
+  --hover-color: rgba(227, 238, 255, 1);
+
+  --error-color: #e60026;
+
+  --header-height: 96px;
+  --mobile-nav-height: 0px;
+}
+
+@media (max-width: 800px) {
+  :root {
+    --header-height: 80px;
+    --mobile-nav-height: 77px;
+  }
+}
+
+.layout {
+  display: flex;
+}
