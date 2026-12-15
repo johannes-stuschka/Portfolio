@@ -1133,14 +1133,23 @@ h2 {
   .menu-open { overflow: hidden; }
   /* languages as text: "DE / EN", the active one green and bold */
   .lang { margin: 0; gap: 8px; }
-  .lang-btn, .lang-btn.active, .lang-btn:not(.active):active { width: 1.3em; height: auto; padding: 0; text-align: left; border: 0; background: none; font-size: 23px; color: var(--ink); }
+  .lang-btn, .lang-btn.active, .lang-btn:not(.active):active {
+    width: 1.3em; height: auto; padding: 0; border: 0; border-radius: .3em; background: none; font-size: 23px; color: var(--ink); /* 1.3em: room for the bold language */
+    box-shadow: .15em 0 0 transparent, -.15em 0 0 transparent;
+    transition: background-color var(--t-hover), color var(--t-hover), box-shadow var(--t-hover);
+  }
   .lang-btn.active { color: var(--green-dark); font-weight: 600; }
-  .lang-btn + .lang-btn, .lang-btn + .lang-btn:is(.active, :active) { width: 2.15em; } /* room for "/ " and the bold "EN" */
-  .lang-btn + .lang-btn::before { content: '/'; margin-right: 8px; color: var(--ink); font-weight: 400; }
+  /* the slash sits between the buttons, so the hover box covers only the language */
+  .lang::after { content: '/'; order: 1; font-size: 23px; line-height: 1.2; color: var(--ink); }
+  .lang-btn + .lang-btn { order: 2; }
+  /* hover with a mouse: a dark green box close around the language; the two side shadows widen it without moving anything */
+  @media (hover: hover) and (pointer: fine) {
+    .lang-btn:not(.active):is(:hover, :active) { background: var(--green-dark); color: var(--bg); box-shadow: .15em 0 0 var(--green-dark), -.15em 0 0 var(--green-dark); }
+  }
   /* in the menu: as large and bold as the links; widths follow the text, so EN ends at the menu's right edge */
-  .nav .lang-btn, .nav .lang-btn.active, .nav .lang-btn:not(.active):active,
-  .nav .lang-btn + .lang-btn:is(.active, :active) { width: auto; font-size: 32px; font-weight: 600; }
+  .nav .lang-btn, .nav .lang-btn.active, .nav .lang-btn:not(.active):active { width: auto; font-size: 32px; font-weight: 600; }
   .nav .lang-btn.active { font-weight: 700; }
+  .nav .lang::after { font-size: 32px; }
 
   /* Figma mobile: 45 / 29 px at 390 px; grows with the screen, script.js shrinks it to the width */
   .hero-name { gap: clamp(10px, 2.6vw, 35px); }
