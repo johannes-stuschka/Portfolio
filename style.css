@@ -882,7 +882,7 @@ h2 {
   --rest: calc(var(--inset) - 4px);
   position: sticky;
   bottom: var(--rest);
-  z-index: 5; /* above the content, below the header and the mobile menu (z-index 10) */
+  z-index: 5; /* above the content, below the header (10) and the mobile menu (9) */
   display: block;
   width: 48px;
   height: 48px;
@@ -1107,6 +1107,7 @@ h2 {
     gap: 29px;
     padding: calc(37px + 44px + 32px) calc(17px + 22px - 11.5px) 0 0;
     overflow: hidden;
+    z-index: 9; /* next to the header (script.js moves it there), just below it: logo and X stay on top */
     background: var(--bg);
     font-size: 32px;
     font-weight: 600;
@@ -1115,9 +1116,10 @@ h2 {
     transition: opacity .25s, visibility .25s;
   }
   .nav-contact { display: inline; }
-  .header.is-scrolled .nav { padding-top: calc(8px + 44px + 32px); } /* still 32px below the X */
+  .header.is-scrolled + .nav { padding-top: calc(8px + 44px + 32px); } /* still 32px below the X */
   .nav .blob { display: block; }
   .menu-open .nav { opacity: 1; visibility: visible; }
+  .menu-open .header::before { opacity: 0; } /* no glass over the open menu */
   .menu-open { overflow: hidden; }
   /* languages as text: "DE / EN", the active one green and bold */
   .lang { margin: 0; gap: 8px; }

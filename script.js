@@ -147,6 +147,14 @@ navLinks.forEach(a => navObserver.observe(document.querySelector(a.getAttribute(
 const menuToggle = document.querySelector('.menu-toggle');
 menuToggle.setAttribute('aria-label', t('menu.open'));
 
+// On phones the menu sits right after the header instead of inside it: Safari on iPhone stalls ~300 ms
+// before every fade of a fixed menu inside the fixed header, so the menu popped in instead of fading
+const nav = document.getElementById('nav');
+const phoneLayout = matchMedia('(max-width: 768px)');
+const placeNav = () => phoneLayout.matches ? document.querySelector('.header').after(nav) : menuToggle.after(nav);
+phoneLayout.addEventListener('change', placeNav);
+placeNav();
+
 menuToggle.addEventListener('click', () => {
   const isOpen = document.body.classList.toggle('menu-open');
   menuToggle.setAttribute('aria-expanded', isOpen);
@@ -157,6 +165,7 @@ document.querySelectorAll('.nav a').forEach(link => {
   link.addEventListener('click', () => {
     document.body.classList.remove('menu-open');
     menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', t('menu.open'));
   });
 });
 
