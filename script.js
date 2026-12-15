@@ -178,7 +178,7 @@ const testimonials = [
   {
     name: 'Sebastian Dymarz',
     initials: 'SD',
-    photo: 'assets/sebastian-dymarz.webp?v=2026-12-14',
+    photo: 'assets/sebastian-dymarz.webp?v=2026-12-15',
     role: { de: 'Teamkollege bei Join', en: 'Teammate on Join' },
     text: {
       de: 'Bei unserer Gruppenarbeit war Johannes sehr engagiert dabei. Ebenso hat er sich mit guten Ideen und Fachwissen eingebracht. Absprachen und Termine hat er immer eingehalten.',
@@ -202,7 +202,7 @@ function renderQuote() {
   quoteText.textContent = q.text[lang];
   quoteAuthor.querySelector('.q-name').textContent = q.name;
   quoteAuthor.querySelector('.q-role').textContent = q.role[lang];
-  if (q.photo) quotePhoto.innerHTML = `<img src="${q.photo}" width="460" height="460" alt="" loading="lazy">`;
+  if (q.photo) quotePhoto.innerHTML = `<img src="${q.photo}" width="600" height="600" alt="" loading="lazy">`;
   else quotePhoto.textContent = q.initials;
   renderDots();
 }
@@ -395,3 +395,7 @@ document.addEventListener('langchange', () => {
   renderQuote();
   menuToggle.setAttribute('aria-label', t(document.body.classList.contains('menu-open') ? 'menu.close' : 'menu.open'));
 });
+
+// shortcut: compares the skill icon looks (?icons=glass, ?icons=brand); delete together with the losing CSS once one is chosen
+const iconLook = new URLSearchParams(location.search).get('icons');
+if (iconLook) document.querySelector('.skills').classList.add(`icons-${iconLook}`);

@@ -400,7 +400,7 @@ h2 {
 .about-text { flex: 0 1 471px; }
 /* shrink heading and spacing on short windows so the section stays one screen */
 .about h2 { font-size: min(90px, 11svh); white-space: nowrap; } /* German "Über mich" is a bit wider than the 471px column */
-.about-text > p { margin-top: min(35px, 4svh); font-size: clamp(14px, 2.4svh, 16px); line-height: 1.2; }
+.about-text > p { margin-top: min(35px, 4svh); font-size: clamp(14px, 2.4svh, 16px); line-height: 1.5; }
 .about-list { margin-top: min(35px, 4svh); display: flex; flex-direction: column; gap: min(24px, 2.6svh); }
 .about-list li { display: flex; gap: 16px; align-items: flex-start; }
 .about-list svg {
@@ -413,7 +413,7 @@ h2 {
 @media (hover: hover) and (pointer: fine) {
   .about-list li:hover svg { transform: scale(1.25); } /* Figma: the icon grows on hover */
 }
-.about-list p { font-size: clamp(14px, 2.4svh, 16px); line-height: 1.2; }
+.about-list p { font-size: clamp(14px, 2.4svh, 16px); line-height: 1.5; }
 
 .about-photo {
   position: relative;
@@ -469,13 +469,51 @@ h2 {
   line-height: 1.2;
   text-align: center;
 }
-.skill-grid li > img, .skill-grid li > svg {
+.skill-icon {
+  position: relative;
   width: 60px; height: 60px;
   transition: transform .2s;
 }
-@media (hover: hover) and (pointer: fine) {
-  .skill-grid li:hover > img, .skill-grid li:hover > svg { transform: translateY(-4px); }
+/* the Figma glyphs are white: the mask takes only their shape, the color comes from here */
+.skill-icon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  mask: var(--icon) center / contain no-repeat;
 }
+.skill-learning .skill-icon::after { background: var(--green-dark); }
+@media (hover: hover) and (pointer: fine) {
+  .skill-grid li:hover > .skill-icon { transform: translateY(-4px); }
+}
+/* shortcut: variants B (glass) and C (brand colors) for comparison only, switched on with ?icons=glass or ?icons=brand
+   in script.js; delete the variants that lose */
+/* B: the glyph itself is tinted glass: light falls in from the top left, a bright rim on that edge, a soft shadow below */
+.icons-glass .skill-icon { filter: drop-shadow(0 6px 8px rgb(30 122 87 / .35)); }
+.icons-glass .skill-icon::after {
+  background:
+    radial-gradient(120% 90% at 15% 0%, rgb(255 255 255 / .75), rgb(255 255 255 / 0) 55%),
+    linear-gradient(150deg, rgb(63 182 139 / .45), rgb(30 122 87 / .8));
+}
+.icons-glass .skill-icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgb(255 255 255 / .9);
+  /* the glyph minus itself moved 1.5px down and right leaves only its top left edges */
+  mask: var(--icon) center / contain no-repeat, var(--icon) calc(50% + 1.5px) calc(50% + 1.5px) / contain no-repeat;
+  mask-composite: subtract;
+}
+.icons-glass .skill-learning .skill-icon::after {
+  background:
+    radial-gradient(120% 90% at 15% 0%, rgb(255 255 255 / .6), rgb(255 255 255 / 0) 55%),
+    linear-gradient(150deg, rgb(30 122 87 / .6), rgb(17 80 56 / .9));
+}
+/* C: each glyph in its brand's color (the non-brand ones keep their earlier colors); the JS letters are cut out of
+   the yellow square, a black square behind it fills them */
+.icons-brand .skill-icon::after, .icons-brand .skill-learning .skill-icon::after { background: var(--brand); }
+.icons-brand .skill-icon::before { content: ''; position: absolute; inset: 8%; background: var(--brand-back, transparent); }
 .skill-learning { position: relative; color: var(--green-dark); }
 /* Figma: a white speech bubble above the tile names what I am learning right now.
    Opens on hover, and on focus for keyboard and touch (a tap focuses the tile). */
@@ -532,7 +570,7 @@ h2 {
 }
 .skills-text h2 { display: flex; align-items: center; gap: 32px; white-space: nowrap; }
 .skills-text h2 .line { width: calc(68px + var(--bleed)); margin-right: calc(var(--bleed) * -1); }
-.skills-text p, .skills-ask p { max-width: 471px; margin-right: var(--side); font-size: 16px; line-height: 1.2; }
+.skills-text p, .skills-ask p { max-width: 471px; margin-right: var(--side); font-size: 16px; line-height: 1.5; }
 .skills-text p { margin-top: 40px; }
 .skills-ask .skills-cta {
   max-width: none;
@@ -554,7 +592,7 @@ h2 {
 .portfolio-head h2 .line { margin: 0 32px; }
 .portfolio-head h2 .line:first-child { width: 100px; margin-left: auto; }
 .portfolio-head h2 .line:last-child { flex: 1; max-width: calc(507px + var(--bleed)); margin-right: calc((var(--side) + var(--bleed)) * -1); }
-.portfolio-head p { max-width: 733px; margin: 40px auto 0; font-size: 16px; line-height: 1.2; }
+.portfolio-head p { max-width: 733px; margin: 40px auto 0; font-size: 16px; line-height: 1.5; }
 
 /* rows of 620px picture + 35px + 513px text, 80px apart */
 .projects {
@@ -565,29 +603,28 @@ h2 {
 }
 .project {
   display: grid;
-  grid-template-columns: minmax(0, 620px) minmax(0, 513px);
+  grid-template-columns: minmax(0, 700px) minmax(0, 460px);
   justify-content: center;
   align-items: center;
-  gap: 35px;
+  gap: 60px;
 }
-.project.reverse { grid-template-columns: minmax(0, 513px) minmax(0, 620px); }
+.project.reverse { grid-template-columns: minmax(0, 460px) minmax(0, 700px); }
 .project.reverse .laptop-box { order: 2; }
 .project.reverse .project-info { text-align: right; align-items: flex-end; }
 
-/* the picture area is 620 x 339 like the Figma image; the laptop inside is 58% of its width */
+/* the laptop fills almost the whole picture column (design feedback: the screenshots were too small); the rest is room for the hover lift */
 .laptop-box {
   container-type: inline-size;
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 620 / 339;
 }
 
 /* Laptop mockup: sizes in --u, 1% of the laptop width (no em: browser minimum font sizes would break it) */
 .laptop {
   display: block;
-  width: 58cqw;
-  --u: 0.58cqw;
+  width: 94cqw;
+  --u: 0.94cqw;
   transition: transform 250ms var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
@@ -645,7 +682,7 @@ h2 {
 .project-info { display: flex; flex-direction: column; }
 .project-info h3 { font-size: 32px; font-weight: 700; line-height: 1.2; color: var(--green-dark); }
 .project-tech { margin-top: 15px; font-size: 23px; line-height: 1.2; color: var(--green-dark); }
-.project-info > p:not(.project-tech) { margin-top: 15px; font-size: 16px; line-height: 1.2; }
+.project-info > p:not(.project-tech) { margin-top: 15px; font-size: 16px; line-height: 1.5; }
 .project-links { display: flex; flex-wrap: wrap; gap: 16px 86px; margin-top: 35px; } /* wraps only below ~330px */
 
 /* Testimonials */
@@ -688,22 +725,32 @@ h2 {
   flex: 1;
 }
 /* the black ring (same black as the line next to it) stays put when the testimonial changes; only the photo inside it fades;
-   green looked lighter here than on the card, next to the dark photo */
+   green looked lighter here than on the card, next to the dark photo.
+   The ring lies on top of the photo and the photo's edge ends under it, so no light rim shows between the two. */
 .quote-photo .picture-slot {
+  position: relative;
   flex-shrink: 0;
   width: 272px; height: 272px;
-  border: 4px solid var(--ink);
   border-radius: 50%;
-  overflow: hidden;
   background: none;
   font-size: 14px;
 }
+.quote-photo .picture-slot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  pointer-events: none;
+}
 .quote-photo-fill {
+  position: absolute;
+  inset: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
   background: var(--slot);
   /* initials stand in for the photo until there is one */
   font-size: 72px;
@@ -771,7 +818,7 @@ h2 {
 .contact-text { max-width: 474px; display: flex; flex-direction: column; gap: 16px; }
 .contact-text h3 { margin-bottom: 8px; }
 .contact-text h3 { font-size: 32px; font-weight: 700; line-height: 1.2; }
-.contact-text p { font-size: 16px; line-height: 1.2; }
+.contact-text p { font-size: 16px; line-height: 1.5; }
 
 .contact-form {
   position: relative;
@@ -853,7 +900,10 @@ h2 {
 @media (hover: hover) and (pointer: fine) {
   .privacy:hover input { background-color: rgb(63 182 139 / 0.22); }
 }
-.privacy input.invalid { outline: 2px solid #C0392B; outline-offset: 0; }
+/* error: the square itself turns red, like the other fields' borders */
+.privacy input.invalid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4' y='4' width='16' height='16' rx='1' fill='none' stroke='%23C0392B' stroke-width='2'/%3E%3C/svg%3E");
+}
 
 .send-btn { align-self: center; min-width: 253px; margin-top: 9px; white-space: nowrap; }
 .send-btn:disabled, .btn.send-btn[aria-disabled="true"] { background: #C9C5B9; color: #FFFFFF; cursor: not-allowed; }
@@ -1136,6 +1186,7 @@ h2 {
   .hero-name { gap: clamp(10px, 2.6vw, 35px); }
   .hero h1 { font-size: min(128px, 12vw); }
   .hero-role { margin-top: 0; font-size: min(64px, 7.7vw); }
+  .hero-btn { margin-top: 28px; } /* close to the name, so both read as one block */
   .hero-bottom { padding-right: 0; }
   .hero-bottom > .line { width: 67px; }
   .scroll-down { display: none; }
@@ -1153,7 +1204,7 @@ h2 {
   .skills-ask .btn { margin-top: 32px; }
   .skill-grid { grid-template-columns: repeat(3, 88px); column-gap: 39px; row-gap: 16px; }
   .skill-grid li { gap: 12px; padding-top: 0; font-size: 14px; }
-  .skill-grid li > img, .skill-grid li > svg { width: 48px; height: 48px; }
+  .skill-icon { width: 48px; height: 48px; }
 
   .portfolio-head p { margin-top: 32px; }
   .projects { gap: 24px; margin-top: 24px; }
@@ -1199,7 +1250,7 @@ h2 {
   .skill-grid { width: auto; }
 
   .project, .project.reverse { grid-template-columns: minmax(0, 1fr); gap: 35px; }
-  .laptop-box { aspect-ratio: 342 / 213; }
+  .laptop { width: 100cqw; --u: 1cqw; } /* phones: the full width, no empty space around it */
   .project-links { column-gap: 50px; }
 }
 
@@ -1215,5 +1266,5 @@ h2 {
   .btn:not(:disabled):hover, .btn-live:active, .btn-outline:active, .lang-btn:not(.active):active,
   .logo:active, .social:hover, .social:active, .slider-arrow:active,
   .laptop:hover, .laptop:focus-visible, .about-list li:hover svg,
-  .skill-grid li:hover > img, .skill-grid li:hover > svg, .learning-tip { transform: none; }
+  .skill-grid li:hover > .skill-icon, .learning-tip { transform: none; }
 }

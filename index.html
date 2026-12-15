@@ -9,9 +9,9 @@
   <link rel="icon" href="assets/favicon.svg?v=2026-12-14b" type="image/svg+xml">
   <link rel="icon" href="assets/favicon.png?v=2026-12-14b" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2026-12-14b">
-  <link rel="stylesheet" href="style.css?v=2026-12-15p">
-  <script src="i18n.js?v=2026-12-15d" defer></script>
-  <script src="script.js?v=2026-12-15f" defer></script>
+  <link rel="stylesheet" href="style.css?v=2026-12-15u">
+  <script src="i18n.js?v=2026-12-15e" defer></script>
+  <script src="script.js?v=2026-12-15i" defer></script>
 </head>
 <body id="top">
 
@@ -46,13 +46,13 @@
       <span class="blob" style="--r:-510px; --y:-6px; --w:865px; --h:819px" aria-hidden="true"></span>
       <div class="hero-inner">
         <div class="hero-name">
-          <span class="hero-iam">I am</span>
+          <span class="hero-iam" data-i18n="hero.iam">I am</span>
           <div>
             <h1>Johannes Stuschka</h1>
             <p class="hero-role" data-i18n="hero.role">FRONTEND DEVELOPER</p>
           </div>
         </div>
-        <a href="#contact" class="btn hero-btn" data-i18n="hero.btn">Get in touch</a>
+        <a href="#contact" class="btn hero-btn" data-i18n="hero.btn">Say hello :)</a>
       </div>
       <div class="hero-bottom">
         <span class="line" aria-hidden="true"></span>
@@ -109,27 +109,27 @@
         <p data-i18n="skills.text">These are the tools I've used in my projects, from plain HTML, CSS and JavaScript to TypeScript, Angular and Supabase.</p>
       </div>
       <ul class="skill-grid">
-        <li><img src="assets/icons/html5.svg" alt=""><span>HTML</span></li>
-        <li><img src="assets/icons/css3.svg" alt=""><span>CSS</span></li>
-        <li><img src="assets/icons/javascript.svg" alt=""><span>JavaScript</span></li>
-        <li><img src="assets/icons/typescript.svg" alt=""><span>TypeScript</span></li>
-        <li><img src="assets/icons/angular.svg" alt=""><span>Angular</span></li>
-        <li><img src="assets/icons/supabase.svg" alt=""><span>Supabase</span></li>
-        <li><img src="assets/icons/git.svg" alt=""><span>Git</span></li>
+        <li><span class="skill-icon" style="--icon: url('assets/icons/html5.svg?v=2026-12-15'); --brand: #E34F26" aria-hidden="true"></span><span>HTML</span></li>
+        <li><span class="skill-icon" style="--icon: url('assets/icons/css3.svg?v=2026-12-15'); --brand: #1572B6" aria-hidden="true"></span><span>CSS</span></li>
+        <li><span class="skill-icon" style="--icon: url('assets/icons/javascript.svg?v=2026-12-15'); --brand: #F7DF1E; --brand-back: #111111" aria-hidden="true"></span><span>JavaScript</span></li>
+        <li><span class="skill-icon" style="--icon: url('assets/icons/typescript.svg?v=2026-12-15'); --brand: #3178C6" aria-hidden="true"></span><span>TypeScript</span></li>
+        <li><span class="skill-icon" style="--icon: url('assets/icons/angular.svg?v=2026-12-15'); --brand: #DD0031" aria-hidden="true"></span><span>Angular</span></li>
+        <li><span class="skill-icon" style="--icon: url('assets/icons/supabase.svg?v=2026-12-15'); --brand: #3ECF8E" aria-hidden="true"></span><span>Supabase</span></li>
+        <li><span class="skill-icon" style="--icon: url('assets/icons/git.svg?v=2026-12-15'); --brand: #F05032" aria-hidden="true"></span><span>Git</span></li>
         <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2 1.6 2.5-.4 1 2.3 2.3 1-.4 2.5 1.6 2-1.6 2 .4 2.5-2.3 1-1 2.3-2.5-.4-2 1.6-2-1.6-2.5.4-1-2.3-2.3-1 .4-2.5-1.6-2 1.6-2-.4-2.5 2.3-1 1-2.3 2.5.4z" fill="#111111"/><text x="12" y="14.5" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="6.5" fill="#FFFFFF">API</text></svg>
+          <span class="skill-icon" style="--icon: url('assets/icons/api.svg?v=2026-12-15'); --brand: #111111" aria-hidden="true"></span>
           <span>REST-API</span>
         </li>
         <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0E7C86"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 12A6 6 0 1 1 15.2 6.9"/><path d="M12.4 7.3l2.8-.4-.8-2.8"/></g></svg>
+          <span class="skill-icon" style="--icon: url('assets/icons/scrum.svg?v=2026-12-15'); --brand: #0E7C86" aria-hidden="true"></span>
           <span>Scrum</span>
         </li>
         <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#757575"/><path d="M12 3.5l8.5 8.5-8.5 8.5-8.5-8.5z" fill="#BDBDBD"/><path d="M3.5 12h17L12 20.5z" fill="#FFFFFF"/></svg>
+          <span class="skill-icon" style="--icon: url('assets/icons/material-design.svg?v=2026-12-15'); --brand: #757575" aria-hidden="true"></span>
           <span>Material<br>Design</span>
         </li>
         <li class="skill-learning" tabindex="0" aria-describedby="learningTip">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#1E7A57" stroke-width="1.6"/><path d="M12 6l6 3.2-6 3.2-6-3.2z" fill="#3FB68B"/><path d="M8 11.3v3c0 1 1.8 2 4 2s4-1 4-2v-3l-4 2.1z" fill="#1E7A57"/></svg>
+          <span class="skill-icon" style="--icon: url('assets/icons/learning.svg?v=2026-12-15'); --brand: #1E7A57" aria-hidden="true"></span>
           <span data-i18n="skills.learning">Continually<br>learning</span>
           <span class="learning-tip" id="learningTip" role="tooltip">
             <span data-i18n="skills.tip">I have a special interest in learning</span>
@@ -143,7 +143,7 @@
       <div class="skills-ask">
         <p class="skills-cta" data-i18n="skills.cta">Looking for <span class="accent">another skill</span>?</p>
         <p data-i18n="skills.more">I pick up new things quickly and enjoy getting into unfamiliar topics. Tell me what you need and I'll learn it.</p>
-        <a href="#contact" class="btn" data-i18n="skills.btn">Get in touch</a>
+        <a href="#contact" class="btn" data-i18n="skills.btn">Request a skill</a>
       </div>
     </section>
 
@@ -157,30 +157,30 @@
         <span class="blob dark" style="--x:-226px; --y:707px; --w:731px; --h:827px" aria-hidden="true"></span>
         <span class="blob" style="--r:-612px; --y:1619px; --w:979px; --h:973px" aria-hidden="true"></span>
         <article class="project">
-          <div class="laptop-box"><a class="laptop" href="/join/" target="_blank" rel="noopener" aria-label="Try Join live" data-i18n-attr="aria-label:open|Join"><div class="laptop-screen"><img src="assets/projects/join.jpg" alt="Screenshot of Join" data-i18n-attr="alt:shot|Join" loading="lazy"></div><div class="laptop-base"></div></a></div>
+          <div class="laptop-box"><a class="laptop" href="/join/" target="_blank" rel="noopener" aria-label="Try Join live" data-i18n-attr="aria-label:open|Join"><div class="laptop-screen"><img src="assets/projects/join.webp?v=2026-12-15" width="1280" height="797" alt="Screenshot of Join" data-i18n-attr="alt:shot|Join" loading="lazy"></div><div class="laptop-base"></div></a></div>
           <div class="project-info">
             <h3>Join</h3>
             <p class="project-tech">HTML | CSS | JavaScript | Firebase</p>
-            <p data-i18n="p.join">A Kanban task manager we built as a team. Drag tasks between columns, assign contacts and categories, and see at a glance where everything stands.</p>
-            <div class="project-links"><a href="/join/" class="btn-live" target="_blank" rel="noopener">Live test</a><a href="https://github.com/johannes-stuschka/Join" class="btn-outline" target="_blank" rel="noopener">Github</a></div>
+            <p data-i18n="p.join">A Kanban task manager we built as a team. Drag tasks between columns, assign contacts and categories, and see at a glance where everything stands. My part: the login, Add Task and Contacts with all their submenus, plus the database connection. We solved the tricky bugs together.</p>
+            <div class="project-links"><a href="/join/" class="btn-live" target="_blank" rel="noopener" data-i18n="p.live">Live test</a><a href="https://github.com/johannes-stuschka/Join" class="btn-outline" target="_blank" rel="noopener">GitHub</a></div>
           </div>
         </article>
         <article class="project reverse">
-          <div class="laptop-box"><a class="laptop" href="/brave-fox/" target="_blank" rel="noopener" aria-label="Try Brave Fox live" data-i18n-attr="aria-label:open|Brave Fox"><div class="laptop-screen"><img src="assets/projects/brave-fox.jpg" alt="Screenshot of Brave Fox" data-i18n-attr="alt:shot|Brave Fox" loading="lazy"></div><div class="laptop-base"></div></a></div>
+          <div class="laptop-box"><a class="laptop" href="/brave-fox/" target="_blank" rel="noopener" aria-label="Try Brave Fox live" data-i18n-attr="aria-label:open|Brave Fox"><div class="laptop-screen"><img src="assets/projects/brave-fox.webp?v=2026-12-15" width="1350" height="840" alt="Screenshot of Brave Fox" data-i18n-attr="alt:shot|Brave Fox" loading="lazy"></div><div class="laptop-base"></div></a></div>
           <div class="project-info">
             <h3>Brave Fox</h3>
             <p class="project-tech">JavaScript | HTML | CSS</p>
-            <p data-i18n="p.fox">A jump-and-run game in object-oriented JavaScript. The fox rescues its duck friends, collects berries and drives the hunters out of the forest.</p>
-            <div class="project-links"><a href="/brave-fox/" class="btn-live" target="_blank" rel="noopener">Live test</a><a href="https://github.com/johannes-stuschka/Brave-Fox" class="btn-outline" target="_blank" rel="noopener">Github</a></div>
+            <p data-i18n="p.fox">A jump-and-run game in object-oriented JavaScript that I built on my own. The fox rescues its duck friends, collects berries and drives the hunters out of the forest.</p>
+            <div class="project-links"><a href="/brave-fox/" class="btn-live" target="_blank" rel="noopener" data-i18n="p.live">Live test</a><a href="https://github.com/johannes-stuschka/Brave-Fox" class="btn-outline" target="_blank" rel="noopener">GitHub</a></div>
           </div>
         </article>
         <article class="project">
-          <div class="laptop-box"><a class="laptop" href="/pollapp/" target="_blank" rel="noopener" aria-label="Try PollApp live" data-i18n-attr="aria-label:open|PollApp"><div class="laptop-screen"><img src="assets/projects/pollapp.jpg" alt="Screenshot of PollApp" data-i18n-attr="alt:shot|PollApp" loading="lazy"></div><div class="laptop-base"></div></a></div>
+          <div class="laptop-box"><a class="laptop" href="/pollapp/" target="_blank" rel="noopener" aria-label="Try PollApp live" data-i18n-attr="aria-label:open|PollApp"><div class="laptop-screen"><img src="assets/projects/pollapp.webp?v=2026-12-15" width="1280" height="797" alt="Screenshot of PollApp" data-i18n-attr="alt:shot|PollApp" loading="lazy"></div><div class="laptop-base"></div></a></div>
           <div class="project-info">
             <h3>PollApp</h3>
             <p class="project-tech">Angular | TypeScript | Supabase</p>
-            <p data-i18n="p.poll">Create polls, vote and watch the results change live. Supabase Realtime pushes new polls and votes to every open browser right away.</p>
-            <div class="project-links"><a href="/pollapp/" class="btn-live" target="_blank" rel="noopener">Live test</a><a href="https://github.com/johannes-stuschka/PollApp" class="btn-outline" target="_blank" rel="noopener">Github</a></div>
+            <p data-i18n="p.poll">Create polls, vote and watch the results change live. Supabase Realtime pushes new polls and votes to every open browser right away. I built the app on my own.</p>
+            <div class="project-links"><a href="/pollapp/" class="btn-live" target="_blank" rel="noopener" data-i18n="p.live">Live test</a><a href="https://github.com/johannes-stuschka/PollApp" class="btn-outline" target="_blank" rel="noopener">GitHub</a></div>
           </div>
         </article>
       </div>
@@ -195,7 +195,7 @@
           <p class="quote-author"><span class="line" aria-hidden="true"></span><span id="quoteAuthor"><span class="q-name">Sebastian Dymarz</span><span class="q-sep"> - </span><span class="q-role">Teammate on Join</span></span></p>
         </div>
         <div class="quote-photo">
-          <div class="picture-slot"><span class="quote-photo-fill" aria-hidden="true"><img src="assets/sebastian-dymarz.webp?v=2026-12-14" width="460" height="460" alt="" loading="lazy"></span></div>
+          <div class="picture-slot"><span class="quote-photo-fill" aria-hidden="true"><img src="assets/sebastian-dymarz.webp?v=2026-12-15" width="600" height="600" alt="" loading="lazy"></span></div>
           <span class="line" aria-hidden="true"></span>
         </div>
       </div>
@@ -217,7 +217,7 @@
         <span class="blob dark" style="--x:-321px; --y:250px; --w:915px; --h:600px" aria-hidden="true"></span>
         <div class="contact-text">
           <h3 data-i18n="contact.h3">Got a problem to solve?</h3>
-          <p data-i18n="contact.text">I'm looking for a job as a frontend developer. I write clean code, I'm curious, and I stick with a problem until it works. I adapt easily and get comfortable with new tools fast. Tell me about your project.</p>
+          <p data-i18n="contact.text">Right now I'm looking for a job as a frontend developer. Clean code matters to me, I'm curious, and I stick with a problem until it works. New tools don't take me long to get comfortable with. Tell me about your project.</p>
           <p data-i18n="contact.cta">Need a Frontend developer? <a href="#contact" class="bold">Contact me!</a></p>
         </div>
         <form class="contact-form" id="contactForm" novalidate>
