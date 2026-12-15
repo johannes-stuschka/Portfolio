@@ -17,8 +17,8 @@
   --side: 100px;
   /* space between the 1440px content box and the screen edge, so edge lines still reach the edge on wide screens */
   --bleed: max(0px, (100vw - 1440px) / 2);
-  /* one visible gap between the content of all sections: 30% of the screen height up to 300px, 120px on phones;
-     on low windows it shrinks so About with the gap above it still fits one screen */
+  /* space between the content of two sections taller than one screen (half of it each): 30% of the screen height
+     up to 300px, 120px on phones */
   --gap: min(300px, 30svh);
   /* empty space below the hero's bottom row, taken off the gap before About */
   --hero-pb: 40px;
@@ -372,8 +372,6 @@ h2 {
   justify-content: space-between;
   align-items: center;
   gap: 60px;
-  /* fits on one screen */
-  padding-top: calc(var(--gap) - var(--hero-pb));
 }
 .about-text { flex: 0 1 471px; }
 /* shrink heading and spacing on short windows so the section stays one screen */
@@ -422,7 +420,6 @@ h2 {
   grid-template-rows: auto auto;
   justify-content: space-between;
   gap: 0 60px;
-  margin-top: var(--gap);
   padding-right: 0;
 }
 /* Figma: 88px tiles, 88px apart, 40px between rows; columns are 150px wide (centered tile) so longer
@@ -524,7 +521,6 @@ h2 {
 .skills-ask .btn { margin: 40px var(--side) 0 0; }
 
 /* Portfolio (Figma version A) */
-.portfolio { margin-top: var(--gap); }
 .portfolio-head { text-align: center; }
 .portfolio-head h2 {
   display: flex;
@@ -629,8 +625,7 @@ h2 {
 .project-links { display: flex; flex-wrap: wrap; gap: 16px 86px; margin-top: 35px; } /* wraps only below ~330px */
 
 /* Testimonials */
-/* the quote mark sticks out 36px above the card */
-.testimonials { margin-top: calc(var(--gap) + 36px); padding-right: 0; }
+.testimonials { padding-right: 0; }
 .testimonial {
   display: flex;
   align-items: flex-start;
@@ -730,12 +725,9 @@ h2 {
 }
 
 /* Contact */
-.contact { margin-top: var(--gap); }
-
-/* every section on its own is at least one screen high, its content centered, the gap comes on top (the hero is one screen);
-   About holds its gap as padding */
-.about { min-height: calc(100svh + var(--gap) - var(--hero-pb)); }
-.skills, .portfolio, .testimonials, .contact { min-height: 100svh; }
+/* every section is one screen high (the hero too), its content centered, with no space between sections;
+   content taller than the screen keeps half the gap above and below */
+.about, .skills, .portfolio, .testimonials, .contact { min-height: 100svh; padding-block: calc(var(--gap) / 2); }
 .skills { align-content: center; }
 .portfolio, .testimonials, .contact { display: flex; flex-direction: column; justify-content: center; }
 .contact-title {
@@ -871,14 +863,14 @@ h2 {
   width: 48px;
   height: 48px;
   padding: 4px; /* 48px tap target around the 40px icon */
-  /* it stands inside the usual section gap instead of adding to it: space above + 48px button + space below = --gap */
-  margin: calc(var(--gap) - 48px - var(--rest)) var(--rest) var(--rest) auto;
+  /* it rests in the side margin at the bottom of the contact section instead of adding space: 48px button + space below are pulled up */
+  margin: calc(-48px - var(--rest)) var(--rest) var(--rest) auto;
   border-radius: 50%;
   transition: opacity .2s, visibility .2s, transform 160ms var(--ease-out);
 }
 /* hidden on the first screen, where there is nothing to go back to */
 .to-top.is-hidden { opacity: 0; visibility: hidden; }
-/* the button already fills the gap, so the footer adds none of its own */
+/* the footer follows the contact section directly */
 .to-top + .footer { margin-top: 0; }
 .to-top svg { display: block; width: 40px; height: 40px; fill: none; stroke: var(--ink); stroke-width: 1.2; transition: stroke .2s; }
 .to-top circle { fill: var(--bg); } /* solid, so text scrolling underneath does not show through */
@@ -1130,7 +1122,7 @@ h2 {
   .portfolio-head p { margin-top: 32px; }
   .projects { gap: 24px; margin-top: 24px; }
 
-  .testimonials { margin-top: var(--gap); padding-right: var(--side); }
+  .testimonials { padding-right: var(--side); }
   .testimonial { flex-direction: column-reverse; align-items: flex-start; gap: 24px; }
   /* photo centered, a line runs from it out to the right screen edge; the empty ::before mirrors the line so the photo stays centered */
   .quote-photo { flex: none; align-self: stretch; }

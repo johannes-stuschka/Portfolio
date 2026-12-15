@@ -80,6 +80,8 @@ function bandPoint(t) {
   return [0, 1].map(i => BAND.reduce((sum, p, k) => sum + w[k] * p[i], 0));
 }
 const bandCurve = Array.from({ length: 65 }, (_, i) => bandPoint(i / 64)); // right to left
+// left of its lowest point (x 380) the curve would rise again: it runs out flat to the left edge instead
+bandCurve.forEach((p, i) => { if (i) p[1] = Math.max(p[1], bandCurve[i - 1][1]); });
 
 function alignAboutSlant() {
   aboutImg.style.clipPath = '';
