@@ -2,19 +2,49 @@
 const heroIam = document.querySelector('.hero-iam');
 const heroName = document.querySelector('.hero h1');
 const heroRole = document.querySelector('.hero-role');
-const measureCtx = document.createElement('canvas').getContext('2d');
+const measureCanvas = document.createElement('canvas');
+const measureCtx = measureCanvas.getContext('2d', { willReadFrequently: true });
+const INK_SIZE = 200; // glyphs are drawn this big and scanned, then scaled to the element's font size
 
+// Text metrics at the element's font size. The ink edges come from drawing the glyphs and scanning the
+// pixels: Safari's measureText reports the advance box instead of the ink, which left "I am" too short.
 function measure(el, text) {
   const style = getComputedStyle(el);
-  measureCtx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-  return { m: measureCtx.measureText(text), lineHeight: parseFloat(style.lineHeight), size: parseFloat(style.fontSize) };
+  const size = parseFloat(style.fontSize);
+  const font = `${style.fontWeight} ${INK_SIZE}px ${style.fontFamily}`;
+  measureCtx.font = font;
+  const m = measureCtx.measureText(text);
+  const x0 = INK_SIZE / 2, y0 = INK_SIZE * 1.5;
+  measureCanvas.width = Math.ceil(m.width + INK_SIZE); // resizing clears the canvas and resets the font
+  measureCanvas.height = INK_SIZE * 2;
+  measureCtx.font = font;
+  measureCtx.fillText(text, x0, y0);
+  const { data, width, height } = measureCtx.getImageData(0, 0, measureCanvas.width, measureCanvas.height);
+  let left = width, right = -1, top = height, bottom = -1;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (data[(y * width + x) * 4 + 3] < 128) continue;
+      if (x < left) left = x;
+      if (x > right) right = x;
+      if (y < top) top = y;
+      if (y > bottom) bottom = y;
+    }
+  }
+  const k = size / INK_SIZE;
+  return {
+    width: m.width * k,
+    inkLeft: (left - x0) * k, inkRight: (right + 1 - x0) * k, // from the text's start
+    inkAscent: (y0 - top) * k, inkDescent: (bottom + 1 - y0) * k, // from the baseline
+    fontAscent: m.fontBoundingBoxAscent * k, fontDescent: m.fontBoundingBoxDescent * k,
+    lineHeight: parseFloat(style.lineHeight), size,
+  };
 }
 
 // Ink top / bottom of some text set in a single-line element, in page coordinates
 function inkEdges(el, text) {
-  const { m, lineHeight } = measure(el, text);
-  const baseline = el.getBoundingClientRect().top + (lineHeight - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
-  return { top: baseline - m.actualBoundingBoxAscent, bottom: baseline + m.actualBoundingBoxDescent };
+  const m = measure(el, text);
+  const baseline = el.getBoundingClientRect().top + (m.lineHeight - m.fontAscent - m.fontDescent) / 2 + m.fontAscent;
+  return { top: baseline - m.inkAscent, bottom: baseline + m.inkDescent };
 }
 
 function fitHeroIam() {
@@ -24,14 +54,13 @@ function fitHeroIam() {
   const jTop = () => inkEdges(heroName, heroName.textContent.trim()[0]).top;
   const fBottom = inkEdges(heroRole, heroRole.textContent.trim()[0]).bottom;
   // ink length scales linearly with font size
-  let { m, size } = measure(heroIam, heroIam.textContent);
-  size = size * (fBottom - jTop()) / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
-  heroIam.style.fontSize = size + 'px';
-  ({ m } = measure(heroIam, heroIam.textContent));
+  let m = measure(heroIam, heroIam.textContent);
+  heroIam.style.fontSize = m.size * (fBottom - jTop()) / (m.inkRight - m.inkLeft) + 'px';
+  m = measure(heroIam, heroIam.textContent);
   // a shorter "I am" can make the centered name block lower, which moves the name: measure the J again
   const top = jTop();
   // rotated 180deg: the text runs bottom to top, so its ink starts (advance - right edge) below the box top
-  const inkTopInBox = m.width - m.actualBoundingBoxRight;
+  const inkTopInBox = m.width - m.inkRight;
   const boxTop = heroIam.getBoundingClientRect().top;
   heroIam.style.marginTop = (top - boxTop - inkTopInBox) + 'px';
 }

@@ -33,7 +33,7 @@ const DE = {
   'form.name': 'Dein Name',
   'form.email': 'Deine E-Mail',
   'form.message': 'Deine Nachricht',
-  'form.privacy': 'Ich habe die <a href="privacy-policy.html" target="_blank" rel="noopener" class="accent">Datenschutzerklärung</a> gelesen und stimme der beschriebenen Verarbeitung meiner Daten zu.',
+  'form.privacy': 'Ich habe die <a href="privacy-policy.html" class="accent">Datenschutzerklärung</a> gelesen und stimme der beschriebenen Verarbeitung meiner Daten zu.',
   'form.send': 'Nachricht senden',
   'form.sent': 'Danke! Deine Nachricht wurde gesendet.',
   'sent.title': 'Danke für deine Nachricht!',

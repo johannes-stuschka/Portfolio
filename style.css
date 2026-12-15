@@ -197,8 +197,8 @@ h2 {
 
 .lang { display: flex; gap: 14px; margin-left: 63px; }
 .lang-btn {
-  min-width: 38px; height: 32px;
-  padding: 5px 8px;
+  width: 44px; height: 32px; /* fixed: the bold active language would otherwise widen it and push the nav */
+  padding: 5px 0;
   border: 1px solid var(--green);
   border-radius: 10px;
   background: transparent;
@@ -257,6 +257,7 @@ h2 {
   background: var(--green);
   opacity: .5;
   filter: blur(calc(93px * var(--k)));
+  transform: translateZ(0); /* own layer: Safari otherwise blurs in tiles, leaving hard lines and a light box around the hovered button */
   pointer-events: none;
 }
 .blob.dark { background: var(--green-dark); opacity: .3; }
@@ -473,7 +474,7 @@ h2 {
   opacity: 0;
   visibility: hidden;
   transform: translateY(6px);
-  transform-origin: 48px 100%;
+  transform-origin: 44px 100%; /* the tail's tip */
   transition: opacity .2s var(--ease-out), transform .2s var(--ease-out), visibility .2s;
   pointer-events: none;
 }
@@ -481,10 +482,10 @@ h2 {
   content: '';
   position: absolute;
   top: calc(100% - 1px);
-  left: 35px;
+  left: 31px; /* tip at 44px: centered over the icon */
   width: 26px; height: 17px;
   background: #FFFFFF;
-  clip-path: polygon(0 0, 100% 0, 20% 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 .learning-tools { display: flex; gap: 16px; }
 .learning-tools span { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; line-height: 13px; }
@@ -1106,6 +1107,7 @@ h2 {
     display: grid;
     place-content: center;
     justify-items: start;
+    grid-template-columns: 5.5em; /* fits "Über mich" too, so the centered column stays put when the language changes */
     gap: 29px;
     background: rgb(255 252 245 / 0.8);
     font-size: 23px;
@@ -1118,8 +1120,9 @@ h2 {
   .menu-open { overflow: hidden; }
   /* languages as text: "DE / EN", the active one green and bold */
   .lang { margin: 0; gap: 8px; }
-  .lang-btn, .lang-btn.active, .lang-btn:not(.active):active { min-width: 0; height: auto; padding: 0; border: 0; background: none; font-size: 23px; color: var(--ink); }
+  .lang-btn, .lang-btn.active, .lang-btn:not(.active):active { width: 1.3em; height: auto; padding: 0; text-align: left; border: 0; background: none; font-size: 23px; color: var(--ink); }
   .lang-btn.active { color: var(--green-dark); font-weight: 600; }
+  .lang-btn + .lang-btn, .lang-btn + .lang-btn:is(.active, :active) { width: 2.15em; } /* room for "/ " and the bold "EN" */
   .lang-btn + .lang-btn::before { content: '/'; margin-right: 8px; color: var(--ink); font-weight: 400; }
 
   /* Figma mobile: 45 / 29 px at 390 px; grows with the screen, script.js shrinks it to the width */
