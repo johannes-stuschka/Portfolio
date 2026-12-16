@@ -58,6 +58,7 @@ const DE = {
   'legal.title': 'Impressum | Johannes Stuschka',
   'legal.back': '&larr; Zurück zum Portfolio',
   'legal.backTo': '&larr; Zurück zu ',
+  'legal.copyFox': 'Brave Fox: Die Sprites stammen aus kostenlosen Pixel-Art-Asset-Paketen. Die Schrift „Press Start 2P“ stammt von CodeMan38 (SIL Open Font License). Sounds und Musik sind selbst gemachte Chiptune-Sounds.',
   'legal.sub': 'Impressum und Offenlegung gemäß § 5 ECG und § 25 MedienG (Österreich)',
   'legal.owner': 'Websitebetreiber und Medieninhaber',
   'legal.address': 'Johannes Stuschka<br>\n      Untere Hauptstraße 61<br>\n      7122 Gols<br>\n      Burgenland, Österreich',
