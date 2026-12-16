@@ -1,0 +1,22 @@
+// Screens larger than 1920 x 1080 (4K, ultrawide) show the page like a zoomed-in 1920 x 1080 screen,
+// so every section keeps the look agreed with the designer instead of floating in empty space.
+// Loaded in the head without defer, so the first paint already has the right size.
+
+/**
+ * Zoom factor of the page: 1 up to 1920 x 1080, above that the side that reaches its limit first decides.
+ * @returns {number} Zoom factor, at least 1.
+ */
+function pageZoom() {
+  if (!CSS.supports('zoom', '2')) return 1; // Firefox before 126: no zoom, so the page stays as it is
+  return Math.max(1, Math.min(innerWidth / 1920, innerHeight / 1080));
+}
+
+/**
+ * Hands the zoom factor to style.css, which zooms the page with it and divides viewport units by it.
+ */
+function applyPageZoom() {
+  document.documentElement.style.setProperty('--zoom', pageZoom());
+}
+
+applyPageZoom();
+window.addEventListener('resize', applyPageZoom);

@@ -6,6 +6,18 @@ const measureCanvas = document.createElement('canvas');
 const measureCtx = measureCanvas.getContext('2d', { willReadFrequently: true });
 const INK_SIZE = 200; // glyphs are drawn this big and scanned, then scaled to the element's font size
 
+/**
+ * Bounding box in unzoomed CSS px. On screens above 1920 x 1080 scale.js zooms the page, and getBoundingClientRect
+ * then reports zoomed px while font sizes, offsets and the styles set here use unzoomed ones.
+ * @param {Element} el
+ * @returns {DOMRect}
+ */
+function rectOf(el) {
+  const r = el.getBoundingClientRect();
+  const zoom = pageZoom();
+  return new DOMRect(r.x / zoom, r.y / zoom, r.width / zoom, r.height / zoom);
+}
+
 // Text metrics at the element's font size. The ink edges come from drawing the glyphs and scanning the
 // pixels: Safari's measureText reports the advance box instead of the ink, which left "I am" too short.
 function measure(el, text) {
@@ -43,7 +55,7 @@ function measure(el, text) {
 // Ink top / bottom of some text set in a single-line element, in page coordinates
 function inkEdges(el, text) {
   const m = measure(el, text);
-  const baseline = el.getBoundingClientRect().top + (m.lineHeight - m.fontAscent - m.fontDescent) / 2 + m.fontAscent;
+  const baseline = rectOf(el).top + (m.lineHeight - m.fontAscent - m.fontDescent) / 2 + m.fontAscent;
   return { top: baseline - m.inkAscent, bottom: baseline + m.inkDescent };
 }
 
@@ -61,7 +73,7 @@ function fitHeroIam() {
   const top = jTop();
   // rotated 180deg: the text runs bottom to top, so its ink starts (advance - right edge) below the box top
   const inkTopInBox = m.width - m.inkRight;
-  const boxTop = heroIam.getBoundingClientRect().top;
+  const boxTop = rectOf(heroIam).top;
   heroIam.style.marginTop = (top - boxTop - inkTopInBox) + 'px';
 }
 
@@ -85,9 +97,9 @@ bandCurve.forEach((p, i) => { if (i) p[1] = Math.max(p[1], bandCurve[i - 1][1]);
 
 function alignAboutSlant() {
   aboutImg.style.clipPath = '';
-  const section = aboutBg.parentElement.getBoundingClientRect();
-  const band = aboutBg.getBoundingClientRect(); // spans the whole window
-  const photo = aboutImg.getBoundingClientRect();
+  const section = rectOf(aboutBg.parentElement);
+  const band = rectOf(aboutBg); // spans the whole window
+  const photo = rectOf(aboutImg);
   const s = band.width / 1440;
   const xAt = x => band.left + x * s; // Figma x -> window x
   // curve height at the photo's left edge, so the band touches its bottom left corner
@@ -112,7 +124,7 @@ function fitHeroName() {
     const inner = heroNameBlock.parentElement;
     const pad = getComputedStyle(inner);
     const room = inner.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
-    const box = heroNameBlock.getBoundingClientRect();
+    const box = rectOf(heroNameBlock);
     // content height against the screen; hero.scrollHeight would also count the color spots that hang out of it
     const overflow = Math.max(inner.scrollHeight, inner.offsetHeight) + heroBottom.offsetHeight - hero.clientHeight;
     const ratio = Math.min(room / box.width, overflow > 0 ? (box.height - overflow) / box.height : 1);

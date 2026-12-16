@@ -16,7 +16,7 @@
   --muted: #555555;
   --side: 100px;
   /* space between the 1440px content box and the screen edge, so edge lines still reach the edge on wide screens */
-  --bleed: max(0px, (100vw - 1440px) / 2);
+  --bleed: max(0px, (100vw / var(--zoom, 1) - 1440px) / 2);
   /* space between the content of two sections taller than one screen (half of it each): 30% of the screen height
      up to 300px, 120px on phones */
   --gap: min(300px, 30svh);
@@ -32,6 +32,9 @@
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
+/* screens larger than 1920 x 1080: scale.js sets --zoom and the page grows like a zoomed-in 1920 x 1080 screen.
+   Zoom also multiplies viewport units, so everything that must match the screen (100vw, 100svh) divides them by it */
+html { zoom: var(--zoom, 1); }
 
 body {
   margin: 0;
@@ -190,7 +193,7 @@ h2 {
   position: absolute;
   z-index: -1;
   top: 0; bottom: -24px; left: 50%;
-  width: 100vw;
+  width: calc(100vw / var(--zoom, 1));
   transform: translateX(-50%);
   /* clear glass: only a light tint, the colors behind stay vivid (saturate) */
   background: rgb(255 252 245 / 0.25);
@@ -299,8 +302,8 @@ h2 {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  height: 100svh;
+  height: calc(100vh / var(--zoom, 1));
+  height: calc(100svh / var(--zoom, 1));
   min-height: 560px;
 }
 .hero-inner {
@@ -430,7 +433,7 @@ h2 {
   position: absolute;
   z-index: -2;
   top: 0; left: 50%;
-  width: 100vw;
+  width: calc(100vw / var(--zoom, 1));
   transform: translateX(-50%);
   background: linear-gradient(var(--bg-shape) 0%, var(--bg-shape) 40%, var(--bg) 100%);
   pointer-events: none;
@@ -588,6 +591,11 @@ h2 {
   width: 94cqw;
   --u: 0.94cqw;
   transition: transform 250ms var(--ease-out);
+}
+/* screens zoomed by scale.js: browsers disagree on container units under zoom (Safari zooms them twice, Chrome
+   does not), so px here, where the picture column is always its full 700px */
+@media (min-width: 1921px) and (min-height: 1081px) {
+  .laptop { width: 658px; --u: 6.58px; }
 }
 @media (hover: hover) and (pointer: fine) {
   .laptop:hover { transform: scale(1.04); }
@@ -758,7 +766,7 @@ h2 {
 /* Contact */
 /* every section is one screen high (the hero too), its content centered, with no space between sections;
    content taller than the screen keeps half the gap above and below */
-.about, .skills, .portfolio, .testimonials, .contact { min-height: 100svh; padding-block: calc(var(--gap) / 2); }
+.about, .skills, .portfolio, .testimonials, .contact { min-height: calc(100svh / var(--zoom, 1)); padding-block: calc(var(--gap) / 2); }
 .skills { align-content: center; }
 .portfolio, .testimonials, .contact { display: flex; flex-direction: column; justify-content: center; }
 .contact-title {
