@@ -3,7 +3,8 @@
 # projects under /join/, /brave-fox/ and /pollapp/. Each project lives in its own repository and is
 # fetched from its main branch at build time, so this repository only holds the portfolio itself.
 
-FROM node:24-slim AS pollapp
+# same Node (and npm) version PollApp is developed with, so npm ci accepts its lock file
+FROM node:24.13.0-slim AS pollapp
 ENV NG_CLI_ANALYTICS=false
 ADD https://github.com/johannes-stuschka/PollApp.git#main /src
 WORKDIR /src
