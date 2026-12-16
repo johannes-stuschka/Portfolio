@@ -57,8 +57,6 @@ const DE = {
   'legalNav': 'Rechtliches',
   'legal.title': 'Impressum | Johannes Stuschka',
   'legal.back': '&larr; Zurück zum Portfolio',
-  'legal.backTo': '&larr; Zurück zu ',
-  'legal.copyFox': 'Brave Fox: Die Sprites stammen aus kostenlosen Pixel-Art-Asset-Paketen. Die Schrift „Press Start 2P“ stammt von CodeMan38 (SIL Open Font License). Sounds und Musik sind selbst gemachte Chiptune-Sounds.',
   'legal.sub': 'Impressum und Offenlegung gemäß § 5 ECG und § 25 MedienG (Österreich)',
   'legal.owner': 'Websitebetreiber und Medieninhaber',
   'legal.address': 'Johannes Stuschka<br>\n      Untere Hauptstraße 61<br>\n      7122 Gols<br>\n      Burgenland, Österreich',
@@ -114,7 +112,6 @@ const EN = {
   'err.privacy': 'Please confirm the privacy policy.',
   'menu.open': 'Open menu',
   'menu.close': 'Close menu',
-  'legal.backTo': '&larr; Back to ',
 };
 
 let lang = localStorage.getItem('lang') === 'de' ? 'de' : 'en';
@@ -189,41 +186,7 @@ function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n], [data-i18n-attr]').forEach(translateEl);
   document.querySelectorAll('.lang-btn').forEach(markLangButton);
-  applyBackLink();
   document.dispatchEvent(new Event('langchange'));
-}
-
-/**
- * Returns the project folder of a same-origin referrer, e.g. "join", or "".
- * @param {string} url - Referrer URL.
- * @returns {string} Folder name or empty string.
- */
-function projectOf(url) {
-  const ref = url ? new URL(url, location.href) : null;
-  if (!ref || ref.origin !== location.origin) return '';
-  return /^\/(join|brave-fox|pollapp)\//.test(ref.pathname) ? ref.pathname.split('/')[1] : '';
-}
-
-/**
- * Remembers the project URL we came from, keeps it when hopping between legal pages, else clears it.
- */
-function rememberProject() {
-  const ref = document.referrer;
-  const legal = /\/(legal-notice|privacy-policy)(\.html)?$/.test(ref.split(/[?#]/)[0]);
-  if (projectOf(ref)) sessionStorage.setItem('backProject', ref);
-  else if (!legal || new URL(ref).origin !== location.origin) sessionStorage.removeItem('backProject');
-}
-
-/**
- * Points the back link at the remembered project and names it, in the current language.
- */
-function applyBackLink() {
-  const link = document.querySelector('.back-link');
-  const url = sessionStorage.getItem('backProject');
-  if (!link || !url) return;
-  const names = { join: 'Join', 'brave-fox': 'Brave Fox', pollapp: 'PollApp' };
-  link.href = url;
-  link.innerHTML = t('legal.backTo') + names[projectOf(url)];
 }
 
 /**
@@ -240,7 +203,6 @@ document.querySelectorAll('.lang-btn').forEach(btn => {
   btn.addEventListener('click', () => setLang(btn.textContent.trim().toLowerCase()));
 });
 
-if (document.querySelector('.back-link')) rememberProject();
 applyLang();
 
 // Header (all pages): frosted and more compact once the page is scrolled
