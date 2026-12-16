@@ -21,6 +21,9 @@ COPY <<'CADDY' /etc/caddy/Caddyfile
 :{$PORT:80} {
 	root * /srv
 	encode zstd gzip
+	# pages are always checked for a newer version, so an update shows up right away
+	@pages path */ *.html
+	header @pages Cache-Control "public, max-age=0, must-revalidate"
 	file_server
 }
 CADDY
