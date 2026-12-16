@@ -120,51 +120,93 @@ const EN = {
 let lang = localStorage.getItem('lang') === 'de' ? 'de' : 'en';
 const original = new Map(); // element -> its English HTML and attributes
 
+/**
+ * Text for a key in the current language; English falls back to the key itself.
+ * @param {string} key - i18n key.
+ * @returns {string} The text.
+ */
 function t(key) {
   return (lang === 'de' ? DE[key] : EN[key]) ?? key;
 }
 
+/**
+ * German text for a data-i18n-attr spec like "key" or "key|argument".
+ * @param {string} spec - Key, optionally followed by | and an argument for function entries.
+ * @returns {string} The German text.
+ */
 function lookup(spec) {
   const [key, arg] = spec.split('|');
   const value = DE[key];
   return typeof value === 'function' ? value(arg) : value;
 }
 
+/**
+ * The name:spec pairs of an element's data-i18n-attr.
+ * @param {HTMLElement} el - Translated element.
+ * @returns {string[][]} List of [name, spec].
+ */
+function attrPairs(el) {
+  return (el.dataset.i18nAttr || '').split(';').filter(Boolean).map(pair => pair.split(':'));
+}
+
+/**
+ * Stores the English HTML and attributes of an element before it is translated for the first time.
+ * @param {HTMLElement} el - Translated element.
+ */
+function rememberOriginal(el) {
+  const attrs = {};
+  attrPairs(el).forEach(([name]) => { attrs[name] = el.getAttribute(name); });
+  original.set(el, { html: el.innerHTML, attrs });
+}
+
+/**
+ * Sets the HTML and attributes of one element to the current language.
+ * @param {HTMLElement} el - Element with data-i18n or data-i18n-attr.
+ */
+function translateEl(el) {
+  if (!original.has(el)) rememberOriginal(el);
+  const en = original.get(el);
+  if (el.dataset.i18n) el.innerHTML = lang === 'de' ? DE[el.dataset.i18n] : en.html;
+  attrPairs(el).forEach(([name, spec]) => {
+    el.setAttribute(name, lang === 'de' ? lookup(spec) : en.attrs[name]);
+  });
+}
+
+/**
+ * Marks the language button of the current language.
+ * @param {HTMLElement} btn - A DE / EN button.
+ */
+function markLangButton(btn) {
+  const active = btn.textContent.trim().toLowerCase() === lang;
+  btn.classList.toggle('active', active);
+  btn.setAttribute('aria-pressed', active);
+}
+
+/**
+ * Translates the whole page to the current language and announces it with a langchange event.
+ */
 function applyLang() {
   document.documentElement.lang = lang;
-  document.querySelectorAll('[data-i18n], [data-i18n-attr]').forEach(el => {
-    if (!original.has(el)) {
-      const attrs = {};
-      (el.dataset.i18nAttr || '').split(';').filter(Boolean).forEach(pair => {
-        const name = pair.split(':')[0];
-        attrs[name] = el.getAttribute(name);
-      });
-      original.set(el, { html: el.innerHTML, attrs });
-    }
-    const en = original.get(el);
-    if (el.dataset.i18n) el.innerHTML = lang === 'de' ? DE[el.dataset.i18n] : en.html;
-    (el.dataset.i18nAttr || '').split(';').filter(Boolean).forEach(pair => {
-      const [name, spec] = pair.split(':');
-      el.setAttribute(name, lang === 'de' ? lookup(spec) : en.attrs[name]);
-    });
-  });
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    const active = btn.textContent.trim().toLowerCase() === lang;
-    btn.classList.toggle('active', active);
-    btn.setAttribute('aria-pressed', active);
-  });
+  document.querySelectorAll('[data-i18n], [data-i18n-attr]').forEach(translateEl);
+  document.querySelectorAll('.lang-btn').forEach(markLangButton);
   applyBackLink();
   document.dispatchEvent(new Event('langchange'));
 }
 
-/** Returns the project path prefix of a same-origin referrer, e.g. "/join/", or "". */
+/**
+ * Returns the project folder of a same-origin referrer, e.g. "join", or "".
+ * @param {string} url - Referrer URL.
+ * @returns {string} Folder name or empty string.
+ */
 function projectOf(url) {
   const ref = url ? new URL(url, location.href) : null;
   if (!ref || ref.origin !== location.origin) return '';
   return /^\/(join|brave-fox|pollapp)\//.test(ref.pathname) ? ref.pathname.split('/')[1] : '';
 }
 
-/** Remembers the project URL we came from, keeps it when hopping between legal pages, else clears it. */
+/**
+ * Remembers the project URL we came from, keeps it when hopping between legal pages, else clears it.
+ */
 function rememberProject() {
   const ref = document.referrer;
   const legal = /\/(legal-notice|privacy-policy)(\.html)?$/.test(ref.split(/[?#]/)[0]);
@@ -172,7 +214,9 @@ function rememberProject() {
   else if (!legal || new URL(ref).origin !== location.origin) sessionStorage.removeItem('backProject');
 }
 
-/** Points the back link at the remembered project and names it, in the current language. */
+/**
+ * Points the back link at the remembered project and names it, in the current language.
+ */
 function applyBackLink() {
   const link = document.querySelector('.back-link');
   const url = sessionStorage.getItem('backProject');
@@ -182,6 +226,10 @@ function applyBackLink() {
   link.innerHTML = t('legal.backTo') + names[projectOf(url)];
 }
 
+/**
+ * Switches the language, stores it and translates the page.
+ * @param {string} next - 'de' or 'en'.
+ */
 function setLang(next) {
   lang = next;
   localStorage.setItem('lang', lang);
@@ -197,6 +245,9 @@ applyLang();
 
 // Header (all pages): frosted and more compact once the page is scrolled
 const siteHeader = document.querySelector('.header');
+/**
+ * Toggles the compact look of the header depending on the scroll position.
+ */
 const markScrolled = () => siteHeader.classList.toggle('is-scrolled', scrollY > 0);
 addEventListener('scroll', markScrolled, { passive: true });
 markScrolled();
