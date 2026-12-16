@@ -1,0 +1,65 @@
+/* ---------- Tablet ---------- */
+@media (max-width: 1280px) {
+  :root { --side: 60px; }
+  h2 { font-size: 72px; }
+  .about h2 { font-size: min(72px, 11svh, 8vw); white-space: nowrap; }
+  .lang { margin-left: 40px; }
+  .project-links { column-gap: 30px; }
+  .quote-card { padding: 48px; margin-right: 30px; }
+  .quote-photo .picture-slot { width: 200px; height: 200px; }
+  .quote-photo-fill { font-size: 54px; }
+  .contact-form { width: 520px; }
+  .contact-title .line { width: calc(var(--side) + 300px); }
+}
+
+/* skills stack below 1440px: side by side only four icon columns fill the width, with three a wide gap opened up;
+   stacked they are centered; the heading keeps one line, from it to the right screen edge */
+@media (max-width: 1439px) {
+  /* order: heading and intro, the icons, then the "missing a skill?" block */
+  .skills { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; justify-items: center; gap: 60px; padding-right: var(--side); }
+  .skill-grid, .skills-text, .skills-ask { grid-column: 1; grid-row: auto; }
+  .skill-grid { margin: 0; }
+  .skills-text, .skills-ask { justify-self: stretch; align-items: center; text-align: center; }
+  .skills-text h2 { align-self: stretch; justify-content: center; gap: 24px; margin: 0 calc(var(--side) * -1); }
+  /* invisible counterpart of the line, so the heading itself stays centered */
+  .skills-text h2::before { content: ''; flex: 1; min-width: 40px; }
+  .skills-text h2 .line { flex: 1; width: auto; min-width: 40px; margin-right: 0; }
+  .skills-text p, .skills-ask p, .skills-ask .btn { margin-right: 0; }
+  .skills-text p, .skills-ask p { max-width: 520px; }
+  .skills-ask .skills-cta { margin: 0 0 16px; }
+  .skill-grid { grid-template-columns: repeat(4, 130px); }
+}
+
+@media (max-width: 1024px) {
+  .contact-inner { flex-direction: column; padding-right: var(--side); }
+  .about { gap: 40px; }
+  /* from here the project column is too narrow for both buttons at full size */
+  .btn-live, .btn-outline { height: 49px; line-height: 47px; font-size: 16px; }
+  .about-photo { margin-right: 0; }
+  /* stacked layout: one rule for every section, everything starts at the left content edge;
+     heading lines run from the heading to the right screen edge */
+  .portfolio-head h2, .contact-title { gap: 24px; }
+  .portfolio-head h2 .line:last-child, .contact-title .line {
+    order: 1;
+    flex: 1;
+    width: auto; min-width: 40px; max-width: none;
+    margin: 0 calc(var(--side) * -1) 0 0;
+  }
+  .portfolio-head h2 .line:first-child { display: none; }
+  .portfolio-head { text-align: left; }
+  .portfolio-head h2 { justify-content: flex-start; }
+  .portfolio-head p { margin-left: 0; }
+  /* tablet: picture left, text right for every project, so the width is used */
+  .project, .project.reverse { grid-template-columns: 1fr 1fr; justify-content: stretch; }
+  .project.reverse .laptop-box { order: 0; }
+  .project-info, .project.reverse .project-info { text-align: left; align-items: flex-start; }
+  .contact-title { padding: 0 var(--side); }
+  .contact-form { width: 100%; }
+  .send-btn { align-self: flex-start; }
+  .form-status { text-align: left; }
+  /* quote next to the photo: smaller photo, and the author may wrap, so the card never pushes the photo off screen */
+  .quote-card { margin-left: 48px; }
+  .quote-mark { left: 62px; }
+  .quote-card .quote-author { white-space: normal; }
+  .quote-photo .picture-slot { width: 160px; height: 160px; }
+}

@@ -1,0 +1,107 @@
+/* Skills */
+.skills {
+  /* desktop: grid left over two rows; heading and intro top right, the "missing a skill?" block below them */
+  display: grid;
+  grid-template-columns: auto minmax(0, 600px);
+  grid-template-rows: auto auto;
+  justify-content: space-between;
+  gap: 0 60px;
+  padding-right: 0;
+}
+/* Figma: 88px tiles, 88px apart, 40px between rows; columns are 150px wide (centered tile) so longer
+   German labels fit, hence the -31px start */
+.skill-grid {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  display: grid;
+  grid-template-columns: repeat(4, 150px);
+  row-gap: 40px;
+  column-gap: 26px;
+  margin: 0 0 0 -31px;
+  align-content: start;
+}
+.skill-grid li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+.skill-icon {
+  width: 60px; height: 60px;
+  transition: transform .2s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .skill-grid li:hover > .skill-icon { transform: translateY(-4px); }
+}
+.skill-learning { position: relative; color: var(--green-dark); }
+/* Figma: a white speech bubble above the tile names what I am learning right now.
+   Opens on hover, and on focus for keyboard and touch (a tap focuses the tile). */
+.learning-tip {
+  position: absolute;
+  z-index: 2;
+  left: calc(50% - 94px); /* centered over the tile (half of the 188px bubble); phones: opens to the left, see max-width 599px */
+  bottom: calc(100% - 11px); /* the tail's tip (bubble bottom + 16px) touches the hat in the icon's top quarter: 12px padding + 60px / 4 - 16px */
+  width: 188px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border-radius: 20px;
+  background: #FFFFFF;
+  filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.25)); /* follows the tail too */
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.12;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transform-origin: 50% 100%; /* the tail's tip */
+  transition: opacity .2s var(--ease-out), transform .2s var(--ease-out), visibility .2s;
+  pointer-events: none;
+}
+.learning-tip::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 1px);
+  left: calc(50% - 13px); /* tip in the middle, over the icon */
+  width: 26px; height: 17px;
+  background: #FFFFFF;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.learning-tools { display: flex; gap: 16px; }
+.learning-tools span { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; line-height: 13px; }
+.learning-tools svg, .learning-tools img { width: 32px; height: 32px; }
+.skill-learning:focus { outline: none; }
+.skill-learning:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 4px; border-radius: 8px; }
+.skill-learning:focus .learning-tip { opacity: 1; visibility: visible; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .skill-learning:hover .learning-tip { opacity: 1; visibility: visible; transform: none; }
+}
+
+.skills-text, .skills-ask {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+.skills-text h2 { display: flex; align-items: center; gap: 32px; white-space: nowrap; }
+.skills-text h2 .line { width: calc(68px + var(--bleed)); margin-right: calc(var(--bleed) * -1); }
+.skills-text p, .skills-ask p { max-width: 471px; margin-right: var(--side); font-size: 16px; line-height: 1.5; }
+.skills-text p { margin-top: 40px; }
+.skills-ask .skills-cta {
+  max-width: none;
+  margin: 24px var(--side) 16px 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.skills-ask .btn { margin: 40px var(--side) 0 0; }

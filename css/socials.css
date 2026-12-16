@@ -1,0 +1,25 @@
+/* Social icons */
+.socials { display: flex; gap: 32px; }
+.social { display: block; width: 30px; height: 30px; border-radius: 50%; transition: transform var(--t-press); }
+.social svg { width: 100%; height: 100%; }
+.social-bg { fill: var(--ink); transition: fill var(--t-hover); }
+.social-fg { fill: var(--bg); }
+.social-stroke { fill: none; stroke: var(--bg); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.social-line { fill: none; stroke: var(--ink); stroke-width: 1.3; transition: stroke var(--t-hover); }
+.social-text { fill: var(--bg); text-anchor: middle; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 10px; }
+
+.socials-light .social-bg { fill: var(--bg); }
+.socials-light .social-fg { fill: var(--ink); }
+.socials-light .social-stroke { stroke: var(--ink); }
+.socials-light .social-line { stroke: var(--bg); }
+.socials-light .social-text { fill: var(--ink); }
+
+@media (hover: hover) and (pointer: fine) {
+  .social:hover { transform: scale(1.33); } /* Figma: 30px icon grows to 40px */
+  .social:hover .social-bg { fill: var(--green-dark); }
+  .social:hover .social-line { stroke: var(--green-dark); }
+  .socials-light .social:hover .social-bg { fill: var(--green); }
+  /* the envelope's fold line always takes the circle's color */
+  .socials-light .social:hover .social-line { stroke: var(--green); }
+}
+.social:active { transform: scale(0.95); }

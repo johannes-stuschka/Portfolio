@@ -1,0 +1,151 @@
+:root {
+  --bg: #FFFCF5;
+  --bg-shape: #F1ECDD;
+  --ink: #111111;
+  --green: #3FB68B;
+  --green-dark: #1E7A57;
+  --slot: #E2DCCB;
+  --muted: #555555;
+  --side: 100px;
+  /* space between the 1440px content box and the screen edge, so edge lines still reach the edge on wide screens */
+  --bleed: max(0px, (100vw / var(--zoom, 1) - 1440px) / 2);
+  /* the same space between the content of any two sections, and from the hero and to the footer:
+     30% of the screen height up to 300px, 120px on phones */
+  --gap: min(300px, 30svh);
+  /* empty space below the hero's bottom row, taken off the gap before About */
+  --hero-pb: 40px;
+  /* strong ease-out for press feedback */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* one timing for every hover (colors) and every press (scale), so all controls feel the same */
+  --t-hover: 150ms ease;
+  --t-press: 160ms var(--ease-out);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+/* screens larger than 1920 x 1080: scale.js sets --zoom and the page grows like a zoomed-in 1920 x 1080 screen.
+   Zoom also multiplies viewport units, so everything that must match the screen (100vw, 100svh) divides them by it */
+html { zoom: var(--zoom, 1); }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+/* the color spots reach past the window edge: cut them off there, so no page can scroll sideways */
+main { overflow-x: clip; }
+
+h1, h2, h3, p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+a { color: var(--ink); text-decoration: none; transition: color var(--t-hover); }
+button { font-family: inherit; cursor: pointer; }
+
+/* hover only where a real mouse can hover: on touch screens a tap would leave the hover look stuck */
+@media (hover: hover) and (pointer: fine) {
+  a:hover { color: var(--green-dark); }
+}
+
+/* keyboard focus: a clear ring on every control, shown for Tab, not for mouse clicks;
+   dark green, because the light green has too little contrast on the cream background */
+:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 3px; }
+
+/* text links: a green underline fades in on hover (same line as the footer's current page) */
+.back-link, .contact-text a, .privacy a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: color var(--t-hover), text-decoration-color var(--t-hover);
+}
+/* links inside running text sit closer to their words, so they never touch the next line */
+.contact-text a, .privacy a { text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .back-link:hover, .contact-text a:hover, .privacy a:hover { text-decoration-color: var(--green); }
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--side);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.accent { color: var(--green-dark); }
+.bold { font-weight: 700; }
+
+/* lines next to headings: 4px like the Figma design */
+.line {
+  display: block;
+  height: 4px;
+  background: var(--ink);
+}
+
+.picture-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: var(--slot);
+  color: var(--muted);
+  font-size: 16px;
+}
+
+h2 {
+  font-size: 90px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Buttons (Figma: 58px high, 15/30 padding, 23px text, radius 10, soft shadow).
+   Hover: Figma grows the padding to 20/40; scale gives the same look without pushing neighbours away.
+   Click: the colors flip (dark background, light text). */
+.btn {
+  display: inline-block;
+  padding: 0 30px;
+  height: 58px;
+  line-height: 58px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--green);
+  color: var(--ink);
+  font-size: 23px;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 4px 4px 4px rgb(0 0 0 / 0.25);
+  /* background and text color change together, otherwise the text jumps while the background fades */
+  transition: background-color var(--t-hover), color var(--t-hover), transform var(--t-press);
+}
+
+/* portfolio buttons: "Live test" filled, "Github" outlined */
+.btn-live, .btn-outline {
+  display: inline-block;
+  height: 58px;
+  padding: 0 30px;
+  border-radius: 10px;
+  font-size: 23px;
+  line-height: 56px;
+  text-align: center;
+  white-space: nowrap;
+  border: 1px solid var(--green);
+  transition: background-color var(--t-hover), color var(--t-hover), border-color var(--t-hover), transform var(--t-press);
+}
+.btn-live { background: var(--green-dark); border-color: var(--green-dark); color: var(--bg); }
+.btn-live[hidden] { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(:disabled):not([aria-disabled="true"]):hover { background: var(--green-dark); color: var(--bg); transform: scale(1.05); }
+  .btn-live:hover { background: var(--green); border-color: var(--green); color: var(--ink); }
+  .btn-outline:hover { background: var(--green); color: var(--ink); }
+}
+.btn:not(:disabled):not([aria-disabled="true"]):active { background: var(--ink); color: var(--bg); transform: none; }
+.btn-live:active, .btn-outline:active { background: var(--ink); border-color: var(--ink); color: var(--green); }

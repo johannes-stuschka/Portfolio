@@ -1,0 +1,70 @@
+/* Hero (Figma version B): "I am", name and role, the button centered below; exactly one screen high */
+.hero {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh / var(--zoom, 1));
+  height: calc(100svh / var(--zoom, 1));
+  min-height: 560px;
+}
+.hero-inner {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 109px var(--side) 0;
+}
+.hero-name { display: flex; align-items: flex-start; gap: 35px; }
+.hero-iam {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 90px; /* fitted to the name block by hero.js */
+  font-weight: 400;
+  line-height: 0.85;
+  white-space: nowrap;
+}
+.hero h1 {
+  font-size: 128px; /* shrinks with the role in hero.js when the window is too narrow or too low */
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.hero-role {
+  margin-top: 6px;
+  font-size: 64px;
+  line-height: 1.2;
+  color: var(--green-dark);
+  white-space: nowrap;
+}
+.hero-btn { margin-top: clamp(24px, 7svh, 72px); }
+
+.hero-bottom {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 42px;
+  padding: 0 140px var(--hero-pb) 0; /* keep the row clear of the vertical scroll hint on the right */
+}
+.hero-bottom > .line { width: calc(100px + var(--bleed)); margin-left: calc(var(--bleed) * -1); }
+.hero-bottom .socials { gap: 42px; }
+.scroll-down {
+  position: absolute;
+  right: 96px;
+  /* bottom edge sits exactly at the end of the first screen, less the bottom padding */
+  bottom: var(--hero-pb);
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 23px;
+}
+.scroll-down svg {
+  width: 24px; height: 24px;
+  fill: none; stroke: currentColor; stroke-width: 2;
+  transform: rotate(90deg);
+}

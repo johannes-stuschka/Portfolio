@@ -13,11 +13,19 @@ function pageZoom() {
 }
 
 /**
- * Hands the zoom factor to style.css, which zooms the page with it and divides viewport units by it.
+ * Hands the zoom factor to the CSS (base.css), which zooms the page with it and divides viewport units by it.
  */
 function applyPageZoom() {
   document.documentElement.style.setProperty('--zoom', pageZoom());
 }
 
-applyPageZoom();
-window.addEventListener('resize', applyPageZoom);
+/**
+ * Applies the zoom now and again whenever the window changes size.
+ */
+function initPageZoom() {
+  applyPageZoom();
+  window.addEventListener('resize', applyPageZoom);
+}
+
+// runs right away instead of from main.js: the zoom must be set before the first paint
+initPageZoom();

@@ -1,0 +1,20 @@
+/* Blurred color spots behind the sections (Figma: blurred shapes, here in the site's greens).
+   Position in px from the section's left (--x) or right (--r) edge and top (--y); --k shrinks them on phones. */
+.blob {
+  --k: 1;
+  position: absolute;
+  z-index: -1;
+  left: calc(var(--x, auto) * var(--k));
+  right: calc(var(--r, auto) * var(--k));
+  top: calc(var(--y) * var(--k));
+  width: calc(var(--w) * var(--k));
+  height: calc(var(--h) * var(--k));
+  border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%;
+  background: var(--green);
+  opacity: .5;
+  filter: blur(calc(93px * var(--k)));
+  transform: translateZ(0); /* own layer: Safari otherwise blurs in tiles, leaving hard lines and a light box around the hovered button */
+  pointer-events: none;
+}
+.blob.dark { background: var(--green-dark); opacity: .3; }
+.hero, .about, .skills, .projects, .contact-inner { position: relative; }

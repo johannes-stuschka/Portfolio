@@ -1,0 +1,144 @@
+/* ---------- Mobile (Figma 390px frames) ---------- */
+@media (max-width: 768px) {
+  :root { --side: 24px; --hero-pb: 30px; }
+  h2 { font-size: 45px; }
+  .blob { --k: .45; }
+  .btn { height: 49px; line-height: 49px; font-size: 16px; }
+  .project-links { column-gap: 16px; } /* the project column is narrowest from 600 to 640px */
+
+  .header { padding: 37px 17px 0 var(--side); }
+  .header.is-scrolled { padding-top: 8px; padding-bottom: 8px; } /* the 44px burger brings its own space */
+  .logo-light svg { height: 38px; }
+  .menu-toggle { display: block; z-index: 2; }
+  /* phone menu: covers the page, links right-aligned from just below the close X;
+     the right edge lines up with the X (header padding 17px + half the 44px button - half the 45deg-turned 30px line) */
+  .nav {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    align-content: start;
+    justify-items: end;
+    gap: 29px;
+    padding: calc(37px + 44px + 32px) calc(17px + 22px - 11.5px) 0 0;
+    overflow: hidden;
+    z-index: 9; /* next to the header (navigation.js moves it there), just below it: logo and X stay on top */
+    background: var(--bg);
+    font-size: 32px;
+    font-weight: 600;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s, visibility .25s;
+  }
+  .nav-contact { display: inline; }
+  .header.is-scrolled + .nav { padding-top: calc(8px + 44px + 32px); } /* still 32px below the X */
+  .nav .blob { display: block; }
+  .menu-open .nav { opacity: 1; visibility: visible; }
+  .menu-open .header::before { opacity: 0; } /* no glass over the open menu */
+  .menu-open { overflow: hidden; }
+  /* languages as text: "DE / EN", the active one green and bold */
+  .lang { margin: 0; gap: 8px; }
+  .lang-btn, .lang-btn.active, .lang-btn:not(.active):active {
+    width: 1.3em; height: auto; padding: 0; border: 0; border-radius: .3em; background: none; font-size: 23px; color: var(--ink); /* 1.3em: room for the bold language */
+    box-shadow: .15em 0 0 transparent, -.15em 0 0 transparent;
+    transition: background-color var(--t-hover), color var(--t-hover), box-shadow var(--t-hover);
+  }
+  .lang-btn.active { color: var(--green-dark); font-weight: 600; }
+  /* the slash sits between the buttons, so the hover box covers only the language */
+  .lang::after { content: '/'; order: 1; font-size: 23px; line-height: 1.2; color: var(--ink); }
+  .lang-btn + .lang-btn { order: 2; }
+  /* hover with a mouse: a dark green box close around the language; the two side shadows widen it without moving anything */
+  @media (hover: hover) and (pointer: fine) {
+    .lang-btn:not(.active):is(:hover, :active) { background: var(--green-dark); color: var(--bg); box-shadow: .15em 0 0 var(--green-dark), -.15em 0 0 var(--green-dark); }
+  }
+  /* in the menu: as large and bold as the links; widths follow the text, so EN ends at the menu's right edge */
+  .nav .lang-btn, .nav .lang-btn.active, .nav .lang-btn:not(.active):active { width: auto; font-size: 32px; font-weight: 600; }
+  .nav .lang-btn.active { font-weight: 700; }
+  .nav .lang::after { font-size: 32px; }
+
+  /* Figma mobile: 45 / 29 px at 390 px; grows with the screen, hero.js shrinks it to the width */
+  .hero-name { gap: clamp(10px, 2.6vw, 35px); }
+  .hero h1 { font-size: min(128px, 12vw); }
+  .hero-role { margin-top: 0; font-size: min(64px, 7.7vw); }
+  .hero-btn { margin-top: 28px; } /* close to the name, so both read as one block */
+  .hero-bottom { padding-right: 0; }
+  .hero-bottom > .line { width: 67px; }
+  .scroll-down { display: none; }
+
+  .about h2 { font-size: 45px; }
+  .about-text > p { margin-top: 32px; }
+  .about-list { margin-top: 24px; gap: 16px; }
+
+  .skills { gap: 40px; }
+  /* German heading plus two lines still fits on 360px */
+  .skills-text h2 { gap: 16px; }
+  .skills-text h2::before, .skills-text h2 .line { min-width: 20px; }
+  .skills-text p { margin-top: 32px; }
+  .skills-ask .skills-cta { font-size: 24px; white-space: normal; }
+  .skills-ask .btn { margin-top: 32px; }
+  .skill-grid { grid-template-columns: repeat(3, 88px); column-gap: min(39px, (100vw - 2 * var(--side) - 264px) / 2); row-gap: 16px; } /* narrower gaps below 390px, so 320px phones fit three tiles */
+  .skill-grid li { gap: 12px; padding-top: 0; font-size: 14px; }
+  .skill-icon { width: 48px; height: 48px; }
+  .learning-tip { bottom: calc(100% + 4px); } /* tail tip in the top quarter of the 48px icon: 0 padding + 48px / 4 - 16px */
+
+  .portfolio-head p { margin-top: 32px; }
+  .projects { gap: 64px; margin-top: 24px; }
+
+  .testimonials { padding-right: var(--side); }
+  .testimonial { flex-direction: column-reverse; align-items: flex-start; gap: 24px; }
+  /* photo centered, a line runs from it out to the right screen edge; the empty ::before mirrors the line so the photo stays centered */
+  .quote-photo { flex: none; align-self: stretch; }
+  .quote-photo::before { content: ''; flex: 1; margin-left: calc(var(--side) * -1); }
+  .quote-photo .line { margin-right: calc(var(--side) * -1); }
+  .slider-controls { justify-content: flex-start; margin-left: -7px; }
+  .quote-photo .picture-slot { width: 144px; height: 144px; }
+  .quote-photo-fill { font-size: 40px; }
+  .quote-mark { width: 32px; height: 46px; top: calc(144px + 24px - 23px); left: 14px; }
+  /* phones: Poppins 16px as in the Figma mobile frame */
+  .quote-card { margin: 0; flex: none; width: 100%; padding: 56px 16px 16px; border-radius: 32px; min-height: 272px; gap: 24px; font-family: 'Poppins', sans-serif; }
+  .quote-card p, .quote-card .quote-author { font-size: 16px; }
+  /* name and role do not fit on one line next to the rule: role goes below the name */
+  #quoteAuthor { display: flex; flex-direction: column; }
+  .q-sep { display: none; }
+
+  .contact-inner { margin-top: 32px; gap: 32px; }
+  .contact-text h3 { font-size: 23px; }
+  .contact-form input[type="text"], .contact-form input[type="email"] { height: 40px; }
+  .contact-form textarea { height: 162px; }
+  .privacy { align-items: flex-start; }
+  .send-btn { min-width: 195px; }
+
+  .footer-inner { padding-top: 56px; padding-bottom: 32px; }
+  .footer-top { padding-bottom: 36px; }
+  .footer .socials { gap: 6px; margin-right: -5px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 20px; padding-top: 24px; }
+  .footer .copyright { order: 0; font-size: 14px; }
+}
+
+/* narrow phones: about (photo on top), skills and projects stack; from 600px up they keep the tablet layout side by side */
+@media (max-width: 599px) {
+  :root { --gap: 120px; }
+  .about { flex-direction: column; align-items: stretch; gap: 74px; }
+  .about-text { flex: none; }
+  .about-photo { order: -1; align-self: stretch; width: auto; margin: 0 calc(var(--side) * -1); aspect-ratio: 410 / 448; }
+
+  .skill-grid { width: auto; }
+  /* the tile sits in the last column at the screen edge: the bubble ends with the 88px tile's right edge and opens to the left */
+  .learning-tip { left: auto; right: calc(50% - 44px); transform-origin: calc(100% - 44px) 100%; }
+  .learning-tip::after { left: auto; right: 31px; }
+
+  .project, .project.reverse { grid-template-columns: minmax(0, 1fr); gap: 35px; }
+  .laptop { width: 100cqw; --u: 1cqw; } /* phones: the full width, no empty space around it */
+  .project-links { column-gap: 50px; }
+
+  /* the longest error messages wrap to two lines here: every field keeps room for a second line (1.2 x 14px)
+     and each message always takes two lines' room, so even a wrapping one moves nothing */
+  .field { margin-bottom: 16.8px; }
+  .field-error { height: 2.4em; margin-bottom: calc(-10px - 2.4em); }
+}
+
+/* phones held sideways and other very low windows: the hero still fits on one screen */
+@media (max-height: 500px) and (orientation: landscape), (max-height: 559px) and (orientation: landscape) and (max-width: 768px) {
+  .hero { min-height: 0; }
+  :root { --hero-pb: 16px; }
+  .hero-btn { margin-top: 16px; }
+}

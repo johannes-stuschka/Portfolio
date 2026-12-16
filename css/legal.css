@@ -1,0 +1,64 @@
+/* Legal notice page: same look as the homepage (shape band, big heading with its line, green accents) */
+.legal-header .lang { margin: 0; }
+.legal-intro {
+  /* the band's lower edge rises to the right, like the hero */
+  --rise: min(8vw, 120px);
+  padding: 140px 0 calc(var(--rise) + 40px);
+  background: var(--bg-shape);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--rise)), 0 100%);
+}
+.back-link { font-size: 18px; }
+.legal-title { display: flex; align-items: center; gap: 35px; margin-top: 24px; font-size: 90px; line-height: 1.2; }
+.legal-title > span:first-child { min-width: 0; } /* long German words may break at their soft hyphen */
+.legal-title .line { flex: 1; min-width: 40px; margin-right: calc((var(--side) + var(--bleed)) * -1); }
+.legal-sub { max-width: 640px; margin-top: 12px; font-size: 20px; line-height: 1.4; color: var(--green-dark); }
+.legal-body {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 680px);
+  justify-content: space-between;
+  gap: 64px 80px;
+  margin-top: 70px;
+}
+.legal-facts { display: flex; flex-direction: column; gap: 48px; }
+.legal-fact h2 {
+  display: flex; align-items: center; gap: 16px;
+  font-size: 14px; font-weight: 600; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--green-dark);
+}
+.legal-fact h2::before { content: ''; flex: none; width: 40px; height: 2px; background: var(--ink); }
+.legal-fact p { margin-top: 14px; font-size: 20px; line-height: 1.5; }
+.legal-text { display: flex; flex-direction: column; gap: 44px; }
+.legal-text h2 { font-size: 24px; line-height: 1.3; }
+.legal-text p { margin-top: 12px; font-size: 16px; line-height: 1.6; }
+.legal-page a:not(.back-link) {
+  color: var(--green-dark);
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  overflow-wrap: anywhere;
+  transition: color var(--t-hover), text-decoration-color var(--t-hover);
+}
+/* these links are green already, so hover turns the text black and leaves the line green */
+@media (hover: hover) and (pointer: fine) {
+  .legal-page a:not(.back-link):hover { color: var(--ink); text-decoration-color: var(--green-dark); }
+}
+.legal-date { font-size: 14px; color: var(--muted); }
+/* placeholders that must be filled in before the site goes live */
+.todo { background: #FFE58A; color: var(--ink); padding: 0 4px; }
+@media (max-width: 1280px) {
+  .legal-title { font-size: 72px; }
+}
+@media (max-width: 1024px) {
+  .legal-title { gap: 24px; }
+  .legal-body { grid-template-columns: minmax(0, 680px); }
+  .legal-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 60px; }
+  .legal-fact p { font-size: 18px; }
+}
+@media (max-width: 768px) {
+  .header.legal-header { padding-right: var(--side); } /* no burger here, so the full side margin */
+  .legal-intro { padding-top: 100px; }
+  .back-link { font-size: 15px; }
+  .legal-title { margin-top: 16px; font-size: min(44px, 10.5vw); } /* "Datenschutz-" plus its line still fit at 320px */
+  .legal-sub { font-size: 16px; }
+  .legal-body { margin-top: 40px; }
+  .legal-text h2 { font-size: 20px; }
+}

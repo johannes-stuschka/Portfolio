@@ -1,0 +1,50 @@
+/* Footer: two rows on every width (logo and icons, then legal links and copyright), split by a hairline */
+.footer {
+  --footer-muted: rgb(255 252 245 / 0.62);
+  margin-top: var(--gap);
+  background: var(--ink);
+  border-top: 3px solid var(--green);
+  color: var(--bg);
+}
+.footer-inner { padding-top: 72px; padding-bottom: 40px; }
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgb(255 252 245 / 0.14);
+}
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  padding-top: 28px;
+}
+.footer .copyright { order: -1; font-size: 15px; color: var(--footer-muted); }
+.footer-legal { display: flex; flex-wrap: wrap; gap: 4px 32px; }
+.footer .legal {
+  /* 44px tap target without moving the text */
+  padding: 12px 0;
+  margin: -12px 0;
+  color: var(--footer-muted);
+  font-size: 15px;
+  transition: color 150ms ease;
+}
+.footer .legal[aria-current="page"] { color: var(--bg); text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.footer .socials { gap: 14px; margin-right: -5px; } /* icons line up with the content edge, not their tap area */
+.footer .social { width: 44px; height: 44px; padding: 5px; }
+.footer .social-bg { transition: fill 150ms ease; }
+/* press feedback, quick so it never feels slow */
+.footer .logo, .footer .social { transition: transform 160ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .footer .legal:hover { color: var(--bg); }
+  .footer .social:hover { transform: none; }
+}
+.footer .logo:active, .footer .social:active { transform: scale(0.95); }
+.footer a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .footer .logo:active, .footer .social:active { transform: none; }
+}

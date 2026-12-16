@@ -1,0 +1,109 @@
+/* Testimonials */
+.testimonials { padding-right: 0; }
+.testimonial {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+}
+.quote-mark {
+  position: absolute;
+  z-index: 1;
+  top: -36px; left: 78px; /* 14px into the card (64px margin), so the lower ends sit inside its border, as on phones */
+  width: 48px; height: 70px;
+  overflow: visible;
+  fill: var(--ink);
+}
+.quote-card {
+  flex: 0 1 852px;
+  min-height: 272px;
+  margin: 0 48px 0 64px;
+  padding: 48px 96px;
+  border: 4px solid var(--green);
+  border-radius: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 44px;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  transition: opacity .3s;
+}
+.quote-card p { font-size: 20px; line-height: 1.5; }
+.quote-author { display: flex; align-items: center; gap: 16px; }
+.quote-author .line { flex: 1; min-width: 40px; height: 2px; }
+.quote-card .quote-author { font-size: 18px; line-height: 1.2; white-space: nowrap; } /* one line: name and role, not running text */
+
+.quote-photo {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+/* the black ring (same black as the line next to it) stays put when the testimonial changes; only the photo inside it fades;
+   green looked lighter here than on the card, next to the dark photo.
+   The ring lies on top of the photo and the photo's edge ends under it, so no light rim shows between the two. */
+.quote-photo .picture-slot {
+  position: relative;
+  flex-shrink: 0;
+  width: 272px; height: 272px;
+  border-radius: 50%;
+  background: none;
+  font-size: 14px;
+}
+.quote-photo .picture-slot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.quote-photo-fill {
+  position: absolute;
+  inset: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--slot);
+  /* initials stand in for the photo until there is one */
+  font-size: 72px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--green-dark);
+}
+.quote-photo-fill img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.slider-controls[hidden] { display: none; }
+/* the photo never touches the screen edge: a piece of line always runs out to it */
+.quote-photo .line { flex: 1; min-width: 40px; margin-right: calc(var(--bleed) * -1); }
+
+.slider-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 32px 0 0 -100px;
+}
+.slider-arrow {
+  width: 44px; height: 44px;
+  padding: 7px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transition: transform var(--t-press);
+}
+.slider-arrow svg { width: 100%; height: 100%; fill: none; stroke: var(--green-dark); stroke-width: 2.2; transition: stroke var(--t-hover); }
+.slider-arrow:active { transform: scale(0.95); }
+.dots { display: flex; gap: 18px; }
+.dot {
+  width: 10px; height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: background-color var(--t-hover);
+}
+.dot.active { background: var(--green); cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .slider-arrow:hover svg { stroke: var(--green); }
+  .dot:not(.active):hover { background: var(--green-dark); }
+}

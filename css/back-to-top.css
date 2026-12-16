@@ -1,0 +1,28 @@
+/* Back to top: position sticky keeps it in the bottom right corner of the screen while scrolling;
+   at the end of the page it lands in the bottom right corner of the space above the footer, so it never covers the footer */
+.to-top {
+  /* the icon sits centered in the side margin, at least 16px from the screen edge */
+  --inset: max(16px, (var(--side) - 40px) / 2);
+  /* same distance to the screen edge while scrolling and to the footer when it lands */
+  --rest: calc(var(--inset) - 4px);
+  position: sticky;
+  bottom: var(--rest);
+  z-index: 5; /* above the content, below the header (10) and the mobile menu (9) */
+  display: block;
+  width: 48px;
+  height: 48px;
+  padding: 4px; /* 48px tap target around the 40px icon */
+  /* it rests in the side margin at the bottom of the contact section instead of adding space: 48px button + space below are pulled up */
+  margin: calc(-48px - var(--rest)) var(--rest) var(--rest) auto;
+  border-radius: 50%;
+  transition: opacity .2s, visibility .2s, transform 160ms var(--ease-out);
+}
+/* hidden on the first screen, where there is nothing to go back to */
+.to-top.is-hidden { opacity: 0; visibility: hidden; }
+/* the footer follows the contact section directly */
+.to-top + .footer { margin-top: 0; }
+.to-top svg { display: block; width: 40px; height: 40px; fill: none; stroke: var(--ink); stroke-width: 1.2; transition: stroke .2s; }
+.to-top circle { fill: var(--bg); } /* solid, so text scrolling underneath does not show through */
+@media (hover: hover) and (pointer: fine) { .to-top:hover svg { stroke: var(--green-dark); } }
+.to-top:active { transform: scale(0.95); }
+@media (prefers-reduced-motion: reduce) { .to-top:active { transform: none; } }

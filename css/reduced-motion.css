@@ -1,0 +1,7 @@
+/* reduced motion: hover and press keep their color changes, but nothing moves or scales */
+@media (prefers-reduced-motion: reduce) {
+  .btn:not(:disabled):hover, .btn-live:active, .btn-outline:active, .lang-btn:not(.active):active,
+  .logo:active, .social:hover, .social:active, .slider-arrow:active,
+  .laptop:hover, .laptop:focus-visible, .about-list li:hover svg,
+  .skill-grid li:hover > .skill-icon, .learning-tip { transform: none; }
+}

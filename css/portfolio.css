@@ -1,0 +1,105 @@
+/* Portfolio (Figma version A) */
+.portfolio-head { text-align: center; }
+.portfolio-head h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.portfolio-head h2 .line { margin: 0 32px; }
+.portfolio-head h2 .line:first-child { width: 100px; margin-left: auto; }
+.portfolio-head h2 .line:last-child { flex: 1; max-width: calc(507px + var(--bleed)); margin-right: calc((var(--side) + var(--bleed)) * -1); }
+.portfolio-head p { max-width: 733px; margin: 40px auto 0; font-size: 16px; line-height: 1.5; }
+
+/* rows of 620px picture + 35px + 513px text, 80px apart */
+.projects {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  margin-top: 32px;
+}
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 700px) minmax(0, 460px);
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+}
+.project.reverse { grid-template-columns: minmax(0, 460px) minmax(0, 700px); }
+.project.reverse .laptop-box { order: 2; }
+.project.reverse .project-info { text-align: right; align-items: flex-end; }
+
+/* the laptop fills almost the whole picture column (design feedback: the screenshots were too small); the rest is room for the hover lift */
+.laptop-box {
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Laptop mockup: sizes in --u, 1% of the laptop width (no em: browser minimum font sizes would break it) */
+.laptop {
+  display: block;
+  width: 94cqw;
+  --u: 0.94cqw;
+  transition: transform 250ms var(--ease-out);
+}
+/* screens zoomed by scale.js: browsers disagree on container units under zoom (Safari zooms them twice, Chrome
+   does not), so px here, where the picture column is always its full 700px */
+@media (min-width: 1921px) and (min-height: 1081px) {
+  .laptop { width: 658px; --u: 6.58px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .laptop:hover { transform: scale(1.04); }
+}
+/* keyboard users get the same lift as mouse users, plus the focus ring around the whole laptop */
+.laptop:focus-visible { transform: scale(1.04); outline-offset: 10px; border-radius: 12px; }
+.laptop-screen {
+  position: relative;
+  width: calc(var(--u) * 82);
+  margin: 0 auto;
+  padding: calc(var(--u) * 1.6) calc(var(--u) * 1.6) calc(var(--u) * 2.4);
+  background: #0D0D0F;
+  border: calc(var(--u) * 0.35) solid #3A3B3F;
+  border-radius: calc(var(--u) * 4.2) calc(var(--u) * 4.2) calc(var(--u) * 1.4) calc(var(--u) * 1.4);
+  box-sizing: border-box;
+}
+/* camera notch */
+.laptop-screen::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  width: calc(var(--u) * 11); height: calc(var(--u) * 2.4);
+  transform: translateX(-50%);
+  background: #0D0D0F;
+  border-radius: 0 0 calc(var(--u) * 1.2) calc(var(--u) * 1.2);
+  z-index: 1;
+}
+/* the screen takes the screenshot's own height, so no browser crops it (Safari cut the sides with a fixed aspect ratio) */
+.laptop-screen img {
+  display: block;
+  width: 100%; height: auto;
+  border-radius: calc(var(--u) * 2.2) calc(var(--u) * 2.2) calc(var(--u) * 0.6) calc(var(--u) * 0.6);
+}
+.laptop-base {
+  position: relative;
+  height: calc(var(--u) * 3.4);
+  background: linear-gradient(#E3E4E6 0%, #C4C6C9 55%, #8E9094 100%);
+  border-radius: calc(var(--u) * 0.6) calc(var(--u) * 0.6) calc(var(--u) * 4) calc(var(--u) * 4) / calc(var(--u) * 0.6) calc(var(--u) * 0.6) calc(var(--u) * 2.4) calc(var(--u) * 2.4);
+  box-shadow: 0 calc(var(--u) * 1.6) calc(var(--u) * 3) -calc(var(--u) * 1) rgba(0, 0, 0, 0.35);
+}
+/* thumb groove */
+.laptop-base::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  width: calc(var(--u) * 16); height: calc(var(--u) * 1.2);
+  transform: translateX(-50%);
+  background: linear-gradient(#A6A8AC, #C4C6C9);
+  border-radius: 0 0 calc(var(--u) * 1.6) calc(var(--u) * 1.6);
+}
+
+.project-info { display: flex; flex-direction: column; }
+.project-info h3 { font-size: 32px; font-weight: 700; line-height: 1.2; color: var(--green-dark); }
+.project-tech { margin-top: 15px; font-size: 23px; line-height: 1.2; color: var(--green-dark); }
+.project-info > p:not(.project-tech) { margin-top: 15px; font-size: 16px; line-height: 1.5; }
+.project-links { display: flex; flex-wrap: wrap; gap: 16px 86px; margin-top: 35px; } /* wraps only below ~330px */
