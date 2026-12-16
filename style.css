@@ -17,8 +17,8 @@
   --side: 100px;
   /* space between the 1440px content box and the screen edge, so edge lines still reach the edge on wide screens */
   --bleed: max(0px, (100vw / var(--zoom, 1) - 1440px) / 2);
-  /* space between the content of two sections taller than one screen (half of it each): 30% of the screen height
-     up to 300px, 120px on phones */
+  /* the same space between the content of any two sections, and from the hero and to the footer:
+     30% of the screen height up to 300px, 120px on phones */
   --gap: min(300px, 30svh);
   /* empty space below the hero's bottom row, taken off the gap before About */
   --hero-pb: 40px;
@@ -401,7 +401,7 @@ h2 {
   gap: 60px;
 }
 .about-text { flex: 0 1 471px; }
-/* shrink heading and spacing on short windows so the section stays one screen */
+/* shrink heading and spacing on short windows so text and photo still fit on one screen */
 .about h2 { font-size: min(90px, 11svh); white-space: nowrap; } /* German "Über mich" is a bit wider than the 471px column */
 .about-text > p { margin-top: min(35px, 4svh); font-size: clamp(14px, 2.4svh, 16px); line-height: 1.5; }
 .about-list { margin-top: min(35px, 4svh); display: flex; flex-direction: column; gap: min(24px, 2.6svh); }
@@ -764,11 +764,13 @@ h2 {
 }
 
 /* Contact */
-/* every section is one screen high (the hero too), its content centered, with no space between sections;
-   content taller than the screen keeps half the gap above and below */
-.about, .skills, .portfolio, .testimonials, .contact { min-height: calc(100svh / var(--zoom, 1)); padding-block: calc(var(--gap) / 2); }
-.skills { align-content: center; }
-.portfolio, .testimonials, .contact { display: flex; flex-direction: column; justify-content: center; }
+/* only the hero is one screen high; the other sections are as tall as their content and keep half the gap
+   above and below it, so any two are one gap apart. The hero's bottom row already has --hero-pb below it,
+   and the footer adds no space of its own, so About and Contact take the rest of the gap there */
+.about, .skills, .portfolio, .testimonials, .contact { padding-block: calc(var(--gap) / 2); }
+.about { padding-top: calc(var(--gap) - var(--hero-pb)); }
+.contact { padding-bottom: var(--gap); }
+.portfolio, .testimonials, .contact { display: flex; flex-direction: column; }
 .contact-title {
   display: flex;
   align-items: center;
@@ -1217,7 +1219,7 @@ h2 {
 /* narrow phones: about (photo on top), skills and projects stack; from 600px up they keep the tablet layout side by side */
 @media (max-width: 599px) {
   :root { --gap: 120px; }
-  .about { flex-direction: column; justify-content: center; align-items: stretch; gap: 74px; }
+  .about { flex-direction: column; align-items: stretch; gap: 74px; }
   .about-text { flex: none; }
   .about-photo { order: -1; align-self: stretch; width: auto; margin: 0 calc(var(--side) * -1); aspect-ratio: 410 / 448; }
 
@@ -1229,13 +1231,13 @@ h2 {
   .project, .project.reverse { grid-template-columns: minmax(0, 1fr); gap: 35px; }
   .laptop { width: 100cqw; --u: 1cqw; } /* phones: the full width, no empty space around it */
   .project-links { column-gap: 50px; }
-}
-
 
   /* the longest error messages wrap to two lines here: every field keeps room for a second line (1.2 x 14px)
      and each message always takes two lines' room, so even a wrapping one moves nothing */
   .field { margin-bottom: 16.8px; }
   .field-error { height: 2.4em; margin-bottom: calc(-10px - 2.4em); }
+}
+
 /* phones held sideways and other very low windows: the hero still fits on one screen */
 @media (max-height: 500px) and (orientation: landscape), (max-height: 559px) and (orientation: landscape) and (max-width: 768px) {
   .hero { min-height: 0; }
