@@ -827,9 +827,8 @@ h2 {
 }
 .contact-form .field .invalid:focus { border-color: #C0392B; box-shadow: 0 0 0 3px rgb(192 57 43 / 0.2); }
 
-/* each field carries its error message 10px below it, in the gap to the next field.
-   The negative bottom margin cancels one line, so a one-line message moves nothing;
-   on very narrow phones a message that wraps pushes the next field down instead of covering it. */
+/* each field carries its error message 10px below it, in the gap to the next field, which is always kept free for it.
+   The negative bottom margin cancels the message's room, so showing or hiding it moves nothing */
 .field { display: flex; flex-direction: column; }
 .field-error {
   margin: 10px 0 calc(-10px - 1.2em) 0;
@@ -838,10 +837,7 @@ h2 {
   color: #C0392B;
 }
 .field-error:empty { display: none; }
-.field-error-privacy { margin-top: 8px; margin-left: 32px; }
-/* the privacy line sits 16px under the message box, not 32px; with a message error under the box it keeps the full gap */
-.field:has(.privacy) { margin-top: -16px; }
-.contact-form:has(#messageError:not(:empty)) .field:has(.privacy) { margin-top: 8px; }
+.field-error-privacy { margin-left: 32px; }
 
 .privacy {
   display: flex;
@@ -1235,6 +1231,11 @@ h2 {
   .project-links { column-gap: 50px; }
 }
 
+
+  /* the longest error messages wrap to two lines here: every field keeps room for a second line (1.2 x 14px)
+     and each message always takes two lines' room, so even a wrapping one moves nothing */
+  .field { margin-bottom: 16.8px; }
+  .field-error { height: 2.4em; margin-bottom: calc(-10px - 2.4em); }
 /* phones held sideways and other very low windows: the hero still fits on one screen */
 @media (max-height: 500px) and (orientation: landscape), (max-height: 559px) and (orientation: landscape) and (max-width: 768px) {
   .hero { min-height: 0; }
