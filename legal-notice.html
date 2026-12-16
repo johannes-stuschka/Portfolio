@@ -9,6 +9,7 @@
   <link rel="icon" href="assets/favicon.png?v=2026-12-14b" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2026-12-14b">
   <link rel="stylesheet" href="style.css?v=2026-12-16c">
+  <!-- Why no defer: scale.js sets the page zoom before the first paint; with defer, large screens would briefly show the page at its small size. It only touches <html>, which already exists at this point. -->
   <script src="scale.js?v=2026-12-16c"></script>
   <script src="i18n.js?v=2026-12-16c" defer></script>
 </head>

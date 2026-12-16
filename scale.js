@@ -1,6 +1,7 @@
+// Why no defer: this script is loaded in the head without defer so the first paint already has the right size;
+// with defer, large screens would briefly show the page too small. It only touches <html>, which already exists there.
 // Screens larger than 1920 x 1080 (4K, ultrawide) show the page like a zoomed-in 1920 x 1080 screen,
 // so every section keeps the look agreed with the designer instead of floating in empty space.
-// Loaded in the head without defer, so the first paint already has the right size.
 
 /**
  * Zoom factor of the page: 1 up to 1920 x 1080, above that the side that reaches its limit first decides.
