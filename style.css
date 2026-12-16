@@ -483,7 +483,7 @@ h2 {
   position: absolute;
   z-index: 2;
   left: calc(50% - 94px); /* centered over the tile (half of the 188px bubble); phones: opens to the left, see max-width 599px */
-  bottom: calc(100% - 11px);
+  bottom: calc(100% - 11px); /* the tail's tip (bubble bottom + 16px) touches the hat in the icon's top quarter: 12px padding + 60px / 4 - 16px */
   width: 188px;
   padding: 8px 10px;
   display: flex;
@@ -1174,6 +1174,7 @@ h2 {
   .skill-grid { grid-template-columns: repeat(3, 88px); column-gap: min(39px, (100vw - 2 * var(--side) - 264px) / 2); row-gap: 16px; } /* narrower gaps below 390px, so 320px phones fit three tiles */
   .skill-grid li { gap: 12px; padding-top: 0; font-size: 14px; }
   .skill-icon { width: 48px; height: 48px; }
+  .learning-tip { bottom: calc(100% + 4px); } /* tail tip in the top quarter of the 48px icon: 0 padding + 48px / 4 - 16px */
 
   .portfolio-head p { margin-top: 32px; }
   .projects { gap: 64px; margin-top: 24px; }
