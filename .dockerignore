@@ -1,0 +1,8 @@
+.git
+.gitignore
+.dockerignore
+.vscode
+.DS_Store
+Dockerfile
+railway.json
+README.md
