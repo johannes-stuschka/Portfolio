@@ -24,6 +24,9 @@ COPY <<'CADDY' /etc/caddy/Caddyfile
 	# pages are always checked for a newer version, so an update shows up right away
 	@pages path */ *.html
 	header @pages Cache-Control "public, max-age=0, must-revalidate"
+	# join and brave fox files keep their names across updates, so they are always checked too
+	@projects path /join/* /brave-fox/*
+	header @projects Cache-Control "no-cache"
 	file_server
 }
 CADDY
