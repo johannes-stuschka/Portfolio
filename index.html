@@ -1,313 +1,568 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Johannes Stuschka | Frontend Developer</title>
-  <meta name="description" content="Portfolio of Johannes Stuschka, Frontend Developer.">
-  <!-- ?v= gives icons, photos, CSS and JS a new address on every change, so no cache (browser, Cloudflare) keeps serving the old file; raise it whenever an icon, a photo or a file in css/ or js/ changes -->
-  <link rel="icon" href="assets/favicon.svg?v=2026-12-14b" type="image/svg+xml">
-  <link rel="icon" href="assets/favicon.png?v=2026-12-14b" type="image/png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2026-12-14b">
-  <link rel="stylesheet" href="css/fonts.css?v=2026-12-16d">
-  <link rel="stylesheet" href="css/base.css?v=2026-12-16d">
-  <link rel="stylesheet" href="css/header.css?v=2026-12-16d">
-  <link rel="stylesheet" href="css/spots.css?v=2026-12-16d">
-  <link rel="stylesheet" href="css/hero.css?v=2026-12-16d">
-  <link rel="stylesheet" href="css/socials.css?v=2026-12-16d">
-  <link rel="stylesheet" href="css/about.css?v=2026-12-16d">
-  <link rel="stylesheet" href="css/skills.css?v=2026-12-16d">
-  <link rel="stylesheet" href="css/portfolio.css?v=2026-12-16d">
-  <link rel="stylesheet" href="css/testimonials.css?v=2026-12-16d">
-  <link rel="stylesheet" href="css/contact.css?v=2026-12-16d">
-  <link rel="stylesheet" href="css/back-to-top.css?v=2026-12-16d">
-  <link rel="stylesheet" href="css/footer.css?v=2026-12-16d">
-  <link rel="stylesheet" href="css/legal.css?v=2026-12-16d">
-  <link rel="stylesheet" href="css/tablet.css?v=2026-12-16d">
-  <link rel="stylesheet" href="css/mobile.css?v=2026-12-16d">
-  <link rel="stylesheet" href="css/reduced-motion.css?v=2026-12-16d">
-  <!-- Why no defer: scale.js sets the page zoom before the first paint; with defer, large screens would briefly show the page at its small size. It only touches <html>, which already exists at this point. -->
-  <script src="js/scale.js?v=2026-12-16d"></script>
-  <script src="js/translations.js?v=2026-12-16d" defer></script>
-  <script src="js/i18n.js?v=2026-12-16d" defer></script>
-  <script src="js/header.js?v=2026-12-16d" defer></script>
-  <script src="js/measure.js?v=2026-12-16d" defer></script>
-  <script src="js/hero.js?v=2026-12-16d" defer></script>
-  <script src="js/about.js?v=2026-12-16d" defer></script>
-  <script src="js/navigation.js?v=2026-12-16d" defer></script>
-  <script src="js/testimonials.js?v=2026-12-16d" defer></script>
-  <script src="js/contact-form.js?v=2026-12-16d" defer></script>
-  <script src="js/back-to-top.js?v=2026-12-16d" defer></script>
-  <script src="js/main.js?v=2026-12-16d" defer></script>
-</head>
-<body id="top">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Johannes Stuschka | Frontend Developer</title>
+    <meta name="description" content="Portfolio of Johannes Stuschka, Frontend Developer." />
+    <!-- ?v= gives icons, photos, CSS and JS a new address on every change, so no cache (browser, Cloudflare) keeps serving the old file; raise it whenever an icon, a photo or a file in css/ or js/ changes -->
+    <link rel="icon" href="assets/favicon.svg?v=2026-12-14b" type="image/svg+xml" />
+    <link rel="icon" href="assets/favicon.png?v=2026-12-14b" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2026-12-14b" />
+    <link rel="stylesheet" href="css/fonts.css?v=2026-12-16d" />
+    <link rel="stylesheet" href="css/base.css?v=2026-12-16d" />
+    <link rel="stylesheet" href="css/header.css?v=2026-12-16d" />
+    <link rel="stylesheet" href="css/spots.css?v=2026-12-16d" />
+    <link rel="stylesheet" href="css/hero.css?v=2026-12-16d" />
+    <link rel="stylesheet" href="css/socials.css?v=2026-12-16d" />
+    <link rel="stylesheet" href="css/about.css?v=2026-12-16d" />
+    <link rel="stylesheet" href="css/skills.css?v=2026-12-16d" />
+    <link rel="stylesheet" href="css/portfolio.css?v=2026-12-16d" />
+    <link rel="stylesheet" href="css/testimonials.css?v=2026-12-16d" />
+    <link rel="stylesheet" href="css/contact.css?v=2026-12-16d" />
+    <link rel="stylesheet" href="css/back-to-top.css?v=2026-12-16d" />
+    <link rel="stylesheet" href="css/footer.css?v=2026-12-16d" />
+    <link rel="stylesheet" href="css/legal.css?v=2026-12-16d" />
+    <link rel="stylesheet" href="css/tablet.css?v=2026-12-16d" />
+    <link rel="stylesheet" href="css/mobile.css?v=2026-12-16d" />
+    <link rel="stylesheet" href="css/reduced-motion.css?v=2026-12-16d" />
 
-  <header class="header">
-    <a href="#top" class="logo" aria-label="Johannes Stuschka, home" data-i18n-attr="aria-label:home">
-      <svg viewBox="110 138 1045 478" aria-hidden="true"><defs><radialGradient id="logo-glow" cx=".9" cy="1" r="1.1"><stop offset="0"/><stop offset=".45"/><stop offset="1"/></radialGradient></defs><path d="M114 143H307V189.5H160.5V561.5H307V608H114ZM1152 143H958V189.5H1105.5V561.5H958V608H1152ZM533.3 167.7L580.8 167.7L580.8 433.4Q580.8 477.8 553.5 504.3Q526.1 530.9 481.2 530.9L481.2 530.9Q435.8 530.9 408.5 503.8Q381.1 476.7 381.1 429.8L381.1 429.8L428.1 429.8Q428.6 456.1 441.8 472.6Q454.9 489.1 481.2 489.1L481.2 489.1Q507.5 489.1 520.4 473.4Q533.3 457.6 533.3 433.4L533.3 433.4L533.3 167.7ZM759.2 588.9Q697.5 588.9 658.4 560.4Q619.4 531.8 614.8 482.6L614.8 482.6L662.1 482.6Q665.3 512.8 690.6 531.5Q715.9 550.2 758.5 550.2L758.5 550.2Q795.9 550.2 817.2 532.5Q838.6 514.7 838.6 488.5L838.6 488.5Q838.6 470.1 826.8 458.3Q815.0 446.5 796.9 439.6Q778.9 432.7 748.0 424.8L748.0 424.8Q708.0 414.3 683.0 403.8Q658.1 393.3 640.7 372.7Q623.3 352.0 623.3 317.2L623.3 317.2Q623.3 291.0 639.1 268.7Q654.8 246.3 683.7 233.2Q712.6 220.1 749.3 220.1L749.3 220.1Q807.1 220.1 842.5 249.3Q877.9 278.5 880.6 329.7L880.6 329.7L834.6 329.7Q832.7 298.2 810.0 278.8Q787.4 259.5 748.0 259.5L748.0 259.5Q713.2 259.5 691.6 275.9Q669.9 292.3 669.9 316.6L669.9 316.6Q669.9 337.6 682.7 351.0Q695.5 364.5 714.5 372.0Q733.6 379.6 765.7 388.8L765.7 388.8Q804.5 399.3 827.4 409.1Q850.4 418.9 866.8 438.0Q883.2 457.0 883.9 488.5L883.9 488.5Q883.9 517.4 868.1 540.0Q852.4 562.7 824.1 575.8Q795.9 588.9 759.2 588.9L759.2 588.9Z" fill="url(#logo-glow)"/></svg>
-    </a>
+    <!-- Why no defer: scale.js sets the page zoom before the first paint; with defer, large screens would briefly show the page at its small size. It only touches <html>, which already exists at this point. -->
 
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
-      <span></span><span></span><span></span>
-    </button>
+    <script src="js/scale.js?v=2026-12-16d"></script>
+    <script src="js/translations.js?v=2026-12-16d" defer></script>
+    <script src="js/i18n.js?v=2026-12-16d" defer></script>
+    <script src="js/header.js?v=2026-12-16d" defer></script>
+    <script src="js/measure.js?v=2026-12-16d" defer></script>
+    <script src="js/hero.js?v=2026-12-16d" defer></script>
+    <script src="js/about.js?v=2026-12-16d" defer></script>
+    <script src="js/navigation.js?v=2026-12-16d" defer></script>
+    <script src="js/testimonials.js?v=2026-12-16d" defer></script>
+    <script src="js/contact-form.js?v=2026-12-16d" defer></script>
+    <script src="js/back-to-top.js?v=2026-12-16d" defer></script>
+    <script src="js/main.js?v=2026-12-16d" defer></script>
+  </head>
+  <body id="top">
+    <header class="header">
+      <a href="#top" class="logo" aria-label="Johannes Stuschka, home" data-i18n-attr="aria-label:home">
+        <svg viewBox="110 138 1045 478" aria-hidden="true">
+          <defs>
+            <radialGradient id="logo-glow" cx=".9" cy="1" r="1.1">
+              <stop offset="0" />
+              <stop offset=".45" />
+              <stop offset="1" />
+            </radialGradient>
+          </defs>
+          <path
+            d="M114 143H307V189.5H160.5V561.5H307V608H114ZM1152 143H958V189.5H1105.5V561.5H958V608H1152ZM533.3 167.7L580.8 167.7L580.8 433.4Q580.8 477.8 553.5 504.3Q526.1 530.9 481.2 530.9L481.2 530.9Q435.8 530.9 408.5 503.8Q381.1 476.7 381.1 429.8L381.1 429.8L428.1 429.8Q428.6 456.1 441.8 472.6Q454.9 489.1 481.2 489.1L481.2 489.1Q507.5 489.1 520.4 473.4Q533.3 457.6 533.3 433.4L533.3 433.4L533.3 167.7ZM759.2 588.9Q697.5 588.9 658.4 560.4Q619.4 531.8 614.8 482.6L614.8 482.6L662.1 482.6Q665.3 512.8 690.6 531.5Q715.9 550.2 758.5 550.2L758.5 550.2Q795.9 550.2 817.2 532.5Q838.6 514.7 838.6 488.5L838.6 488.5Q838.6 470.1 826.8 458.3Q815.0 446.5 796.9 439.6Q778.9 432.7 748.0 424.8L748.0 424.8Q708.0 414.3 683.0 403.8Q658.1 393.3 640.7 372.7Q623.3 352.0 623.3 317.2L623.3 317.2Q623.3 291.0 639.1 268.7Q654.8 246.3 683.7 233.2Q712.6 220.1 749.3 220.1L749.3 220.1Q807.1 220.1 842.5 249.3Q877.9 278.5 880.6 329.7L880.6 329.7L834.6 329.7Q832.7 298.2 810.0 278.8Q787.4 259.5 748.0 259.5L748.0 259.5Q713.2 259.5 691.6 275.9Q669.9 292.3 669.9 316.6L669.9 316.6Q669.9 337.6 682.7 351.0Q695.5 364.5 714.5 372.0Q733.6 379.6 765.7 388.8L765.7 388.8Q804.5 399.3 827.4 409.1Q850.4 418.9 866.8 438.0Q883.2 457.0 883.9 488.5L883.9 488.5Q883.9 517.4 868.1 540.0Q852.4 562.7 824.1 575.8Q795.9 588.9 759.2 588.9L759.2 588.9Z"
+            fill="url(#logo-glow)"
+          />
+        </svg>
+      </a>
 
-    <nav class="nav" id="nav">
-      <!-- phone menu background: the same color spots as the hero -->
-      <span class="blob dark" style="--x:-293px; --y:99px; --w:835px; --h:833px" aria-hidden="true"></span>
-      <span class="blob" style="--r:-510px; --y:-6px; --w:865px; --h:819px" aria-hidden="true"></span>
-      <a href="#about" data-i18n="nav.about">About me</a>
-      <a href="#skills">Skills</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#contact" class="nav-contact" data-i18n="nav.contact">Contact</a>
-      <div class="lang">
-        <button type="button" class="lang-btn" aria-pressed="false">DE</button>
-        <button type="button" class="lang-btn active" aria-pressed="true">EN</button>
-      </div>
-    </nav>
-  </header>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
 
-  <main>
-    <section class="hero">
-      <span class="blob dark" style="--x:-293px; --y:99px; --w:835px; --h:833px" aria-hidden="true"></span>
-      <span class="blob" style="--r:-510px; --y:-6px; --w:865px; --h:819px" aria-hidden="true"></span>
-      <div class="hero-inner">
-        <div class="hero-name">
-          <span class="hero-iam" data-i18n="hero.iam">I am</span>
-          <div>
-            <h1>Johannes Stuschka</h1>
-            <p class="hero-role" data-i18n="hero.role">FRONTEND DEVELOPER</p>
+      <nav class="nav" id="nav">
+        <!-- phone menu background: the same color spots as the hero -->
+        <span class="blob dark" style="--x: -293px; --y: 99px; --w: 835px; --h: 833px" aria-hidden="true"></span>
+        <span class="blob" style="--r: -510px; --y: -6px; --w: 865px; --h: 819px" aria-hidden="true"></span>
+        <a href="#about" data-i18n="nav.about">About me</a>
+        <a href="#skills">Skills</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact" class="nav-contact" data-i18n="nav.contact">Contact</a>
+        <div class="lang">
+          <button type="button" class="lang-btn" aria-pressed="false">DE</button>
+          <button type="button" class="lang-btn active" aria-pressed="true">EN</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="blob dark" style="--x: -293px; --y: 99px; --w: 835px; --h: 833px" aria-hidden="true"></span>
+        <span class="blob" style="--r: -510px; --y: -6px; --w: 865px; --h: 819px" aria-hidden="true"></span>
+        <div class="hero-inner">
+          <div class="hero-name">
+            <span class="hero-iam" data-i18n="hero.iam">I am</span>
+            <div>
+              <h1>Johannes Stuschka</h1>
+              <p class="hero-role" data-i18n="hero.role">FRONTEND DEVELOPER</p>
+            </div>
           </div>
+          <a href="#contact" class="btn hero-btn" data-i18n="hero.btn">Say hello :)</a>
         </div>
-        <a href="#contact" class="btn hero-btn" data-i18n="hero.btn">Say hello :)</a>
-      </div>
-      <div class="hero-bottom">
-        <span class="line" aria-hidden="true"></span>
-        <div class="socials">
-          <a href="https://github.com/johannes-stuschka" target="_blank" rel="noopener" aria-label="GitHub" class="social">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" class="social-bg"/><path class="social-stroke" d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" transform="translate(3.6 3.6) scale(0.7)"/></svg>
-          </a>
-          <a href="mailto:johannes.stuschka@icloud.com" aria-label="Email" class="social">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" class="social-bg"/><rect x="6.5" y="8" width="11" height="8" rx="1" class="social-fg"/><path d="M6.8 8.5l5.2 4 5.2-4" class="social-line"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/johannesstuschka" target="_blank" rel="noopener" aria-label="LinkedIn" class="social">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" class="social-bg"/><text x="12" y="15.8" class="social-text">in</text></svg>
+        <div class="hero-bottom">
+          <span class="line" aria-hidden="true"></span>
+          <div class="socials">
+            <a
+              href="https://github.com/johannes-stuschka"
+              target="_blank"
+              rel="noopener"
+              aria-label="GitHub"
+              class="social"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="12" class="social-bg" />
+                <path
+                  class="social-stroke"
+                  d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"
+                  transform="translate(3.6 3.6) scale(0.7)"
+                />
+              </svg>
+            </a>
+            <a href="mailto:johannes.stuschka@icloud.com" aria-label="Email" class="social">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="12" class="social-bg" />
+                <rect x="6.5" y="8" width="11" height="8" rx="1" class="social-fg" />
+                <path d="M6.8 8.5l5.2 4 5.2-4" class="social-line" />
+              </svg>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/johannesstuschka"
+              target="_blank"
+              rel="noopener"
+              aria-label="LinkedIn"
+              class="social"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="12" class="social-bg" />
+                <text x="12" y="15.8" class="social-text">in</text>
+              </svg>
+            </a>
+          </div>
+          <a href="#about" class="scroll-down"
+            ><span data-i18n="hero.scroll">Scroll down</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg>
           </a>
         </div>
-        <a href="#about" class="scroll-down"><span data-i18n="hero.scroll">Scroll down</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-    </section>
+      </section>
 
-    <section class="about container" id="about">
-      <div class="about-text">
-        <h2 data-i18n="nav.about">About me</h2>
-        <p data-i18n="about.intro">I'm a frontend developer. What I love about coding is seeing an idea turn into something people actually use. I use AI tools deliberately, as one tool among many. Whatever ends up in a project, I understand and check myself.</p>
-        <ul class="about-list">
+      <section class="about container" id="about">
+        <div class="about-text">
+          <h2 data-i18n="nav.about">About me</h2>
+          <p data-i18n="about.intro">
+            I'm a frontend developer. What I love about coding is seeing an idea turn into something people actually
+            use. I use AI tools deliberately, as one tool among many. Whatever ends up in a project, I understand and
+            check myself.
+          </p>
+          <ul class="about-list">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <p data-i18n="about.1">
+                I live in Gols, Burgenland. I'm happy to commute to Vienna for the right team, and remote work suits me
+                just as well.
+              </p>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" />
+              </svg>
+              <p data-i18n="about.2">
+                Outside the course I work on my own projects: a study app with spaced repetition, a shift planner, and
+                small tools that connect AI assistants to everyday apps.
+              </p>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H4z" /></svg>
+              <p data-i18n="about.3">
+                The group projects at the Developer Akademie, like Join, were my favourite part. I like working through
+                problems with other people.
+              </p>
+            </li>
+          </ul>
+        </div>
+        <div class="about-bg" aria-hidden="true"></div>
+        <div class="about-photo">
+          <span class="blob dark" style="--x: -32px; --y: 165px; --w: 374px; --h: 558px" aria-hidden="true"></span>
+          <span class="blob" style="--x: 171px; --y: 106px; --w: 431px; --h: 536px" aria-hidden="true"></span>
+          <img src="assets/johannes-cutout.webp?v=2026-12-14" width="1000" height="1374" alt="Johannes Stuschka" />
+        </div>
+      </section>
+
+      <section class="skills container" id="skills">
+        <span class="blob" style="--x: -499px; --y: 163px; --w: 828px; --h: 1041px" aria-hidden="true"></span>
+        <div class="skills-text">
+          <h2 data-i18n="skills.title">My skills <span class="line" aria-hidden="true"></span></h2>
+          <p data-i18n="skills.text">
+            These are the tools I've used in my projects, from plain HTML, CSS and JavaScript to TypeScript, Angular,
+            Supabase and Firebase.
+          </p>
+        </div>
+        <ul class="skill-grid">
+          <li><img class="skill-icon" src="assets/icons/html5.svg?v=2026-12-15b" alt="" /><span>HTML</span></li>
+          <li><img class="skill-icon" src="assets/icons/css3.svg?v=2026-12-15b" alt="" /><span>CSS</span></li>
           <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            <p data-i18n="about.1">I live in Gols, Burgenland. I'm happy to commute to Vienna for the right team, and remote work suits me just as well.</p>
+            <img class="skill-icon" src="assets/icons/javascript.svg?v=2026-12-15b" alt="" /><span>JavaScript</span>
           </li>
           <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
-            <p data-i18n="about.2">Outside the course I work on my own projects: a study app with spaced repetition, a shift planner, and small tools that connect AI assistants to everyday apps.</p>
+            <img class="skill-icon" src="assets/icons/typescript.svg?v=2026-12-15b" alt="" /><span>TypeScript</span>
+          </li>
+          <li><img class="skill-icon" src="assets/icons/angular.svg?v=2026-12-15b" alt="" /><span>Angular</span></li>
+          <li><img class="skill-icon" src="assets/icons/supabase.svg?v=2026-12-15b" alt="" /><span>Supabase</span></li>
+          <li><img class="skill-icon" src="assets/icons/firebase.svg?v=2026-12-15b" alt="" /><span>Firebase</span></li>
+          <li><img class="skill-icon" src="assets/icons/git.svg?v=2026-12-15b" alt="" /><span>Git</span></li>
+          <li>
+            <img class="skill-icon" src="assets/icons/api.svg?v=2026-12-15b" alt="" />
+            <span>REST-API</span>
           </li>
           <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H4z"/></svg>
-            <p data-i18n="about.3">The group projects at the Developer Akademie, like Join, were my favourite part. I like working through problems with other people.</p>
+            <img class="skill-icon" src="assets/icons/scrum.svg?v=2026-12-15b" alt="" />
+            <span>Scrum</span>
+          </li>
+          <li>
+            <img class="skill-icon" src="assets/icons/material-design.svg?v=2026-12-15b" alt="" />
+            <span>Material<br />Design</span>
+          </li>
+          <li class="skill-learning" tabindex="0" aria-describedby="learningTip">
+            <img class="skill-icon" src="assets/icons/learning.svg?v=2026-12-15b" alt="" />
+            <span data-i18n="skills.learning">Continually<br />learning</span>
+            <span class="learning-tip" id="learningTip" role="tooltip">
+              <span data-i18n="skills.tip">I have a special interest in learning</span>
+              <span class="learning-tools">
+                <span
+                  ><svg viewBox="-11.5 -10.23 23 20.46" aria-hidden="true">
+                    <circle r="2.05" fill="#61DAFB" />
+                    <g fill="none" stroke="#61DAFB">
+                      <ellipse rx="11" ry="4.2" />
+                      <ellipse rx="11" ry="4.2" transform="rotate(60)" />
+                      <ellipse rx="11" ry="4.2" transform="rotate(120)" />
+                    </g></svg
+                  >React</span
+                >
+                <span><img src="assets/icons/n8n.svg" alt="" />n8n</span>
+              </span>
+            </span>
           </li>
         </ul>
-      </div>
-      <div class="about-bg" aria-hidden="true"></div>
-      <div class="about-photo">
-        <span class="blob dark" style="--x:-32px; --y:165px; --w:374px; --h:558px" aria-hidden="true"></span>
-        <span class="blob" style="--x:171px; --y:106px; --w:431px; --h:536px" aria-hidden="true"></span>
-        <img src="assets/johannes-cutout.webp?v=2026-12-14" width="1000" height="1374" alt="Johannes Stuschka">
-      </div>
-    </section>
-
-    <section class="skills container" id="skills">
-      <span class="blob" style="--x:-499px; --y:163px; --w:828px; --h:1041px" aria-hidden="true"></span>
-      <div class="skills-text">
-        <h2 data-i18n="skills.title">My skills <span class="line" aria-hidden="true"></span></h2>
-        <p data-i18n="skills.text">These are the tools I've used in my projects, from plain HTML, CSS and JavaScript to TypeScript, Angular, Supabase and Firebase.</p>
-      </div>
-      <ul class="skill-grid">
-        <li><img class="skill-icon" src="assets/icons/html5.svg?v=2026-12-15b" alt=""><span>HTML</span></li>
-        <li><img class="skill-icon" src="assets/icons/css3.svg?v=2026-12-15b" alt=""><span>CSS</span></li>
-        <li><img class="skill-icon" src="assets/icons/javascript.svg?v=2026-12-15b" alt=""><span>JavaScript</span></li>
-        <li><img class="skill-icon" src="assets/icons/typescript.svg?v=2026-12-15b" alt=""><span>TypeScript</span></li>
-        <li><img class="skill-icon" src="assets/icons/angular.svg?v=2026-12-15b" alt=""><span>Angular</span></li>
-        <li><img class="skill-icon" src="assets/icons/supabase.svg?v=2026-12-15b" alt=""><span>Supabase</span></li>
-        <li><img class="skill-icon" src="assets/icons/firebase.svg?v=2026-12-15b" alt=""><span>Firebase</span></li>
-        <li><img class="skill-icon" src="assets/icons/git.svg?v=2026-12-15b" alt=""><span>Git</span></li>
-        <li>
-          <img class="skill-icon" src="assets/icons/api.svg?v=2026-12-15b" alt="">
-          <span>REST-API</span>
-        </li>
-        <li>
-          <img class="skill-icon" src="assets/icons/scrum.svg?v=2026-12-15b" alt="">
-          <span>Scrum</span>
-        </li>
-        <li>
-          <img class="skill-icon" src="assets/icons/material-design.svg?v=2026-12-15b" alt="">
-          <span>Material<br>Design</span>
-        </li>
-        <li class="skill-learning" tabindex="0" aria-describedby="learningTip">
-          <img class="skill-icon" src="assets/icons/learning.svg?v=2026-12-15b" alt="">
-          <span data-i18n="skills.learning">Continually<br>learning</span>
-          <span class="learning-tip" id="learningTip" role="tooltip">
-            <span data-i18n="skills.tip">I have a special interest in learning</span>
-            <span class="learning-tools">
-              <span><svg viewBox="-11.5 -10.23 23 20.46" aria-hidden="true"><circle r="2.05" fill="#61DAFB"/><g fill="none" stroke="#61DAFB"><ellipse rx="11" ry="4.2"/><ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/></g></svg>React</span>
-              <span><img src="assets/icons/n8n.svg" alt="">n8n</span>
-            </span>
-          </span>
-        </li>
-      </ul>
-      <div class="skills-ask">
-        <p class="skills-cta" data-i18n="skills.cta">Looking for <span class="accent">another skill</span>?</p>
-        <p data-i18n="skills.more">I pick up new things quickly and enjoy getting into unfamiliar topics. Tell me what you need and I'll learn it.</p>
-        <a href="#contact" class="btn" data-i18n="skills.btn">Request a skill</a>
-      </div>
-    </section>
-
-    <section class="portfolio" id="portfolio">
-      <div class="portfolio-head container">
-        <h2><span class="line" aria-hidden="true"></span>Portfolio<span class="line" aria-hidden="true"></span></h2>
-        <p data-i18n="portfolio.intro">A few of my projects. Click a screen to try the project live.</p>
-      </div>
-      <div class="projects container">
-        <span class="blob dark" style="--x:-226px; --y:707px; --w:731px; --h:827px" aria-hidden="true"></span>
-        <span class="blob" style="--r:-612px; --y:1619px; --w:979px; --h:973px" aria-hidden="true"></span>
-        <article class="project">
-          <div class="laptop-box"><a class="laptop" href="/join/" aria-label="Try Join live" data-i18n-attr="aria-label:open|Join"><div class="laptop-screen"><img src="assets/projects/join.webp?v=2026-12-15" width="1280" height="797" alt="Screenshot of Join" data-i18n-attr="alt:shot|Join" loading="lazy"></div><div class="laptop-base"></div></a></div>
-          <div class="project-info">
-            <h3>Join</h3>
-            <p class="project-tech">HTML | CSS | JavaScript | Firebase</p>
-            <p data-i18n="p.join">A Kanban task manager we built as a team. Drag tasks between columns, assign contacts and categories, and see at a glance where everything stands. My part: the login, Add Task and Contacts with all their submenus, plus the database connection. We solved the tricky bugs together.</p>
-            <div class="project-links"><a href="/join/" class="btn-live" data-i18n="p.live">Live test</a><a href="https://github.com/johannes-stuschka/Join" class="btn-outline" target="_blank" rel="noopener">GitHub</a></div>
-          </div>
-        </article>
-        <article class="project reverse">
-          <div class="laptop-box"><a class="laptop" href="/brave-fox/" aria-label="Try Brave Fox live" data-i18n-attr="aria-label:open|Brave Fox"><div class="laptop-screen"><img src="assets/projects/brave-fox.webp?v=2026-12-15" width="1350" height="840" alt="Screenshot of Brave Fox" data-i18n-attr="alt:shot|Brave Fox" loading="lazy"></div><div class="laptop-base"></div></a></div>
-          <div class="project-info">
-            <h3>Brave Fox</h3>
-            <p class="project-tech">JavaScript | HTML | CSS</p>
-            <p data-i18n="p.fox">A jump-and-run game in object-oriented JavaScript that I built on my own. The fox rescues its duck friends, collects berries and drives the hunters out of the forest.</p>
-            <div class="project-links"><a href="/brave-fox/" class="btn-live" data-i18n="p.live">Live test</a><a href="https://github.com/johannes-stuschka/Brave-Fox" class="btn-outline" target="_blank" rel="noopener">GitHub</a></div>
-          </div>
-        </article>
-        <article class="project">
-          <div class="laptop-box"><a class="laptop" href="/pollapp/" aria-label="Try PollApp live" data-i18n-attr="aria-label:open|PollApp"><div class="laptop-screen"><img src="assets/projects/pollapp.webp?v=2026-12-15" width="1280" height="797" alt="Screenshot of PollApp" data-i18n-attr="alt:shot|PollApp" loading="lazy"></div><div class="laptop-base"></div></a></div>
-          <div class="project-info">
-            <h3>PollApp</h3>
-            <p class="project-tech">Angular | TypeScript | Supabase</p>
-            <p data-i18n="p.poll">Create polls, vote and watch the results change live. Supabase Realtime pushes new polls and votes to every open browser right away. I built the app on my own.</p>
-            <div class="project-links"><a href="/pollapp/" class="btn-live" data-i18n="p.live">Live test</a><a href="https://github.com/johannes-stuschka/PollApp" class="btn-outline" target="_blank" rel="noopener">GitHub</a></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="testimonials container" aria-label="Testimonials" data-i18n-attr="aria-label:testimonials">
-      <div class="testimonial">
-        <svg class="quote-mark" viewBox="0 0 48 70" aria-hidden="true"><path d="M22 0h6L6 70H0z"/><path d="M42 0h6L26 70H20z"/></svg>
-        <div class="quote-card">
-          <p id="quoteText">Johannes was highly committed throughout our group project. He also contributed good ideas and solid technical knowledge, and he always kept to agreements and deadlines.</p>
-          <p class="quote-author"><span class="line" aria-hidden="true"></span><span id="quoteAuthor"><span class="q-name">Sebastian Dymarz</span><span class="q-sep"> - </span><span class="q-role">Teammate on Join</span></span></p>
+        <div class="skills-ask">
+          <p class="skills-cta" data-i18n="skills.cta">Looking for <span class="accent">another skill</span>?</p>
+          <p data-i18n="skills.more">
+            I pick up new things quickly and enjoy getting into unfamiliar topics. Tell me what you need and I'll learn
+            it.
+          </p>
+          <a href="#contact" class="btn" data-i18n="skills.btn">Request a skill</a>
         </div>
-        <div class="quote-photo">
-          <div class="picture-slot"><span class="quote-photo-fill" aria-hidden="true"><img src="assets/sebastian-dymarz.webp?v=2026-12-15" width="600" height="600" alt="" loading="lazy"></span></div>
-          <span class="line" aria-hidden="true"></span>
+      </section>
+
+      <section class="portfolio" id="portfolio">
+        <div class="portfolio-head container">
+          <h2><span class="line" aria-hidden="true"></span>Portfolio<span class="line" aria-hidden="true"></span></h2>
+          <p data-i18n="portfolio.intro">A few of my projects. Click a screen to try the project live.</p>
         </div>
-      </div>
-      <div class="slider-controls">
-        <button type="button" class="slider-arrow" id="prevQuote" aria-label="Previous" data-i18n-attr="aria-label:prev">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>
-        </button>
-        <div class="dots" id="quoteDots"></div>
-        <button type="button" class="slider-arrow" id="nextQuote" aria-label="Next" data-i18n-attr="aria-label:next">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
-        </button>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <h2 class="contact-title" data-i18n="contact.title"><span class="line" aria-hidden="true"></span>Contact</h2>
-      <div class="contact-inner container">
-        <span class="blob dark" style="--x:-321px; --y:250px; --w:915px; --h:600px" aria-hidden="true"></span>
-        <div class="contact-text">
-          <h3 data-i18n="contact.h3">Got a problem to solve?</h3>
-          <p data-i18n="contact.text">Right now I'm looking for a job as a frontend developer. Clean code matters to me, I'm curious, and I stick with a problem until it works. New tools don't take me long to get comfortable with. Tell me about your project.</p>
-          <p data-i18n="contact.cta">Need a frontend developer? <a href="#contact" class="bold">Contact me!</a></p>
+        <div class="projects container">
+          <span class="blob dark" style="--x: -226px; --y: 707px; --w: 731px; --h: 827px" aria-hidden="true"></span>
+          <span class="blob" style="--r: -612px; --y: 1619px; --w: 979px; --h: 973px" aria-hidden="true"></span>
+          <article class="project">
+            <div class="laptop-box">
+              <a class="laptop" href="/join/" aria-label="Try Join live" data-i18n-attr="aria-label:open|Join"
+                ><div class="laptop-screen">
+                  <img
+                    src="assets/projects/join.webp?v=2026-12-15"
+                    width="1280"
+                    height="797"
+                    alt="Screenshot of Join"
+                    data-i18n-attr="alt:shot|Join"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="laptop-base"></div
+              ></a>
+            </div>
+            <div class="project-info">
+              <h3>Join</h3>
+              <p class="project-tech">HTML | CSS | JavaScript | Firebase</p>
+              <p data-i18n="p.join">
+                A Kanban task manager we built as a team. Drag tasks between columns, assign contacts and categories,
+                and see at a glance where everything stands. My part: the login, Add Task and Contacts with all their
+                submenus, plus the database connection. We solved the tricky bugs together.
+              </p>
+              <div class="project-links">
+                <a href="/join/" class="btn-live" data-i18n="p.live">Live test</a
+                ><a href="https://github.com/johannes-stuschka/Join" class="btn-outline" target="_blank" rel="noopener"
+                  >GitHub</a
+                >
+              </div>
+            </div>
+          </article>
+          <article class="project reverse">
+            <div class="laptop-box">
+              <a
+                class="laptop"
+                href="/brave-fox/"
+                aria-label="Try Brave Fox live"
+                data-i18n-attr="aria-label:open|Brave Fox"
+                ><div class="laptop-screen">
+                  <img
+                    src="assets/projects/brave-fox.webp?v=2026-12-15"
+                    width="1350"
+                    height="840"
+                    alt="Screenshot of Brave Fox"
+                    data-i18n-attr="alt:shot|Brave Fox"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="laptop-base"></div
+              ></a>
+            </div>
+            <div class="project-info">
+              <h3>Brave Fox</h3>
+              <p class="project-tech">JavaScript | HTML | CSS</p>
+              <p data-i18n="p.fox">
+                A jump-and-run game in object-oriented JavaScript that I built on my own. The fox rescues its duck
+                friends, collects berries and drives the hunters out of the forest.
+              </p>
+              <div class="project-links">
+                <a href="/brave-fox/" class="btn-live" data-i18n="p.live">Live test</a
+                ><a
+                  href="https://github.com/johannes-stuschka/Brave-Fox"
+                  class="btn-outline"
+                  target="_blank"
+                  rel="noopener"
+                  >GitHub</a
+                >
+              </div>
+            </div>
+          </article>
+          <article class="project">
+            <div class="laptop-box">
+              <a class="laptop" href="/pollapp/" aria-label="Try PollApp live" data-i18n-attr="aria-label:open|PollApp"
+                ><div class="laptop-screen">
+                  <img
+                    src="assets/projects/pollapp.webp?v=2026-12-15"
+                    width="1280"
+                    height="797"
+                    alt="Screenshot of PollApp"
+                    data-i18n-attr="alt:shot|PollApp"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="laptop-base"></div
+              ></a>
+            </div>
+            <div class="project-info">
+              <h3>PollApp</h3>
+              <p class="project-tech">Angular | TypeScript | Supabase</p>
+              <p data-i18n="p.poll">
+                Create polls, vote and watch the results change live. Supabase Realtime pushes new polls and votes to
+                every open browser right away. I built the app on my own.
+              </p>
+              <div class="project-links">
+                <a href="/pollapp/" class="btn-live" data-i18n="p.live">Live test</a
+                ><a
+                  href="https://github.com/johannes-stuschka/PollApp"
+                  class="btn-outline"
+                  target="_blank"
+                  rel="noopener"
+                  >GitHub</a
+                >
+              </div>
+            </div>
+          </article>
         </div>
-        <form class="contact-form" id="contactForm" novalidate>
-          <div class="field">
-            <label class="sr-only" for="name" data-i18n="form.name">Your name</label>
-            <input id="name" name="name" type="text" placeholder="Your name" data-i18n-attr="placeholder:form.name" required maxlength="100" autocomplete="name" aria-describedby="nameError">
-            <p class="field-error" id="nameError"></p>
-          </div>
-          <div class="field">
-            <label class="sr-only" for="email" data-i18n="form.email">Your email</label>
-            <input id="email" name="email" type="email" placeholder="Your email" data-i18n-attr="placeholder:form.email" required maxlength="254" autocomplete="email" aria-describedby="emailError">
-            <p class="field-error" id="emailError"></p>
-          </div>
-          <div class="field">
-            <label class="sr-only" for="message" data-i18n="form.message">Your message</label>
-            <textarea id="message" name="message" placeholder="Your message" data-i18n-attr="placeholder:form.message" required maxlength="5000" aria-describedby="messageError"></textarea>
-            <p class="field-error" id="messageError"></p>
-          </div>
-          <div class="hp" aria-hidden="true">
-            <label for="website">Website</label>
-            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <div class="field">
-            <label class="privacy">
-              <input type="checkbox" id="privacy" name="privacy" required aria-describedby="privacyError">
-              <span data-i18n="form.privacy">I've read the <a href="privacy-policy.html" class="accent">privacy policy</a> and agree to the processing of my data as outlined.</span>
-            </label>
-            <p class="field-error field-error-privacy" id="privacyError"></p>
-          </div>
-          <button type="submit" class="btn send-btn" id="sendBtn" aria-disabled="true" data-i18n="form.send">Send message</button>
-          <p class="form-status" id="formStatus" role="status"></p>
-        </form>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <!-- sticky: floats in the bottom right corner while scrolling, comes to rest above the footer -->
-  <a href="#top" class="to-top is-hidden" aria-label="Back to top" data-i18n-attr="aria-label:totop">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M12 17V7M8 11l4-4 4 4"/></svg>
-  </a>
+      <section class="testimonials container" aria-label="Testimonials" data-i18n-attr="aria-label:testimonials">
+        <div class="testimonial">
+          <svg class="quote-mark" viewBox="0 0 48 70" aria-hidden="true">
+            <path d="M22 0h6L6 70H0z" />
+            <path d="M42 0h6L26 70H20z" />
+          </svg>
+          <div class="quote-card">
+            <p id="quoteText">
+              Johannes was highly committed throughout our group project. He also contributed good ideas and solid
+              technical knowledge, and he always kept to agreements and deadlines.
+            </p>
+            <p class="quote-author">
+              <span class="line" aria-hidden="true"></span
+              ><span id="quoteAuthor"
+                ><span class="q-name">Sebastian Dymarz</span><span class="q-sep"> - </span
+                ><span class="q-role">Teammate on Join</span></span
+              >
+            </p>
+          </div>
+          <div class="quote-photo">
+            <div class="picture-slot">
+              <span class="quote-photo-fill" aria-hidden="true"
+                ><img src="assets/sebastian-dymarz.webp?v=2026-12-15" width="600" height="600" alt="" loading="lazy"
+              /></span>
+            </div>
+            <span class="line" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="slider-controls">
+          <button
+            type="button"
+            class="slider-arrow"
+            id="prevQuote"
+            aria-label="Previous"
+            data-i18n-attr="aria-label:prev"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6" /></svg>
+          </button>
+          <div class="dots" id="quoteDots"></div>
+          <button type="button" class="slider-arrow" id="nextQuote" aria-label="Next" data-i18n-attr="aria-label:next">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg>
+          </button>
+        </div>
+      </section>
 
-  <footer class="footer">
-    <div class="footer-inner container">
-      <div class="footer-top">
-        <a href="#top" class="logo logo-light" aria-label="Johannes Stuschka, home" data-i18n-attr="aria-label:home">
-          <svg viewBox="110 138 1045 478" aria-hidden="true"><defs><radialGradient id="logo-glow-footer" cx=".9" cy="1" r="1.1"><stop offset="0"/><stop offset=".45"/><stop offset="1"/></radialGradient></defs><path d="M114 143H307V189.5H160.5V561.5H307V608H114ZM1152 143H958V189.5H1105.5V561.5H958V608H1152ZM533.3 167.7L580.8 167.7L580.8 433.4Q580.8 477.8 553.5 504.3Q526.1 530.9 481.2 530.9L481.2 530.9Q435.8 530.9 408.5 503.8Q381.1 476.7 381.1 429.8L381.1 429.8L428.1 429.8Q428.6 456.1 441.8 472.6Q454.9 489.1 481.2 489.1L481.2 489.1Q507.5 489.1 520.4 473.4Q533.3 457.6 533.3 433.4L533.3 433.4L533.3 167.7ZM759.2 588.9Q697.5 588.9 658.4 560.4Q619.4 531.8 614.8 482.6L614.8 482.6L662.1 482.6Q665.3 512.8 690.6 531.5Q715.9 550.2 758.5 550.2L758.5 550.2Q795.9 550.2 817.2 532.5Q838.6 514.7 838.6 488.5L838.6 488.5Q838.6 470.1 826.8 458.3Q815.0 446.5 796.9 439.6Q778.9 432.7 748.0 424.8L748.0 424.8Q708.0 414.3 683.0 403.8Q658.1 393.3 640.7 372.7Q623.3 352.0 623.3 317.2L623.3 317.2Q623.3 291.0 639.1 268.7Q654.8 246.3 683.7 233.2Q712.6 220.1 749.3 220.1L749.3 220.1Q807.1 220.1 842.5 249.3Q877.9 278.5 880.6 329.7L880.6 329.7L834.6 329.7Q832.7 298.2 810.0 278.8Q787.4 259.5 748.0 259.5L748.0 259.5Q713.2 259.5 691.6 275.9Q669.9 292.3 669.9 316.6L669.9 316.6Q669.9 337.6 682.7 351.0Q695.5 364.5 714.5 372.0Q733.6 379.6 765.7 388.8L765.7 388.8Q804.5 399.3 827.4 409.1Q850.4 418.9 866.8 438.0Q883.2 457.0 883.9 488.5L883.9 488.5Q883.9 517.4 868.1 540.0Q852.4 562.7 824.1 575.8Q795.9 588.9 759.2 588.9L759.2 588.9Z" fill="url(#logo-glow-footer)"/></svg>
-        </a>
-        <div class="socials socials-light">
-          <a href="https://github.com/johannes-stuschka" target="_blank" rel="noopener" aria-label="GitHub" class="social">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" class="social-bg"/><path class="social-stroke" d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" transform="translate(3.6 3.6) scale(0.7)"/></svg>
+      <section class="contact" id="contact">
+        <h2 class="contact-title" data-i18n="contact.title"><span class="line" aria-hidden="true"></span>Contact</h2>
+        <div class="contact-inner container">
+          <span class="blob dark" style="--x: -321px; --y: 250px; --w: 915px; --h: 600px" aria-hidden="true"></span>
+          <div class="contact-text">
+            <h3 data-i18n="contact.h3">Got a problem to solve?</h3>
+            <p data-i18n="contact.text">
+              Right now I'm looking for a job as a frontend developer. Clean code matters to me, I'm curious, and I
+              stick with a problem until it works. New tools don't take me long to get comfortable with. Tell me about
+              your project.
+            </p>
+            <p data-i18n="contact.cta">Need a frontend developer? <a href="#contact" class="bold">Contact me!</a></p>
+          </div>
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="field">
+              <label class="sr-only" for="name" data-i18n="form.name">Your name</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                placeholder="Your name"
+                data-i18n-attr="placeholder:form.name"
+                required
+                maxlength="100"
+                autocomplete="name"
+                aria-describedby="nameError"
+              />
+              <p class="field-error" id="nameError"></p>
+            </div>
+            <div class="field">
+              <label class="sr-only" for="email" data-i18n="form.email">Your email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="Your email"
+                data-i18n-attr="placeholder:form.email"
+                required
+                maxlength="254"
+                autocomplete="email"
+                aria-describedby="emailError"
+              />
+              <p class="field-error" id="emailError"></p>
+            </div>
+            <div class="field">
+              <label class="sr-only" for="message" data-i18n="form.message">Your message</label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Your message"
+                data-i18n-attr="placeholder:form.message"
+                required
+                maxlength="5000"
+                aria-describedby="messageError"
+              ></textarea>
+              <p class="field-error" id="messageError"></p>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="website">Website</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="privacy">
+                <input type="checkbox" id="privacy" name="privacy" required aria-describedby="privacyError" />
+                <span data-i18n="form.privacy"
+                  >I've read the <a href="privacy-policy.html" class="accent">privacy policy</a> and agree to the
+                  processing of my data as outlined.</span
+                >
+              </label>
+              <p class="field-error field-error-privacy" id="privacyError"></p>
+            </div>
+            <button type="submit" class="btn send-btn" id="sendBtn" aria-disabled="true" data-i18n="form.send">
+              Send message
+            </button>
+            <p class="form-status" id="formStatus" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- sticky: floats in the bottom right corner while scrolling, comes to rest above the footer -->
+    <a href="#top" class="to-top is-hidden" aria-label="Back to top" data-i18n-attr="aria-label:totop">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="11" />
+        <path d="M12 17V7M8 11l4-4 4 4" />
+      </svg>
+    </a>
+
+    <footer class="footer">
+      <div class="footer-inner container">
+        <div class="footer-top">
+          <a href="#top" class="logo logo-light" aria-label="Johannes Stuschka, home" data-i18n-attr="aria-label:home">
+            <svg viewBox="110 138 1045 478" aria-hidden="true">
+              <defs>
+                <radialGradient id="logo-glow-footer" cx=".9" cy="1" r="1.1">
+                  <stop offset="0" />
+                  <stop offset=".45" />
+                  <stop offset="1" />
+                </radialGradient>
+              </defs>
+              <path
+                d="M114 143H307V189.5H160.5V561.5H307V608H114ZM1152 143H958V189.5H1105.5V561.5H958V608H1152ZM533.3 167.7L580.8 167.7L580.8 433.4Q580.8 477.8 553.5 504.3Q526.1 530.9 481.2 530.9L481.2 530.9Q435.8 530.9 408.5 503.8Q381.1 476.7 381.1 429.8L381.1 429.8L428.1 429.8Q428.6 456.1 441.8 472.6Q454.9 489.1 481.2 489.1L481.2 489.1Q507.5 489.1 520.4 473.4Q533.3 457.6 533.3 433.4L533.3 433.4L533.3 167.7ZM759.2 588.9Q697.5 588.9 658.4 560.4Q619.4 531.8 614.8 482.6L614.8 482.6L662.1 482.6Q665.3 512.8 690.6 531.5Q715.9 550.2 758.5 550.2L758.5 550.2Q795.9 550.2 817.2 532.5Q838.6 514.7 838.6 488.5L838.6 488.5Q838.6 470.1 826.8 458.3Q815.0 446.5 796.9 439.6Q778.9 432.7 748.0 424.8L748.0 424.8Q708.0 414.3 683.0 403.8Q658.1 393.3 640.7 372.7Q623.3 352.0 623.3 317.2L623.3 317.2Q623.3 291.0 639.1 268.7Q654.8 246.3 683.7 233.2Q712.6 220.1 749.3 220.1L749.3 220.1Q807.1 220.1 842.5 249.3Q877.9 278.5 880.6 329.7L880.6 329.7L834.6 329.7Q832.7 298.2 810.0 278.8Q787.4 259.5 748.0 259.5L748.0 259.5Q713.2 259.5 691.6 275.9Q669.9 292.3 669.9 316.6L669.9 316.6Q669.9 337.6 682.7 351.0Q695.5 364.5 714.5 372.0Q733.6 379.6 765.7 388.8L765.7 388.8Q804.5 399.3 827.4 409.1Q850.4 418.9 866.8 438.0Q883.2 457.0 883.9 488.5L883.9 488.5Q883.9 517.4 868.1 540.0Q852.4 562.7 824.1 575.8Q795.9 588.9 759.2 588.9L759.2 588.9Z"
+                fill="url(#logo-glow-footer)"
+              />
+            </svg>
           </a>
-          <a href="mailto:johannes.stuschka@icloud.com" aria-label="Email" class="social">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" class="social-bg"/><rect x="6.5" y="8" width="11" height="8" rx="1" class="social-fg"/><path d="M6.8 8.5l5.2 4 5.2-4" class="social-line"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/johannesstuschka" target="_blank" rel="noopener" aria-label="LinkedIn" class="social">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" class="social-bg"/><text x="12" y="15.8" class="social-text">in</text></svg>
-          </a>
+          <div class="socials socials-light">
+            <a
+              href="https://github.com/johannes-stuschka"
+              target="_blank"
+              rel="noopener"
+              aria-label="GitHub"
+              class="social"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="12" class="social-bg" />
+                <path
+                  class="social-stroke"
+                  d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"
+                  transform="translate(3.6 3.6) scale(0.7)"
+                />
+              </svg>
+            </a>
+            <a href="mailto:johannes.stuschka@icloud.com" aria-label="Email" class="social">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="12" class="social-bg" />
+                <rect x="6.5" y="8" width="11" height="8" rx="1" class="social-fg" />
+                <path d="M6.8 8.5l5.2 4 5.2-4" class="social-line" />
+              </svg>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/johannesstuschka"
+              target="_blank"
+              rel="noopener"
+              aria-label="LinkedIn"
+              class="social"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="12" class="social-bg" />
+                <text x="12" y="15.8" class="social-text">in</text>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <nav class="footer-legal" aria-label="Legal" data-i18n-attr="aria-label:legalNav">
+            <a href="legal-notice.html" class="legal" data-i18n="legal">Legal Notice</a>
+            <a href="privacy-policy.html" class="legal" data-i18n="privacy">Privacy Policy</a>
+          </nav>
+          <p class="copyright">© Johannes Stuschka 2026</p>
         </div>
       </div>
-      <div class="footer-bottom">
-        <nav class="footer-legal" aria-label="Legal" data-i18n-attr="aria-label:legalNav">
-          <a href="legal-notice.html" class="legal" data-i18n="legal">Legal Notice</a>
-          <a href="privacy-policy.html" class="legal" data-i18n="privacy">Privacy Policy</a>
-        </nav>
-        <p class="copyright">© Johannes Stuschka 2026</p>
-      </div>
-    </div>
-  </footer>
-
-</body>
+    </footer>
+  </body>
 </html>
