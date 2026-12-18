@@ -1,0 +1,27 @@
+/* Entrance animations: content and decorative lines come in as they scroll into view (reveal.js marks them).
+   Only with html.motion-ok, which reveal.js sets when reduced motion is off: without JavaScript
+   or with reduced motion everything is simply there. Keyframes instead of transitions,
+   so the hover and press transitions of the same elements keep working. */
+@keyframes rise   { from { opacity: 0; translate: 0 40px; } }
+@keyframes from-left  { from { opacity: 0; translate: -64px 0; } }
+@keyframes from-right { from { opacity: 0; translate: 64px 0; } }
+@keyframes pop    { from { opacity: 0; translate: 0 24px; scale: .85; } }
+@keyframes fade   { from { opacity: 0; } }
+@keyframes draw   { from { scale: 0 1; } }
+@keyframes drift {
+  33% { translate: 40px -30px; rotate: 6deg; }
+  66% { translate: -30px 20px; rotate: -4deg; }
+}
+
+/* waiting: invisible until reveal.js adds .is-in */
+.motion-ok .reveal:not(.is-in) { opacity: 0; }
+.motion-ok .reveal.line:not(.is-in) { opacity: 1; scale: 0 1; }
+.motion-ok .reveal.is-in {
+  animation: var(--anim, rise) 1.1s cubic-bezier(.16, 1, .3, 1) var(--d, 0s) both;
+}
+.motion-ok .reveal.line { transform-origin: left center; }
+.motion-ok .reveal.line.is-in { animation: draw 1.2s cubic-bezier(.65, 0, .35, 1) var(--d, 0s) both; }
+
+/* the color spots drift slowly, so the background never stands completely still */
+.motion-ok main .blob { animation: drift 22s ease-in-out infinite; }
+.motion-ok main .blob:nth-of-type(2n) { animation-duration: 28s; animation-direction: reverse; }

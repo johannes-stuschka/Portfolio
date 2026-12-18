@@ -8,3 +8,5 @@ initMenu();
 initTestimonials();
 initContactForm();
 initBackToTop();
+initScrollProgress();
+initReveal();

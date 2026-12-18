@@ -1,0 +1,149 @@
+/* Scroll progress: a fine ruler in the right margin, like the scales in design tools.
+   A thin green line runs down it while scrolling, a small marker with the percentage rides at its end,
+   and each section leaves a green dot once it is reached (the dot pops in when its section snaps in, scroll-progress.js).
+   Hidden on the first screen, like the back-to-top button. */
+.progress {
+  --dot: 7px;
+  --spring: cubic-bezier(.34, 1.56, .64, 1); /* overshoots a little: the dot pops */
+  position: fixed;
+  z-index: 4; /* below the back-to-top button (5), the mobile menu (9) and the header (10) */
+  top: 50%;
+  /* the line sits in the middle of the side margin, the ticks reach left from it */
+  right: calc(var(--side) / 2 - var(--dot) / 2);
+  width: var(--dot);
+  height: min(60svh / var(--zoom, 1), 520px);
+  translate: 0 -50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  transition: opacity .5s, visibility .5s, translate .8s var(--ease-out);
+}
+.progress.is-hidden { opacity: 0; visibility: hidden; translate: 16px -50%; }
+body.menu-open .progress { opacity: 0; visibility: hidden; }
+
+/* the ruler: a short tick every 8px, a longer one every 48px, both very light */
+.progress-scale {
+  position: absolute;
+  top: calc(var(--dot) / 2);
+  bottom: calc(var(--dot) / 2);
+  right: calc(50% + 1px);
+  width: 10px;
+  background:
+    linear-gradient(rgb(17 17 17 / .2) 0 1px, transparent 1px) right top / 10px 48px repeat-y,
+    linear-gradient(rgb(17 17 17 / .1) 0 1px, transparent 1px) right top / 5px 8px repeat-y;
+}
+.progress-track {
+  position: absolute;
+  top: calc(var(--dot) / 2);
+  bottom: calc(var(--dot) / 2);
+  left: calc(50% - .5px);
+  width: 1px;
+  background: rgb(17 17 17 / .14);
+}
+/* the green part grows from the top; a long ease-out lets it trail the page a little, so it feels elastic */
+.progress-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--green);
+  transform-origin: top;
+  transform: scaleY(var(--p, 0));
+  transition: transform .6s var(--ease-out);
+}
+/* marker at the end of the green line: a short green tick */
+.progress-cursor {
+  position: absolute;
+  top: calc(var(--dot) / 2 + var(--p, 0) * (100% - var(--dot)));
+  right: 50%;
+  width: 16px;
+  height: 1px;
+  background: var(--green-dark);
+  transition: top .6s var(--ease-out);
+}
+/* the percentage sits above the ruler, where it never runs into the content */
+.progress-value {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  translate: -50% 0;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--green-dark);
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgb(255 252 245 / .9); /* readable where a section's edge line runs behind it */
+}
+.progress-value::after { content: '%'; }
+
+/* one spot per section: a slightly longer tick until the section is reached, then a green dot pops in */
+.progress-dot {
+  position: relative;
+  width: var(--dot);
+  height: var(--dot);
+}
+.progress-dot::before { /* the tick */
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 50%;
+  width: 16px;
+  height: 1px;
+  background: rgb(17 17 17 / .35);
+  transition: background-color .3s;
+}
+.progress-dot::after { /* the dot */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--green);
+  scale: 0;
+  transition: scale .5s var(--spring), box-shadow .4s;
+}
+.progress-dot.is-passed::before, .progress-dot.is-current::before { background: var(--green); }
+.progress-dot.is-passed::after { scale: 1; }
+.progress-dot.is-current::after { scale: 1.3; box-shadow: 0 0 0 4px rgb(63 182 139 / .22); }
+/* the first spot is the start of the ruler: always a dot */
+.progress-dot:first-of-type::after { scale: 1; }
+
+/* the section's name, left of the ruler: shown on hover, on the page color so it stays readable over content */
+.progress-dot span {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 26px);
+  translate: 8px -50%;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--green-dark);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgb(255 252 245 / .9);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s, translate .35s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .progress-dot::after { cursor: pointer; }
+  .progress-dot:hover::after { scale: 1.3; }
+  .progress-dot:hover span { opacity: 1; translate: 0 -50%; }
+}
+
+/* tablets: a narrower margin, so no percentage */
+@media (max-width: 1024px) {
+  .progress-value { display: none; }
+}
+/* phones: the margin is too narrow for the ruler, so only the line runs along the screen edge */
+@media (max-width: 768px) {
+  .progress { right: 3px; height: calc(100svh - 160px); }
+  .progress-scale, .progress-cursor, .progress-dot { visibility: hidden; }
+  .progress-track { width: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress, .progress.is-hidden { translate: 0 -50%; transition: opacity .2s, visibility .2s; }
+  .progress-fill, .progress-cursor, .progress-dot::after, .progress-dot span { transition: none; }
+  .progress-dot.is-current::after, .progress-dot:hover::after { scale: 1; }
+}

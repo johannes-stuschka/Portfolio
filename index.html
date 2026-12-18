@@ -25,6 +25,9 @@
     <link rel="stylesheet" href="css/legal.css?v=2026-12-16d" />
     <link rel="stylesheet" href="css/tablet.css?v=2026-12-16d" />
     <link rel="stylesheet" href="css/mobile.css?v=2026-12-16d" />
+    <link rel="stylesheet" href="css/scroll-snap.css?v=2026-12-18" />
+    <link rel="stylesheet" href="css/scroll-progress.css?v=2026-12-18" />
+    <link rel="stylesheet" href="css/reveal.css?v=2026-12-18" />
     <link rel="stylesheet" href="css/reduced-motion.css?v=2026-12-16d" />
 
     <!-- Why no defer: scale.js sets the page zoom before the first paint; with defer, large screens would briefly show the page at its small size. It only touches <html>, which already exists at this point. -->
@@ -40,7 +43,9 @@
     <script src="js/testimonials.js?v=2026-12-16d" defer></script>
     <script src="js/contact-form.js?v=2026-12-16d" defer></script>
     <script src="js/back-to-top.js?v=2026-12-16d" defer></script>
-    <script src="js/main.js?v=2026-12-16d" defer></script>
+    <script src="js/scroll-progress.js?v=2026-12-18" defer></script>
+    <script src="js/reveal.js?v=2026-12-18" defer></script>
+    <script src="js/main.js?v=2026-12-18" defer></script>
   </head>
   <body id="top">
     <header class="header">
@@ -366,7 +371,7 @@
         </div>
       </section>
 
-      <section class="testimonials container" aria-label="Testimonials" data-i18n-attr="aria-label:testimonials">
+      <section class="testimonials container" id="testimonials" aria-label="Testimonials" data-i18n-attr="aria-label:testimonials">
         <div class="testimonial">
           <svg class="quote-mark" viewBox="0 0 48 70" aria-hidden="true">
             <path d="M22 0h6L6 70H0z" />
@@ -490,6 +495,21 @@
         </div>
       </section>
     </main>
+
+    <!-- scroll progress: a fine ruler in the right margin, a green line runs along it and a dot appears at each section reached; a shortcut for the mouse,
+         hidden from screen readers and the Tab key, which have the menu for the same jumps -->
+    <div class="progress is-hidden" aria-hidden="true">
+      <span class="progress-scale"></span>
+      <span class="progress-track"><span class="progress-fill"></span></span>
+      <span class="progress-cursor"></span>
+      <span class="progress-value">0</span>
+      <a href="#top" class="progress-dot" tabindex="-1"><span>Start</span></a>
+      <a href="#about" class="progress-dot" tabindex="-1"><span data-i18n="nav.about">About me</span></a>
+      <a href="#skills" class="progress-dot" tabindex="-1"><span>Skills</span></a>
+      <a href="#portfolio" class="progress-dot" tabindex="-1"><span>Portfolio</span></a>
+      <a href="#testimonials" class="progress-dot" tabindex="-1"><span data-i18n="testimonials">Testimonials</span></a>
+      <a href="#contact" class="progress-dot" tabindex="-1"><span data-i18n="nav.contact">Contact</span></a>
+    </div>
 
     <!-- sticky: floats in the bottom right corner while scrolling, comes to rest above the footer -->
     <a href="#top" class="to-top is-hidden" aria-label="Back to top" data-i18n-attr="aria-label:totop">
