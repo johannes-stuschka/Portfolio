@@ -1,13 +1,10 @@
 // Scroll progress: the line in the right margin (scroll-progress.css). The green part runs from dot to dot,
-// so it reaches a section's dot exactly at the point where that section snaps in (scroll-snap.css).
+// so it reaches a section's dot exactly at the point where that section snaps in (scroll-snap.js).
 const progress = document.querySelector('.progress');
 const progressValue = document.querySelector('.progress-value');
 const progressDots = [...progress.querySelectorAll('.progress-dot')];
 const progressTargets = progressDots.map(dot => (dot.hash === '#top' ? hero : document.querySelector(dot.hash)));
 let progressStops = []; // scroll position at which each dot is reached
-
-// prototype switch: ?snap=mandatory tries the hard snap
-if (new URLSearchParams(location.search).get('snap') === 'mandatory') document.documentElement.dataset.snap = 'mandatory';
 
 /**
  * Scroll position where a section counts as reached: where it snaps in, i.e. its top less its scroll margin.
@@ -70,6 +67,14 @@ function toggleProgress([entry]) {
 }
 
 /**
+ * Hides the line while the footer is on screen: there it would cross the dark footer and the back-to-top button.
+ * @param {IntersectionObserverEntry[]} entries - The footer's entry.
+ */
+function toggleProgressAtEnd([entry]) {
+  progress.classList.toggle('is-ending', entry.isIntersecting);
+}
+
+/**
  * Measures the stops, follows the scroll position once per frame and remeasures when the page height changes.
  */
 function initScrollProgress() {
@@ -80,5 +85,6 @@ function initScrollProgress() {
   new ResizeObserver(measureProgressStops).observe(document.querySelector('main'));
   addEventListener('resize', measureProgressStops);
   new IntersectionObserver(toggleProgress, { threshold: 0.5 }).observe(hero);
+  new IntersectionObserver(toggleProgressAtEnd).observe(document.querySelector('.footer'));
   measureProgressStops();
 }

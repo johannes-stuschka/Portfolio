@@ -9,4 +9,5 @@ initTestimonials();
 initContactForm();
 initBackToTop();
 initScrollProgress();
+initScrollSnap();
 initReveal();

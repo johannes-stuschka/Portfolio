@@ -1,29 +1,22 @@
-/* Scroll snap: when scrolling stops near the start of a section, the page settles there,
-   with the section's content just below the header (not the empty space above it).
-   "proximity" instead of "mandatory": the portfolio and contact sections are taller than most screens,
-   and mandatory snap would pull the page past their middle part or fight the reader on touch screens.
-   Off for reduced motion: the page then never moves on its own. */
+/* Snap points: where each section counts as "in place", with its content just below the compact header
+   instead of the empty space above it. The snapping itself is done by scroll-snap.js, not by CSS scroll-snap-type:
+   in Chrome, CSS proximity snap pulled the page back to the hero after a few mouse-wheel notches,
+   and mandatory snap traps the reader in sections taller than the screen (portfolio, contact).
+   The margins also make menu links and the ruler's dots land on the content. */
 :root {
   /* where the content of a snapped section begins: below the compact header plus some air */
   --snap-offset: 120px;
 }
-html { scroll-snap-type: y proximity; }
-/* test switch for the prototype: ?snap=mandatory (set by scroll-progress.js) */
-html[data-snap="mandatory"] { scroll-snap-type: y mandatory; }
-
-.hero { scroll-snap-align: start; }
-.about, .skills, .portfolio, .testimonials, .contact { scroll-snap-align: start; }
 /* the margin is negative where the section's top padding is larger than the offset:
    the snap point then moves down to where its content starts (padding values from contact.css) */
 .about { scroll-margin-top: calc(var(--snap-offset) - var(--gap) + var(--hero-pb)); }
 .skills, .portfolio, .testimonials, .contact { scroll-margin-top: calc(var(--snap-offset) - var(--gap) / 2); }
-/* the end of the page is a snap point too, so the footer is never cut off after a snap */
-.footer { scroll-snap-align: end; }
+
+/* prototype switch ?snap=css (scroll-snap.js): the plain CSS version, for comparison */
+html[data-snap="css"] { scroll-snap-type: y proximity; }
+html[data-snap="css"] :is(.hero, .about, .skills, .portfolio, .testimonials, .contact) { scroll-snap-align: start; }
+html[data-snap="css"] .footer { scroll-snap-align: end; }
 
 @media (max-width: 768px) {
   :root { --snap-offset: 104px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html, html[data-snap="mandatory"] { scroll-snap-type: none; }
 }
