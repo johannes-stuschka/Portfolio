@@ -1,7 +1,7 @@
 // Snapping between sections: when the reader stops scrolling, the page glides on to the next section
 // in the direction they were scrolling. Sections that fit on about one screen always snap;
 // in taller ones (portfolio, contact) the page only snaps near their edge, so it never pulls away text being read.
-// Only after the reader's own scrolling (wheel, touch, keys), never after Tab or a scroll by the page itself,
+// Mouse wheel and trackpad are handled by scroll-resist.js. Here only after the reader's own scrolling (touch, keys), never after Tab or a scroll by the page itself,
 // and not at all with reduced motion. Snap points are the ruler's stops (scroll-progress.js) plus the page end.
 const SNAP_FIT = 1.5; // a gap between two stops up to 1.5 screens counts as one screen
 const SNAP_NEAR = 0.3; // in taller sections: snap only within 30% of a screen from the next stop
@@ -75,7 +75,6 @@ function initScrollSnap() {
   if (new URLSearchParams(location.search).get('snap') === 'css') document.documentElement.dataset.snap = 'css';
   addEventListener('scroll', trackSnapScroll, { passive: true });
   if ('onscrollend' in window) addEventListener('scrollend', () => { clearTimeout(snapTimer); snapOnRest(); });
-  addEventListener('wheel', markUserScroll, { passive: true });
   addEventListener('keydown', markUserScroll);
   addEventListener('touchstart', e => { touching = true; markUserScroll(e); }, { passive: true });
   addEventListener('touchend', () => { touching = false; clearTimeout(snapTimer); snapTimer = setTimeout(snapOnRest, 160); }, { passive: true });

@@ -10,4 +10,5 @@ initContactForm();
 initBackToTop();
 initScrollProgress();
 initScrollSnap();
+initScrollResist();
 initReveal();
